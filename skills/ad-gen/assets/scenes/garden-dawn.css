@@ -1,0 +1,5 @@
+/* garden-dawn: scene motion, played in videos only. */
+.m-a05-head { animation: a05-head 2s ease-in-out infinite }
+.m-a05-steam { transform-box: fill-box; transform-origin: 50% 100%; animation: a05-steam 2s ease-in-out infinite }
+@keyframes a05-head { 0%, 55%, 100% { transform: translate(0, 0) } 75% { transform: translate(-5px, 3px) } }
+@keyframes a05-steam { 0%, 100% { transform: translate(0, 0) scaleY(1); opacity: .9 } 50% { transform: translate(1px, -5px) scaleY(1.12); opacity: .5 } }

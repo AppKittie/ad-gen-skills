@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- wall -->
+  <rect width="1080" height="1920" fill="#16223e"/>
+  <!-- small night window, story-only band, right -->
+  <g transform="translate(790 70)">
+    <rect width="210" height="180" rx="10" fill="#0b1220"/>
+    <rect x="14" y="14" width="182" height="152" rx="4" fill="#1c2b4d"/>
+    <circle cx="152" cy="50" r="22" fill="#ffe7a1"/>
+    <circle cx="164" cy="41" r="20" fill="#1c2b4d"/>
+    <g fill="#fff">
+      <circle cx="44" cy="40" r="3.5"/><circle cx="66" cy="128" r="3"/><circle cx="160" cy="132" r="3.5"/>
+    </g>
+    <rect x="101" y="14" width="8" height="152" fill="#0b1220"/>
+    <rect x="14" y="86" width="182" height="8" fill="#0b1220"/>
+    <rect x="-10" y="174" width="230" height="14" rx="5" fill="#0b1220"/>
+  </g>
+  <!-- lamp glow -->
+  <circle class="m-a01-glow" cx="1000" cy="930" r="240" fill="#ffd66b" opacity=".05"/>
+  <circle class="m-a01-glow" cx="1000" cy="930" r="150" fill="#ffd66b" opacity=".07"/>
+  <!-- tall bookshelf, left, floor to ceiling -->
+  <g>
+    <rect x="-10" y="0" width="148" height="1920" fill="#0b1220"/>
+    <rect x="-10" y="0" width="128" height="1920" fill="#101a33"/>
+    <g fill="#0b1220">
+      <rect x="-10" y="200" width="148" height="18"/><rect x="-10" y="440" width="148" height="18"/>
+      <rect x="-10" y="700" width="148" height="18"/><rect x="-10" y="960" width="148" height="18"/>
+      <rect x="-10" y="1220" width="148" height="18"/>
+    </g>
+    <!-- books -->
+    <rect x="2" y="84" width="24" height="116" rx="3" fill="#2554e8"/>
+    <rect x="28" y="104" width="20" height="96" rx="3" fill="#ffd66b"/>
+    <rect x="50" y="74" width="26" height="126" rx="3" fill="#e85d75"/>
+    <path d="M80 200 l 22 -108 l 20 4 l -22 104 z" fill="#7aa2ff"/>
+    <rect x="0" y="330" width="22" height="110" rx="3" fill="#f59323"/>
+    <rect x="24" y="312" width="28" height="128" rx="3" fill="#7aa2ff"/>
+    <rect x="54" y="340" width="20" height="100" rx="3" fill="#3fb57f"/>
+    <rect x="76" y="322" width="24" height="118" rx="3" fill="#ffd66b"/>
+    <rect x="0" y="850" width="26" height="110" rx="3" fill="#e85d75"/>
+    <rect x="28" y="830" width="22" height="130" rx="3" fill="#2554e8"/>
+    <path d="M52 960 l 30 -104 l 20 6 l -30 98 z" fill="#ffd66b"/>
+    <rect x="0" y="1100" width="20" height="120" rx="3" fill="#3fb57f"/>
+    <rect x="22" y="1118" width="30" height="102" rx="3" fill="#7aa2ff"/>
+    <rect x="54" y="1092" width="24" height="128" rx="3" fill="#f59323"/>
+    <rect x="80" y="1110" width="22" height="110" rx="3" fill="#e85d75"/>
+    <rect x="0" y="1360" width="28" height="120" rx="3" fill="#2554e8"/>
+    <rect x="30" y="1380" width="22" height="100" rx="3" fill="#ffd66b"/>
+    <rect x="54" y="1350" width="26" height="130" rx="3" fill="#3fb57f"/>
+  </g>
+  <!-- white cat on the shelf, peeking round the phone's top-left corner -->
+  <g>
+    <path class="m-a01-tail" d="M34 700 C 10 700, 0 740, 14 790" stroke="#f4f1ea" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <ellipse cx="66" cy="660" rx="58" ry="46" fill="#f4f1ea"/>
+    <circle cx="112" cy="624" r="46" fill="#f4f1ea"/>
+    <path d="M76 606 L 80 566 L 108 588 Z M118 586 L 146 564 L 152 606 Z" fill="#f4f1ea"/>
+    <path d="M84 596 L 86 576 L 100 588 Z M126 586 L 141 575 L 144 596 Z" fill="#e85d75"/>
+    <circle cx="100" cy="626" r="6" fill="#0b1220"/><circle cx="132" cy="626" r="6" fill="#0b1220"/>
+    <path d="M110 640 l 6 6 l 6 -6 z" fill="#e85d75"/>
+  </g>
+  <!-- desk -->
+  <rect x="0" y="1460" width="1080" height="460" fill="#a26b47"/>
+  <rect x="0" y="1460" width="1080" height="28" fill="#b97d55"/>
+  <!-- architect lamp, right -->
+  <g>
+    <ellipse cx="1036" cy="1458" rx="62" ry="14" fill="#0b1220"/>
+    <path d="M1036 1452 L 992 1150 L 1046 880" stroke="#0b1220" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="992" cy="1150" r="13" fill="#ffb84d"/>
+    <g transform="rotate(38 1046 870)">
+      <path d="M1010 820 h 72 l 34 92 h -140 z" fill="#ffb84d"/>
+      <ellipse cx="1046" cy="912" rx="70" ry="13" fill="#fff3c4"/>
+    </g>
+  </g>
+  <!-- mug on the desk -->
+  <g>
+    <rect x="958" y="1368" width="86" height="96" rx="14" fill="#e85d75"/>
+    <path d="M1044 1390 c 34 0 34 50 0 50" stroke="#e85d75" stroke-width="14" fill="none"/>
+  </g>
+</svg>

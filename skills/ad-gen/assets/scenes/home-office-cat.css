@@ -1,0 +1,5 @@
+/* home-office-cat: scene motion, played in videos only. */
+.m-tail { transform-box: fill-box; transform-origin: right top; animation: a26-tail 4s ease-in-out infinite }
+.m-plant { transform-box: fill-box; transform-origin: 114px 116px; animation: a26-plant 8s ease-in-out infinite }
+@keyframes a26-tail { 0%, 100% { transform: rotate(0deg) } 30% { transform: rotate(10deg) } 70% { transform: rotate(-6deg) } }
+@keyframes a26-plant { 0%, 100% { transform: rotate(0deg) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(3.5deg) } }

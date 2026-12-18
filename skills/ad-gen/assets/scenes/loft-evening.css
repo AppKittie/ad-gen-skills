@@ -1,0 +1,11 @@
+/* loft-evening: scene motion, played in videos only. */
+.m-rocket { transform-box: view-box; transform-origin: 1004.5px 56px; animation: m-rocket 3.6s ease-in-out infinite }
+.m-bulbs circle { animation: m-bulb-a 1.8s ease-in-out infinite }
+.m-bulbs circle:nth-child(even) { animation-name: m-bulb-b }
+@keyframes m-rocket {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(1.2deg) }
+  75% { transform: rotate(-1.2deg) }
+}
+@keyframes m-bulb-a { 0%, 100% { opacity: 1 } 50% { opacity: .72 } }
+@keyframes m-bulb-b { 0%, 50%, 100% { opacity: 1 } 25%, 75% { opacity: .8 } }

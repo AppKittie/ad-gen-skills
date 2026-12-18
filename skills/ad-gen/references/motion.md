@@ -1,0 +1,120 @@
+# Motion: turning a still into a video
+
+`ad-gen video <id>` turns the same spec into `kit/video/feed/<id>.mp4` and `kit/video/story/<id>.mp4` (30 fps,
+H.264, AAC, UI sounds). The phone screen plays out and **the last frame is the still**: every beat starts from the
+finished ad and works out what was not there yet, so a video can only reveal what the still shows. The headline and
+scene are on screen from the first frame.
+
+Look before calling it done: `ad-gen strip <id>` writes `out/strip-<id>-<size>.png`, a sheet of frames every
+0.5 s (`--every 0.25` for detail), and `ad-gen still <id> 2.4` writes one full-size frame at 2.4 s. You cannot
+watch a video, so judge motion from strips. Timing claims (when the number lands) are checked on frames, not guessed.
+
+## Timing that long-running video ads use
+
+From 48 long-running video ads studied frame by frame (SaaS, apps and phone-native formats on Meta and TikTok,
+Dec 2026). Running long means the advertiser kept paying for it; it is not proof of profit.
+
+| Rule | Value | Evidence |
+| --- | --- | --- |
+| Total length | **7–15 s**, aim 8–12 s, including the hold | No long runner under 7.3 s; designed animations ran 8–20 s (median 12.3 s) |
+| Frame 0 | a lit phone with its chrome; the first item already there or landing by 0.2 s. **Never black** | 39 of 48 had readable words at frame 0 |
+| First change on the phone | **by 0.3 s** | 7 of 9 designed screen ads change within 0.5 s |
+| The claim lands | settled **by 3.0 s**; **by 4.5 s** when a question or search is typed first. Then ~1 s with nothing else moving near it | Smartlead's "$50,000" at 3.0 s (428 days); Gemini's first answer at 4.5 s (168 days) |
+| Typing | **15 characters a second**, strings of 40 characters or less | Gemini's prompts: 13–14 cps, 26–40 characters (158–168 days) |
+| Chat bubbles | **1 s apart**; the first stays alone 1.5 s; **0.3 s** of typing dots before incoming ones, none before the first | BrightHR 0.8–1.0 s (232 days) |
+| Notifications | the first lands at 0.2 s and stays alone until ~2 s, then **0.7 s apart**, one ping each | CompanyCam (84 days) |
+| List items | **≥ 0.5 s apart**, the hero first | BrightHR, Gemini rounds |
+| Count-up | **1.0 s** ease-out for the hero number, ~0.8 s for others | Luxury Presence ~1 s (148 days) |
+| Final hold | **3 s** on the still, silent | screen-led end cards median 2.55 s |
+| End card | **none**: the still is the end card. No logo card, no fade to black, loops straight back | the longest runners (580, 346, 314 days) had none |
+| Sound | **UI sounds only**: one per arrival, quiet between, nothing in the hold | CompanyCam pings with no music (84 days); BrightHR silent under its card |
+
+Reach 7 s with read time and with beats the still already shows (rows arriving one by one, a count, a tick, a second
+notification), never with dead air.
+
+## Beats (`"video": {"beats": [...], "hold": 3}` in the spec)
+
+Without `video.beats` the layout's default plays (see `scripts/lib/choreo.mjs`). Your list replaces it entirely.
+`hold` is how long the finished still stays on screen at the end (default 3 s). The renderer warns outside 7–15 s.
+
+Timing, on every beat: `at` (seconds from the start), or `gap` (seconds after the previous beat ends; default 0.2;
+negative overlaps), or `with: true` (starts with the previous beat). `stagger` spaces several matched elements.
+`sel` is a CSS selector inside the phone screen (`"scope": "page"` for the whole ad); `nth` picks one match
+(negative counts from the end); `order: "reverse"` runs the matches last to first. A selector that matches nothing
+stops the render with an error naming it. An `at` below 0 means the element is already there at frame 0.
+
+| `do` | What it does | Options |
+| --- | --- | --- |
+| `show` | The element appears. | `fx`: `fade`, `rise`, `drop` (notification), `pop` (bubble), `slide`; `dur`; `origin` (`"right bottom"` for an outgoing bubble); `push: true` makes the following siblings slide down first, then lands the new item on top (new mail or notification); `typing: 0.3` shows iMessage typing dots first; `before: "0"` shows that HTML in the element's place until it appears |
+| `type` | Its text is typed in. | `cps` (default 13); `keys: ".kb .k"` presses iOS keyboard keys (with the pop-up letter; a click per key that exists) or `".pad .b"` calculator keys (every digit and operator clicks, even the undrawn 0 row; digits regroup as keyed: 1, 16, 166, 1,665); `placeholder: "Search"` until the first character; `sound: "key"` clicks typing with no keyboard (Notes, Reminders); `unit: "word"` + `wps` streams an AI answer; `caret: false`. An empty block keeps its height while typing |
+| `compose` | AI chat: the message is typed into the input field, sent, and appears as the bubble. | `field` (default `.inputbar .field`), `cps`, `pause` before send |
+| `count` | A number counts up to its value, keeping its format ($, K, M, commas, decimals; "$2M" shows one decimal on the way). Start it with (or before) the `show` of the element it sits in, so its first readable frame is never a false claim like "started 0 new ads". | `which` (0 first number, -1 last: the 826K in "48K → 826K"); `from` (a number in the target's unit, or `"48K"`/`"1.37M"`: counts real amounts and changes unit on the way, 122K → 587K → 1.32M); `ease` (`out`, `inOut`, `linear`); `tabular: true` steady digit widths; `dur`. After a `type` beat on the same text it waits until the number is on screen |
+| `tap` | A press: the element is tinted and the thumb dips. Without `sel`, only the thumb dips. | `stagger`, `sound` |
+| `check` | A checkbox or reminder that is ticked in the still gets ticked. | `counter: ".head .count"` counts open reminders down |
+| `toggle` | A switch that is on in the still flips on. | `stagger` |
+| `draw` | A chart draws left to right. | `dur`, `ease` |
+| `pulse` | The element swells once to pull the eye; works on inline text (`<b>`, `<mark>`), which swells into the spaces beside it, so keep it small there. | `amp` (0.08, inline 0.04), `origin`, `stagger` |
+| `move` | The element starts `x`/`y` points away and glides into place: a list scrolling, a screenshot panning. | `x`, `y`, `dur`, `ease`, `stagger` |
+| `play` | The `recording` layout's video plays frame by frame, then rests on its last frame. | `at`, `speed` |
+| `class` | A class the still has is absent until the beat (`before: false`), or one it lacks is present until then (`before: true`). | `name`, `before` (a mail arriving unread: `{"do": "class", "sel": ".m .ud", "nth": 0, "name": "read", "before": false}`) |
+| `swap` | Shows `html` until the beat starts, then the still's content. Swaps on one element stack (a counter can step 1, 2, 3). Rewrites the element's HTML, so never type or count inside it. Only for UI that is not data. | `html`, `fx: "fade"` |
+| `wake` | The screen lights up from black. Never at frame 0. | `dur` |
+| `wait` | A pause. | `dur` |
+
+Selectors per layout: lock `.stack .note`, `.clock`; notes `.doc > h2`, `.doc > p`, `.doc > .row`, `.doc .ck.on`,
+`.row .v`; reminders `.list .item`, `.list .circ.on`, `.item .t`, `.head .count`; chat `.thread > :nth-child(n)` (`.u`
+user, `.a` answer with `.tool`, `p`, `tr`, `td`), `.inputbar .field`; search `.bar .box > span`, `.sugs .sg`, `.card`,
+`.card .ct`, `.card .fig .n`; messages `.thread > .bub` (with `nth`), `.bub .cn`, `.deliv`; mail `.list .m`, `.m .sub`,
+`.m .ud`; stocks `.list .r`, `.r svg`, `.r .p`, `.r .chg`; calculator `.disp .expr`, `.disp .res`, `.pad .b`; widgets
+`.wgt`, `.wgt .wn`, `.wgt svg.spark`, `.wgt .wd`, `.wgt .wr`; settings `.groups .srow`, `.groups .sv`, `.tg.on`; app
+`.shot-img`, `.hot`; recording `.rec .frames`, `.hot`.
+
+Sounds are synthesised from the beats (nothing sampled, nothing to license): key clicks for keys, `send` and
+`receive` for bubbles, `notify` for a dropped notification, `mail`, `tick` for taps, checks and switches, `pop` for
+rising cards, `calc`, `ding`. Override with `"sound": "<kind>"` or `"sound": false`. The thumb dips by itself on every
+key, tap, check and switch.
+
+## Example: a search that lands its number at 2.9 s
+
+```json
+"video": {
+  "beats": [
+    { "do": "type", "sel": ".bar .box > span", "at": 0.2, "cps": 15, "keys": ".kb .k", "placeholder": "Search" },
+    { "do": "show", "sel": ".sugs .sg", "fx": "fade", "gap": -0.35, "stagger": 0.1 },
+    { "do": "tap", "sel": ".sugs .sg", "nth": 0, "gap": 0.35 },
+    { "do": "show", "sel": ".card", "fx": "rise", "gap": 0.1 },
+    { "do": "count", "sel": ".card .fig .n", "nth": 0, "gap": -0.15, "dur": 1 },
+    { "do": "pulse", "sel": ".card .fig .n", "nth": 0, "gap": 0.6 }
+  ],
+  "hold": 3
+}
+```
+
+## Scene motion
+
+A little life in the room: steam from a mug, a cat's tail, snow, a blinking star, a leaf, a lamp's glow. Give the SVG
+element a class in the scene (only add `class="m-steam"`; changing a shape changes the still) and write CSS keyframe
+animations for it in `scenes/<name>.css` (travels with the scene) or `motion/<id>.css` (this ad only). They are
+paused and moved frame by frame, so they render exactly. For SVG transforms add `transform-box: fill-box;
+transform-origin: center` (or `bottom` for a tail or a leaf). Keep it slow and small: the screen is the show. Loop
+lengths that divide the video length loop cleanly on Reels. Never animate anything behind the headline.
+
+```css
+.m-steam { transform-box: fill-box; transform-origin: bottom; animation: steam 3s ease-in-out infinite }
+@keyframes steam { 0%, 100% { opacity: .35; transform: translateY(0) } 50% { opacity: .7; transform: translateY(-14px) } }
+```
+
+## Review checklist (strip both sizes, open them)
+
+1. Frame 0 reads as the ad, lit phone, first item there; something changes by 0.3 s.
+2. The headline's claim is settled by 3 s (4.5 s if typed first) and gets ~1 s alone.
+3. 7–15 s; reached with read time and real beats, no dead air.
+4. Typing ~15 cps, ≤ 40 characters; bubbles ~1 s apart; notifications 0.7 s apart after the first's 2 s.
+5. Counts only on figures worth watching rise; never dates, prices or a calculator result; `from` is a real,
+   on-screen figure.
+6. One sound per arrival, none in the hold.
+7. Nothing overlaps or jumps between frames; half-typed text never reads as another word; no key pop-ups at the edge.
+8. Feed: the action happens in the top ~490 pt. Story: the key number lands above y 1500 (Reels' caption and button
+   cover the bottom ~400 px; TikTok's also cover the right edge).
+9. Scene motion is subtle and never behind the headline.
+10. The last frame is the still (scene motion aside: a snowflake may be elsewhere).

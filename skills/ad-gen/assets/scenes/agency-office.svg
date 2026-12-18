@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- warm white office wall -->
+  <rect width="1080" height="1920" fill="#fbf8f2"/>
+  <!-- suspended linear light, story-only top band -->
+  <g>
+    <rect x="378" y="0" width="4" height="150" fill="#1c2b4d"/>
+    <rect x="698" y="0" width="4" height="150" fill="#1c2b4d"/>
+    <rect x="330" y="146" width="420" height="26" rx="13" fill="#1c2b4d"/>
+    <rect x="350" y="168" width="380" height="8" rx="4" fill="#fff3c4"/>
+  </g>
+  <!-- round wall clock, no numbers, peeking round the phone's top-left corner -->
+  <g>
+    <circle cx="132" cy="634" r="62" fill="#2a3f78"/>
+    <circle cx="132" cy="634" r="48" fill="#ffffff"/>
+    <g fill="#dbe6ff"><rect x="129" y="592" width="6" height="12" rx="3"/><rect x="129" y="664" width="6" height="12" rx="3"/><rect x="90" y="631" width="12" height="6" rx="3"/><rect x="162" y="631" width="12" height="6" rx="3"/></g>
+    <path d="M132 634 L 99 627 M132 634 L 108 637" stroke="#0b1220" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="132" cy="634" r="6" fill="#e85d75"/>
+  </g>
+  <!-- whiteboard on an easel with blank sticky notes, left -->
+  <g>
+    <path d="M30 1110 L -6 1480 M100 1110 L 136 1480" stroke="#a26b47" stroke-width="16" stroke-linecap="round"/>
+    <rect x="-60" y="730" width="214" height="380" rx="10" fill="#2a3f78"/>
+    <rect x="-50" y="740" width="194" height="360" rx="4" fill="#ffffff"/>
+    <rect x="-70" y="1104" width="234" height="18" rx="6" fill="#a26b47"/>
+    <rect x="-8" y="772" width="56" height="56" rx="3" fill="#ffd66b" transform="rotate(-4 20 800)"/>
+    <rect x="62" y="786" width="56" height="56" rx="3" fill="#e85d75" transform="rotate(3 90 814)"/>
+    <rect x="-4" y="858" width="56" height="56" rx="3" fill="#7aa2ff" transform="rotate(2 24 886)"/>
+    <rect x="66" y="874" width="56" height="56" rx="3" fill="#ffd66b" transform="rotate(-3 94 902)"/>
+    <rect x="6" y="948" width="56" height="56" rx="3" fill="#e85d75" transform="rotate(-2 34 976)"/>
+  </g>
+  <!-- tall monstera in a terracotta pot, right -->
+  <g>
+    <g class="m-plant">
+    <path d="M1020 1220 C 1010 1100, 990 980, 960 860 M1030 1220 C 1040 1080, 1060 960, 1080 840 M1024 1220 C 1020 1130, 1010 1060, 1000 1000" stroke="#2f9e6e" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#2f9e6e">
+      <path d="M960 860 C 900 830, 890 740, 950 700 C 990 680, 1040 700, 1040 760 C 1040 820, 1000 860, 960 860 Z"/>
+      <path d="M1080 840 C 1140 820, 1160 740, 1110 700 C 1070 680, 1020 710, 1024 760 C 1028 810, 1050 840, 1080 840 Z"/>
+    </g>
+    <g fill="#3fb57f">
+      <path d="M1000 1000 C 930 990, 900 900, 950 860 C 990 830, 1060 860, 1060 920 C 1060 970, 1030 1000, 1000 1000 Z"/>
+      <path d="M1040 1100 C 1100 1100, 1140 1030, 1100 980 C 1070 950, 1010 970, 1008 1020 C 1006 1070, 1020 1100, 1040 1100 Z"/>
+    </g>
+    <g stroke="#fbf8f2" stroke-width="7" stroke-linecap="round">
+      <path d="M952 770 L 912 756 M958 800 L 920 812 M1076 760 L 1126 740 M1080 790 L 1130 800 M996 930 L 944 916 M1000 958 L 954 970 M1056 1036 L 1104 1010 M1056 1062 L 1104 1066"/>
+    </g>
+    </g>
+    <path d="M966 1236 h 128 l -16 150 h -96 z" fill="#e07a5f"/>
+    <rect x="958" y="1222" width="144" height="24" rx="8" fill="#f59323"/>
+  </g>
+  <!-- floor -->
+  <rect y="1470" width="1080" height="450" fill="#e8dcc6"/>
+  <rect y="1470" width="1080" height="12" fill="#d9c9ab"/>
+</svg>

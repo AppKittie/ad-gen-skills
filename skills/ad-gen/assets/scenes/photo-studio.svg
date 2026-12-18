@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- plum-navy studio wall -->
+  <rect width="1080" height="1920" fill="#251d40"/>
+  <!-- ceiling track with two spot cans, story-only top band -->
+  <rect width="1080" height="34" fill="#16122b"/>
+  <g fill="#3a2f63">
+    <rect x="286" y="34" width="10" height="44"/><path d="M258 78 h 66 l 16 74 h -98 z"/>
+    <rect x="784" y="34" width="10" height="44"/><path d="M756 78 h 66 l 16 74 h -98 z"/>
+  </g>
+  <!-- ring light glow -->
+  <g class="m-glow">
+  <circle cx="40" cy="720" r="200" fill="#fff3c4" opacity=".07"/>
+  <circle cx="40" cy="720" r="130" fill="#fff3c4" opacity=".08"/>
+  </g>
+  <!-- ring light on a tall stand, left -->
+  <g>
+    <rect x="52" y="800" width="16" height="700" fill="#16122b"/>
+    <rect x="44" y="1040" width="32" height="22" rx="6" fill="#3a2f63"/>
+    <path d="M60 1480 L -20 1580 M60 1480 L 140 1580" stroke="#16122b" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="60" cy="700" r="96" fill="none" stroke="#3a2f63" stroke-width="46"/>
+    <circle cx="60" cy="700" r="96" fill="none" stroke="#fff3c4" stroke-width="24"/>
+  </g>
+  <!-- shelf with a small camera; its lens peeks round the phone's top-right corner -->
+  <rect x="860" y="668" width="240" height="20" rx="6" fill="#16122b"/>
+  <g>
+    <rect x="906" y="560" width="54" height="24" rx="7" fill="#1c2b4d"/>
+    <rect x="872" y="576" width="176" height="92" rx="16" fill="#1c2b4d"/>
+    <rect x="872" y="594" width="176" height="14" fill="#16223e"/>
+    <circle class="m-rec" cx="1010" cy="594" r="9" fill="#e85d75"/>
+    <circle cx="940" cy="624" r="38" fill="#2a3f78"/>
+    <circle cx="940" cy="624" r="22" fill="#16122b"/>
+    <circle cx="930" cy="613" r="8" fill="#7aa2ff"/>
+  </g>
+  <!-- stool with a folded blazer, right -->
+  <g>
+    <rect x="950" y="1170" width="18" height="330" fill="#7a5236"/>
+    <rect x="1060" y="1170" width="18" height="330" fill="#7a5236"/>
+    <rect x="950" y="1330" width="130" height="14" fill="#7a5236"/>
+    <rect x="930" y="1146" width="180" height="30" rx="10" fill="#a26b47"/>
+    <path d="M944 1146 C 944 1100, 960 1088, 990 1088 L 1100 1088 L 1100 1146 Z" fill="#2a3f78"/>
+    <path d="M990 1088 L 1030 1146 L 1060 1088 Z" fill="#1c2b4d"/>
+    <path d="M1018 1088 L 1032 1112 L 1046 1088 Z" fill="#f4f1ea"/>
+  </g>
+  <!-- floor -->
+  <rect y="1500" width="1080" height="420" fill="#1a1530"/>
+</svg>

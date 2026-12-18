@@ -1,0 +1,12 @@
+/* wall-globe-balloons: scene motion, played in videos only. */
+.m-balloon-l { animation: a39-float-l 4s ease-in-out infinite }
+.m-balloon-r { animation: a39-float-r 4s ease-in-out infinite }
+@keyframes a39-float-l {
+  0%, 100% { transform: translate(0, 0) }
+  50% { transform: translate(1px, -5px) }
+}
+@keyframes a39-float-r {
+  0%, 100% { transform: translate(0, 0) }
+  25% { transform: translate(0, 3px) }
+  75% { transform: translate(-1px, -3px) }
+}

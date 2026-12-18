@@ -1,0 +1,7 @@
+/* evening-desk-rocket: scene motion, played in videos only. */
+.m-tw { animation: a29-tw 4s ease-in-out infinite }
+.m-tw-b { animation-name: a29-tw-b }
+.m-lamp { animation: a29-lamp 8s ease-in-out infinite }
+@keyframes a29-tw { 0%, 100% { opacity: 1 } 30% { opacity: .25 } 60% { opacity: 1 } }
+@keyframes a29-tw-b { 0%, 40%, 100% { opacity: 1 } 70% { opacity: .25 } }
+@keyframes a29-lamp { 0%, 100% { opacity: 1 } 50% { opacity: .6 } }

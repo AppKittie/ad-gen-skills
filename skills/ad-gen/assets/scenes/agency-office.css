@@ -1,0 +1,7 @@
+/* agency-office: scene motion, played in videos only. */
+.m-plant { transform-box: fill-box; transform-origin: center bottom; animation: m24-plant 4s ease-in-out infinite }
+@keyframes m24-plant {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(0.9deg) }
+  75% { transform: rotate(-0.9deg) }
+}

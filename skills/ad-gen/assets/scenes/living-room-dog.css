@@ -1,0 +1,26 @@
+/* living-room-dog: scene motion, played in videos only. */
+.m-head {
+  transform-box: view-box;
+  transform-origin: 94px 712px;
+  animation: a43-tilt 4.45s ease-in-out infinite;
+}
+.m-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a43-blink 4.45s linear infinite;
+}
+.m-glow {
+  animation: a43-glow 4.45s ease-in-out infinite;
+}
+@keyframes a43-tilt {
+  0%, 30%, 100% { transform: rotate(0deg) }
+  45%, 72% { transform: rotate(-7deg) }
+}
+@keyframes a43-blink {
+  0%, 84%, 87.4%, 100% { transform: none }
+  85.7% { transform: scaleY(.12) }
+}
+@keyframes a43-glow {
+  0%, 100% { opacity: .08 }
+  50% { opacity: .15 }
+}

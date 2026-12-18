@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- light sky-blue wall -->
+  <rect width="1080" height="1920" fill="#dbe6ff"/>
+  <!-- bunting, story-only band -->
+  <path d="M-10 60 Q 540 210 1090 60" fill="none" stroke="#a26b47" stroke-width="4"/>
+  <g>
+    <path d="M90 85 l 70 22 l -48 46 z" fill="#e85d75"/>
+    <path d="M250 125 l 74 14 l -42 52 z" fill="#ffd66b"/>
+    <path d="M420 148 l 76 6 l -36 58 z" fill="#4d7dff"/>
+    <path d="M584 154 l 76 -2 l -38 60 z" fill="#3fb57f"/>
+    <path d="M752 140 l 74 -14 l -30 58 z" fill="#ffb84d"/>
+    <path d="M914 108 l 70 -22 l -22 62 z" fill="#e85d75"/>
+  </g>
+  <!-- framed travel picture, left -->
+  <g>
+    <rect x="-20" y="700" width="140" height="180" rx="8" fill="#fff"/>
+    <rect x="-6" y="714" width="112" height="152" rx="4" fill="#ffd66b"/>
+    <circle cx="50" cy="800" r="26" fill="#fff3c4"/>
+    <rect x="-6" y="806" width="112" height="60" fill="#4d7dff"/>
+    <rect x="-6" y="806" width="112" height="8" fill="#7aa2ff"/>
+    <path d="M60 790 v 36 h -24 z" fill="#fff"/>
+    <rect x="28" y="826" width="40" height="8" rx="4" fill="#e07a5f"/>
+  </g>
+  <!-- desk -->
+  <rect y="1290" width="1080" height="630" fill="#a26b47"/>
+  <rect y="1290" width="1080" height="30" fill="#b97d55"/>
+  <!-- folded paper map, bottom-left -->
+  <g>
+    <path d="M-20 1140 L 40 1120 L 40 1290 L -20 1300 Z" fill="#fbf6ec"/>
+    <path d="M40 1120 L 100 1140 L 100 1300 L 40 1290 Z" fill="#f4f1ea"/>
+    <path d="M100 1140 L 150 1124 L 150 1286 L 100 1300 Z" fill="#fbf6ec"/>
+    <path d="M-20 1200 C 0 1180, 30 1190, 40 1170 L 40 1230 C 20 1240, 0 1230, -20 1250 Z" fill="#a8e6c1"/>
+    <path d="M100 1220 C 120 1200, 140 1210, 150 1196 L 150 1260 C 130 1262, 110 1250, 100 1266 Z" fill="#a8e6c1"/>
+    <path d="M-20 1270 C 10 1250, 30 1270, 40 1250 C 60 1230, 80 1250, 100 1236 C 120 1222, 140 1240, 150 1226" fill="none" stroke="#7aa2ff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M4 1160 C 30 1150, 60 1180, 80 1170 C 100 1160, 120 1180, 136 1166" fill="none" stroke="#e85d75" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
+  </g>
+  <!-- suitcase with its handle up, right -->
+  <g>
+    <rect x="988" y="600" width="12" height="400" fill="#16223e"/>
+    <rect x="1046" y="600" width="12" height="400" fill="#16223e"/>
+    <rect x="978" y="586" width="92" height="26" rx="13" fill="#0b1220"/>
+    <rect x="944" y="990" width="170" height="300" rx="26" fill="#e07a5f"/>
+    <rect x="944" y="990" width="170" height="24" rx="12" fill="#c9634c"/>
+    <rect x="980" y="1030" width="12" height="230" rx="6" fill="#c9634c"/>
+    <rect x="1050" y="1030" width="12" height="230" rx="6" fill="#c9634c"/>
+    <rect x="1000" y="1100" width="36" height="46" rx="6" fill="#ffd66b"/>
+    <circle cx="972" cy="1296" r="14" fill="#0b1220"/>
+    <circle cx="1086" cy="1296" r="14" fill="#0b1220"/>
+  </g>
+  <!-- paper plane, peeking round the top-right corner -->
+  <g transform="translate(930 552) scale(1.25) rotate(-14) translate(-930 -585)">
+    <path d="M880 590 L 990 560 L 910 612 Z" fill="#fff"/>
+    <path d="M910 612 L 990 560 L 926 590 Z" fill="#b9ccf5"/>
+    <path d="M880 590 L 990 560 L 918 598 Z" fill="#eef3ff"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- navy wall -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <!-- plain ceiling lamp, story-only band -->
+  <rect x="538" y="0" width="4" height="130" fill="#0d1529"/>
+  <path d="M470 196 a 70 64 0 0 1 140 0 z" fill="#ffb84d"/>
+  <ellipse cx="540" cy="198" rx="30" ry="9" fill="#fff3c4"/>
+  <!-- window, upper left, the moon peeking round the phone's corner -->
+  <g>
+    <rect x="-40" y="574" width="250" height="340" rx="16" fill="#101a33"/>
+    <rect x="-22" y="592" width="214" height="304" rx="8" fill="#2a3f78"/>
+    <circle cx="116" cy="636" r="38" fill="#ffe7a1"/>
+    <circle cx="138" cy="626" r="33" fill="#2a3f78"/>
+    <g fill="#fff">
+      <g class="m-star-a"><circle cx="30" cy="640" r="4"/></g><g class="m-star-b"><circle cx="70" cy="720" r="3"/></g><circle cx="16" cy="800" r="3"/>
+      <circle cx="110" cy="760" r="4"/><circle cx="170" cy="840" r="3"/><g class="m-star-a"><circle cx="60" cy="860" r="3"/></g>
+    </g>
+    <rect x="36" y="592" width="12" height="304" fill="#101a33"/>
+    <rect x="-22" y="748" width="214" height="12" fill="#101a33"/>
+    <rect x="-50" y="906" width="270" height="22" rx="8" fill="#0d1529"/>
+  </g>
+  <!-- table -->
+  <rect y="1240" width="1080" height="680" fill="#a26b47"/>
+  <rect y="1240" width="1080" height="30" fill="#b97d55"/>
+  <!-- teapot with steam, left -->
+  <g>
+    <g class="m-steam"><path d="M40 1020 c -10 -20 10 -32 0 -56 M78 1014 c -10 -20 10 -32 0 -56" stroke="#fff" stroke-opacity=".4" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+    <path d="M-12 1150 L -52 1102 L -40 1094 L 0 1128 Z" fill="#e07a5f"/>
+    <path d="M110 1130 c 40 -4 44 70 4 74" stroke="#c9634c" stroke-width="14" fill="none"/>
+    <ellipse cx="56" cy="1172" rx="76" ry="70" fill="#e07a5f"/>
+    <rect x="-20" y="1222" width="152" height="18" rx="8" fill="#c9634c"/>
+    <path d="M14 1112 a 42 22 0 0 1 84 0 z" fill="#c9634c"/>
+    <circle cx="56" cy="1084" r="10" fill="#c9634c"/>
+    <rect x="-6" y="1160" width="124" height="10" fill="#f4f1ea" opacity=".5"/>
+  </g>
+  <!-- plate with two cookie halves -->
+  <g>
+    <ellipse cx="44" cy="1268" rx="86" ry="16" fill="#f4f1ea"/>
+    <path d="M-4 1262 a 30 30 0 0 1 60 0 z" fill="#ffb84d"/>
+    <path d="M60 1264 a 26 26 0 0 1 52 0 z" fill="#f59323"/>
+    <g fill="#a26b47"><circle cx="14" cy="1248" r="4"/><circle cx="34" cy="1254" r="3.5"/><circle cx="80" cy="1252" r="3.5"/><circle cx="96" cy="1258" r="3"/></g>
+  </g>
+  <!-- laptop corner, right: open, screen asleep -->
+  <g>
+    <rect x="930" y="1000" width="200" height="230" rx="16" fill="#dbe6ff"/>
+    <rect x="946" y="1016" width="184" height="200" rx="6" fill="#16223e"/>
+    <path d="M990 1016 h 50 l -60 200 h -34 v -60 z" fill="#2a3f78"/>
+    <path d="M880 1228 h 220 v 14 c 0 6 -4 10 -10 10 h -196 c -8 0 -14 -6 -14 -14 z" fill="#eef3ff"/>
+    <rect x="880" y="1228" width="220" height="5" fill="#9fb6f5"/>
+  </g>
+</svg>

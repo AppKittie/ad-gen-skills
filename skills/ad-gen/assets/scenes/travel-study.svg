@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale yellow study wall -->
+  <rect width="1080" height="1920" fill="#fdf2cf"/>
+  <!-- bunting, story-only top band -->
+  <path d="M-20 60 Q 540 190 1100 60" stroke="#a26b47" stroke-width="4" fill="none"/>
+  <g>
+    <path d="M80 86 l 60 16 l -38 50 z" fill="#2554e8"/>
+    <path d="M230 118 l 62 10 l -34 54 z" fill="#e85d75"/>
+    <path d="M390 136 l 62 4 l -30 56 z" fill="#3fb57f"/>
+    <path d="M556 140 l 62 -4 l -26 56 z" fill="#ffb84d"/>
+    <path d="M716 128 l 62 -10 l -24 54 z" fill="#7aa2ff"/>
+    <path d="M874 104 l 60 -16 l -20 52 z" fill="#e85d75"/>
+  </g>
+  <!-- paper plane on a thread, peeking round the phone's top-right corner -->
+  <rect x="984" y="82" width="3" height="495" fill="#a26b47"/>
+  <g class="m-plane">
+    <path d="M900 600 L 1060 560 L 994 628 Z" fill="#ffffff"/>
+    <path d="M900 600 L 1060 560 L 980 606 Z" fill="#dbe6ff"/>
+    <path d="M980 606 L 994 628 L 1060 560 Z" fill="#7aa2ff"/>
+  </g>
+  <!-- shelf with books and a small globe, left -->
+  <g>
+    <rect x="-20" y="770" width="240" height="18" rx="6" fill="#a26b47"/>
+    <rect x="2" y="656" width="34" height="114" rx="4" fill="#2554e8"/>
+    <rect x="38" y="676" width="30" height="94" rx="4" fill="#e85d75"/>
+    <rect x="96" y="752" width="40" height="10" rx="4" fill="#a26b47"/>
+    <rect x="112" y="736" width="8" height="20" fill="#a26b47"/>
+    <ellipse cx="116" cy="764" rx="34" ry="8" fill="#a26b47"/>
+    <circle cx="116" cy="690" r="50" fill="#4d7dff"/>
+    <path d="M82 664 C 96 650, 118 656, 116 672 C 114 690, 96 694, 92 708 C 82 700, 74 680, 82 664 Z" fill="#3fb57f"/>
+    <path d="M130 700 C 148 694, 160 706, 154 722 C 146 736, 128 734, 124 722 C 120 712, 122 704, 130 700 Z" fill="#3fb57f"/>
+    <path d="M126 650 C 136 646, 150 652, 150 662 C 142 664, 132 660, 126 650 Z" fill="#3fb57f"/>
+    <path d="M60 690 A 56 56 0 0 0 172 690" stroke="#a26b47" stroke-width="7" fill="none" transform="rotate(-20 116 690)"/>
+  </g>
+  <!-- potted lemon tree, right -->
+  <g>
+    <rect x="1014" y="1080" width="16" height="160" fill="#a26b47"/>
+    <circle cx="1000" cy="1000" r="80" fill="#2f9e6e"/>
+    <circle cx="1060" cy="940" r="74" fill="#3fb57f"/>
+    <circle cx="1070" cy="1060" r="62" fill="#2f9e6e"/>
+    <circle cx="980" cy="910" r="56" fill="#3fb57f"/>
+    <g fill="#ffd66b">
+      <ellipse cx="986" cy="960" rx="16" ry="20" transform="rotate(-20 986 960)"/>
+      <ellipse cx="1050" cy="1010" rx="16" ry="20" transform="rotate(15 1050 1010)"/>
+      <ellipse cx="1036" cy="900" rx="15" ry="19" transform="rotate(-10 1036 900)"/>
+      <ellipse cx="968" cy="1050" rx="15" ry="19" transform="rotate(20 968 1050)"/>
+      <ellipse cx="1090" cy="960" rx="14" ry="18"/>
+    </g>
+    <path d="M962 1250 h 136 l -18 150 h -100 z" fill="#e07a5f"/>
+    <rect x="954" y="1234" width="152" height="26" rx="8" fill="#f59323"/>
+  </g>
+  <!-- floor -->
+  <rect y="1470" width="1080" height="450" fill="#e8dcc6"/>
+</svg>

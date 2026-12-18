@@ -1,0 +1,20 @@
+/* midnight-kitchen: scene motion, played in videos only. */
+.m-steam {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: a40-steam 2.8s ease-in-out infinite;
+}
+.m-star-a { animation: a40-twinkle-a 4.2s ease-in-out infinite }
+.m-star-b { animation: a40-twinkle-b 4.2s ease-in-out infinite }
+@keyframes a40-steam {
+  0%, 100% { transform: translate(0, 0) scaleY(1); opacity: 1 }
+  50% { transform: translate(0, -7px) scaleY(1.08); opacity: .45 }
+}
+@keyframes a40-twinkle-a {
+  0%, 35%, 65%, 100% { opacity: 1 }
+  50% { opacity: .25 }
+}
+@keyframes a40-twinkle-b {
+  0%, 70%, 100% { opacity: 1 }
+  85% { opacity: .25 }
+}

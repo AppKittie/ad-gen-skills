@@ -1,0 +1,5 @@
+/* evening-sofa: scene motion, played in videos only. */
+.m-a03-cat { transform-box: fill-box; transform-origin: 50% 100%; animation: a03-cat 3s ease-in-out infinite }
+.m-a03-glow { transform-box: fill-box; transform-origin: center; animation: a03-glow 4s ease-in-out infinite }
+@keyframes a03-cat { 0%, 100% { transform: scaleY(1) } 45% { transform: scaleY(1.05) } }
+@keyframes a03-glow { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.1) } }

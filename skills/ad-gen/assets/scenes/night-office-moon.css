@@ -1,0 +1,20 @@
+/* night-office-moon: scene motion, played in videos only. */
+.m-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: a34-steam 2.175s ease-in-out infinite;
+}
+.m-lantern {
+  transform-box: view-box;
+  transform-origin: 870px 0px;
+  animation: a34-lantern 4.35s ease-in-out infinite;
+}
+@keyframes a34-steam {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 1 }
+  50% { transform: translateY(-8px) scaleY(1.08); opacity: .45 }
+}
+@keyframes a34-lantern {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(1.8deg) }
+  75% { transform: rotate(-1.8deg) }
+}

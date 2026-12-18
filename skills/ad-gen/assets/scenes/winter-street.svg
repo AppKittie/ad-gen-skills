@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9daff"/>
+      <stop offset=".45" stop-color="#eef3ff"/>
+    </linearGradient>
+    <pattern id="awR" width="32" height="10" patternUnits="userSpaceOnUse"><rect width="32" height="10" fill="#fff"/><rect width="16" height="10" fill="#e85d75"/></pattern>
+    <pattern id="awB" width="32" height="10" patternUnits="userSpaceOnUse"><rect width="32" height="10" fill="#fff"/><rect width="16" height="10" fill="#2554e8"/></pattern>
+    <pattern id="awO" width="32" height="10" patternUnits="userSpaceOnUse"><rect width="32" height="10" fill="#fff"/><rect width="16" height="10" fill="#f59323"/></pattern>
+    <pattern id="scR" width="32" height="9" patternUnits="userSpaceOnUse"><circle cx="8" cy="0" r="8" fill="#e85d75"/><circle cx="24" cy="0" r="8" fill="#fff"/></pattern>
+    <pattern id="scB" width="32" height="9" patternUnits="userSpaceOnUse"><circle cx="8" cy="0" r="8" fill="#2554e8"/><circle cx="24" cy="0" r="8" fill="#fff"/></pattern>
+    <pattern id="scO" width="32" height="9" patternUnits="userSpaceOnUse"><circle cx="8" cy="0" r="8" fill="#f59323"/><circle cx="24" cy="0" r="8" fill="#fff"/></pattern>
+    <pattern id="scG" width="36" height="10" patternUnits="userSpaceOnUse"><circle cx="9" cy="0" r="9" fill="#3fb57f"/><circle cx="27" cy="0" r="9" fill="#a8e6c1"/></pattern>
+    <pattern id="awG" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="36" height="10" fill="#a8e6c1"/><rect width="18" height="10" fill="#3fb57f"/></pattern>
+  </defs>
+  <!-- winter sky -->
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <!-- low winter sun, story-only top band -->
+  <circle cx="880" cy="150" r="120" fill="#fff" opacity=".35"/>
+  <circle cx="880" cy="150" r="58" fill="#ffd66b"/>
+
+  <!-- crowded row of shops, left -->
+  <g>
+    <rect x="-30" y="200" width="104" height="1720" fill="#e07a5f"/>
+    <rect x="-40" y="186" width="124" height="22" rx="11" fill="#fff"/>
+    <rect x="66" y="300" width="60" height="1620" fill="#ffd66b"/>
+    <rect x="58" y="288" width="76" height="20" rx="10" fill="#fff"/>
+    <g fill="#dbe6ff">
+      <rect x="0" y="260" width="44" height="56" rx="6"/><rect x="0" y="360" width="44" height="56" rx="6"/><rect x="0" y="460" width="44" height="56" rx="6"/>
+      <rect x="80" y="360" width="32" height="52" rx="6"/><rect x="80" y="456" width="32" height="52" rx="6"/>
+    </g>
+    <!-- first-floor awnings -->
+    <rect x="-30" y="640" width="104" height="54" fill="url(#awB)"/><rect x="-30" y="0" width="104" height="8" fill="url(#scB)" transform="translate(0 694)"/>
+    <rect x="66" y="652" width="110" height="54" fill="url(#awR)"/><rect x="66" y="0" width="110" height="8" fill="url(#scR)" transform="translate(0 706)"/>
+    <g fill="#dbe6ff">
+      <rect x="-6" y="712" width="62" height="120" rx="6"/><rect x="84" y="724" width="80" height="110" rx="6"/>
+    </g>
+    <rect x="-30" y="630" width="104" height="14" rx="7" fill="#fff"/>
+    <rect x="66" y="642" width="110" height="14" rx="7" fill="#fff"/>
+    <!-- ground-floor awnings -->
+    <rect x="-30" y="930" width="104" height="60" fill="url(#awO)"/><rect x="-30" y="0" width="104" height="8" fill="url(#scO)" transform="translate(0 990)"/>
+    <rect x="66" y="946" width="110" height="60" fill="url(#awB)"/><rect x="66" y="0" width="110" height="8" fill="url(#scB)" transform="translate(0 1006)"/>
+    <rect x="-30" y="920" width="104" height="14" rx="7" fill="#fff"/>
+    <rect x="66" y="936" width="110" height="14" rx="7" fill="#fff"/>
+    <g fill="#dbe6ff">
+      <rect x="-6" y="1010" width="66" height="200" rx="6"/><rect x="84" y="1026" width="80" height="184" rx="6"/>
+    </g>
+  </g>
+
+  <!-- one new shop, right -->
+  <g>
+    <rect x="860" y="650" width="240" height="1270" fill="#f4f1ea"/>
+    <rect x="850" y="650" width="260" height="20" fill="#a26b47"/>
+    <rect x="846" y="632" width="270" height="22" rx="11" fill="#fff"/>
+    <rect x="900" y="800" width="200" height="64" fill="url(#awG)"/><rect x="900" y="0" width="200" height="9" fill="url(#scG)" transform="translate(0 864)"/>
+    <rect x="900" y="790" width="200" height="14" rx="7" fill="#fff"/>
+    <rect x="936" y="884" width="164" height="236" rx="8" fill="#dbe6ff"/>
+    <rect x="1010" y="884" width="8" height="236" fill="#f4f1ea"/>
+    <!-- potted tree -->
+    <rect x="1030" y="1090" width="12" height="90" fill="#a26b47"/>
+    <circle cx="1036" cy="1040" r="58" fill="#2f9e6e"/>
+    <circle cx="1004" cy="1070" r="38" fill="#3fb57f"/>
+    <circle cx="1068" cy="1064" r="40" fill="#3fb57f"/>
+    <path d="M990 1000 q 46 -34 92 0 q -46 -12 -92 0 z" fill="#fff"/>
+    <path d="M990 1180 h 92 l -12 86 h -68 z" fill="#e07a5f"/>
+  </g>
+
+  <!-- robin on the new shop's snowy roof, peeking round the phone's corner -->
+  <g class="m-robin">
+    <path d="M992 608 l 34 -14 l -10 26 z" fill="#1c2b4d"/>
+    <ellipse cx="978" cy="612" rx="30" ry="22" fill="#2a3f78"/>
+    <circle cx="954" cy="594" r="16" fill="#2a3f78"/>
+    <path d="M950 604 C 948 622, 962 634, 980 632 C 966 626, 958 616, 960 600 Z" fill="#f59323"/>
+    <path d="M940 592 l -14 5 l 14 4 z" fill="#ffb84d"/>
+    <circle cx="950" cy="590" r="3.2" fill="#fff"/>
+    <path d="M972 632 v 6 M984 632 v 6" stroke="#1c2b4d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- falling snow at the sides -->
+  <g fill="#fff">
+    <circle class="m-snow" cx="160" cy="90" r="5"/><circle class="m-snow m-snow-b" cx="320" cy="170" r="4"/><circle class="m-snow" cx="470" cy="60" r="5"/><circle class="m-snow m-snow-b" cx="600" cy="210" r="4"/>
+    <circle class="m-snow" cx="700" cy="110" r="5"/><circle class="m-snow m-snow-b" cx="1020" cy="300" r="5"/><circle class="m-snow" cx="980" cy="420" r="4"/><circle class="m-snow m-snow-b" cx="1050" cy="520" r="5"/>
+    <circle class="m-snow" cx="1000" cy="720" r="4"/><circle class="m-snow m-snow-b" cx="1060" cy="1320" r="5"/><circle class="m-snow" cx="30" cy="1290" r="4"/><circle class="m-snow m-snow-b" cx="100" cy="1400" r="5"/>
+  </g>
+
+  <!-- snowy pavement -->
+  <rect y="1270" width="1080" height="650" fill="#fff"/>
+  <rect y="1270" width="1080" height="12" fill="#dbe6ff"/>
+</svg>

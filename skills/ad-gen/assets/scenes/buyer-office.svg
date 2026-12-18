@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- plain navy wall -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <!-- plain shelf with a small speaker, story-only band -->
+  <rect x="610" y="200" width="330" height="16" rx="5" fill="#0d1529"/>
+  <rect x="660" y="74" width="104" height="126" rx="20" fill="#2a3f78"/>
+  <circle cx="712" cy="112" r="16" fill="#16223e"/>
+  <circle cx="712" cy="160" r="26" fill="#16223e"/>
+  <circle cx="712" cy="160" r="9" fill="#2a3f78"/>
+  <path d="M800 200 C 790 170, 800 150, 824 140 C 832 166, 826 186, 812 200 Z" fill="#3fb57f"/>
+  <path d="M812 200 C 830 176, 852 170, 872 174 C 864 194, 842 200, 820 200 Z" fill="#2f9e6e"/>
+  <!-- monitor glow, the one light source -->
+  <circle cx="40" cy="900" r="300" fill="#7aa2ff" opacity=".07"/>
+  <circle cx="40" cy="900" r="190" fill="#7aa2ff" opacity=".07"/>
+  <!-- second monitor, left: a grid of plain ad tiles -->
+  <g>
+    <rect x="-170" y="664" width="300" height="440" rx="20" fill="#0b1220"/>
+    <rect x="-154" y="680" width="268" height="408" rx="8" fill="#2a3f78"/>
+    <g>
+      <rect x="-60" y="700" width="76" height="96" rx="8" fill="#e85d75"/>
+      <rect x="26" y="700" width="76" height="96" rx="8" fill="#ffd66b"/>
+      <rect x="-60" y="808" width="76" height="96" rx="8" fill="#3fb57f"/>
+      <rect class="m-tile" x="26" y="808" width="76" height="96" rx="8" fill="#7aa2ff"/>
+      <rect x="-60" y="916" width="76" height="96" rx="8" fill="#ffb84d"/>
+      <rect x="26" y="916" width="76" height="96" rx="8" fill="#e85d75"/>
+    </g>
+    <rect x="-40" y="1104" width="52" height="250" fill="#0b1220"/>
+    <rect x="-90" y="1348" width="170" height="18" rx="8" fill="#0b1220"/>
+  </g>
+  <!-- wall shelf, right, with a snake plant peeking round the phone's top-right corner -->
+  <g>
+    <g class="m-leaves">
+    <path d="M972 820 C 950 720, 920 650, 880 590 C 940 620, 980 700, 992 820 Z" fill="#2f9e6e"/>
+    <path d="M996 820 C 990 700, 994 610, 1010 530 C 1040 620, 1030 720, 1018 820 Z" fill="#3fb57f"/>
+    <path d="M1020 820 C 1040 720, 1070 660, 1110 620 C 1090 700, 1060 770, 1040 820 Z" fill="#2f9e6e"/>
+    </g>
+    <path d="M950 812 h 110 l -12 76 h -86 z" fill="#e07a5f"/>
+    <rect x="900" y="886" width="200" height="16" rx="5" fill="#0d1529"/>
+  </g>
+  <!-- desk -->
+  <rect y="1366" width="1080" height="554" fill="#a26b47"/>
+  <rect y="1366" width="1080" height="30" fill="#b97d55"/>
+  <!-- headphones on a stand, right -->
+  <g>
+    <ellipse cx="1030" cy="1368" rx="56" ry="11" fill="#0b1220"/>
+    <rect x="1024" y="1160" width="12" height="208" fill="#0b1220"/>
+    <path d="M966 1240 C 966 1150, 1094 1150, 1094 1240" stroke="#e85d75" stroke-width="18" fill="none"/>
+    <rect x="948" y="1222" width="40" height="84" rx="18" fill="#e85d75"/>
+    <rect x="1072" y="1222" width="40" height="84" rx="18" fill="#e85d75"/>
+    <rect x="980" y="1234" width="12" height="60" rx="6" fill="#0b1220"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+/* night-train-2: scene motion, played in videos only. */
+.m-steam { animation: m19-steam 2.6838s ease-in-out infinite }
+.m-streaks { animation: m19-pass 3.5784s ease-in-out infinite }
+@keyframes m19-steam { 0%, 100% { transform: translateY(0); opacity: 1 } 60% { transform: translateY(-12px); opacity: 0 } 61% { transform: translateY(6px); opacity: 0 } }
+@keyframes m19-pass { 0%, 100% { transform: translateX(0); opacity: 1 } 45% { transform: translateX(-24px); opacity: 0 } 55% { transform: translateX(24px); opacity: 0 } }

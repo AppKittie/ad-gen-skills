@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852">
+  <defs>
+    <linearGradient id="a01dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset=".35" stop-color="#16223e"/>
+      <stop offset=".58" stop-color="#2a3f78"/>
+      <stop offset=".78" stop-color="#4d7dff"/>
+    </linearGradient>
+  </defs>
+  <rect width="393" height="852" fill="url(#a01dusk)"/>
+  <g fill="#fff" opacity=".85">
+    <circle cx="14" cy="120" r="1.6"/><circle cx="380" cy="200" r="1.4"/><circle cx="12" cy="292" r="1.3"/>
+    <circle cx="160" cy="448" r="1.6"/><circle cx="250" cy="438" r="1.3"/><circle cx="118" cy="476" r="1.2"/>
+    <circle cx="300" cy="470" r="1.5"/><circle cx="208" cy="492" r="1.2"/>
+  </g>
+  <!-- thin moon -->
+  <path d="M62 438 A 20 20 0 1 0 62 478 A 15 20 0 1 1 62 438 Z" fill="#ffe7a1"/>
+  <!-- low rolling hills -->
+  <path d="M0 520 C 60 492, 120 496, 190 520 C 260 544, 320 500, 393 508 V 852 H 0 Z" fill="#1c2b4d"/>
+  <path d="M0 566 C 90 540, 170 552, 240 572 C 300 588, 350 560, 393 556 V 852 H 0 Z" fill="#16223e"/>
+  <path d="M0 640 C 120 610, 250 630, 393 612 V 852 H 0 Z" fill="#0b1220"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "ad-gen-engine",
+  "private": true,
+  "type": "module",
+  "description": "Renders ad-gen ads: stills, videos, contact sheets and the gallery.",
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

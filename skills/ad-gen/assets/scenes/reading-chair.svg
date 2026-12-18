@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- paper wall -->
+  <rect width="1080" height="1920" fill="#f4f1ea"/>
+  <rect y="1560" width="1080" height="360" fill="#e4dfd3"/>
+  <!-- story-only band: a plain wall clock -->
+  <circle cx="540" cy="140" r="76" fill="#2a3f78"/>
+  <circle cx="540" cy="140" r="62" fill="#fff"/>
+  <path d="M540 140 L 540 96 M540 140 L 572 154" stroke="#2a3f78" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="540" cy="140" r="7" fill="#e85d75"/>
+  <!-- window, left: low winter sun, snow on the sill outside -->
+  <g>
+    <rect x="-40" y="612" width="270" height="490" rx="16" fill="#fff"/>
+    <rect x="-24" y="628" width="238" height="458" rx="8" fill="#dbe6ff"/>
+    <circle cx="70" cy="980" r="110" fill="#ffd66b" opacity=".28"/>
+    <circle cx="70" cy="980" r="58" fill="#ffd66b" opacity=".6"/>
+    <path d="M-24 1040 Q 40 1000 110 1030 Q 170 1052 214 1024 L 214 1086 L -24 1086 Z" fill="#fff"/>
+    <g fill="#fff"><circle cx="20" cy="690" r="5"/><circle cx="74" cy="760" r="4"/><circle cx="30" cy="850" r="5"/><circle cx="110" cy="700" r="4"/></g>
+    <rect x="92" y="628" width="10" height="458" fill="#fff"/>
+    <rect x="-50" y="1096" width="300" height="24" rx="8" fill="#e4dfd3"/>
+  </g>
+  <!-- reading chair arm, a cat's tail curling up behind it -->
+  <path class="m-tail" d="M114 1250 C 80 1210, 64 1170, 76 1134 C 88 1102, 124 1102, 128 1128 C 130 1144, 116 1152, 106 1142" stroke="#2a3f78" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <ellipse cx="31" cy="1226" rx="36" ry="22" fill="#2a3f78"/>
+  <path d="M2 1222 L 12 1180 L 32 1214 Z M30 1214 L 50 1178 L 60 1222 Z" fill="#2a3f78"/>
+  <rect x="-60" y="1216" width="190" height="460" rx="60" fill="#e07a5f"/>
+  <path d="M90 1300 v 380" stroke="#c96a50" stroke-width="10" stroke-linecap="round"/>
+  <!-- tall plant, right, leaf tips round the phone's top-right corner -->
+  <g>
+    <path d="M1030 1500 C 1020 1200, 1000 900, 980 640" stroke="#2f9e6e" stroke-width="14" fill="none"/>
+    <path d="M1040 1490 C 1040 1250, 1050 1050, 1060 900" stroke="#3fb57f" stroke-width="8" fill="none"/>
+    <path d="M992 1488 h 84 l -10 76 h -64 z" fill="#e07a5f"/>
+    <rect x="986" y="1478" width="96" height="16" rx="5" fill="#c96a50"/>
+    <path d="M982 650 C 930 630, 900 590, 902 548 C 950 558, 980 600, 982 650 Z" fill="#3fb57f"/>
+    <path d="M986 690 C 1030 650, 1080 640, 1110 650 C 1090 700, 1040 720, 986 690 Z" fill="#2f9e6e"/>
+    <path d="M996 820 C 950 800, 930 760, 940 720 C 985 735, 1000 775, 996 820 Z" fill="#2f9e6e"/>
+    <path d="M1006 900 C 1050 870, 1090 870, 1110 880 C 1090 920, 1050 935, 1006 900 Z" fill="#3fb57f"/>
+  </g>
+  <!-- side table with a coffee cup and a folded newspaper -->
+  <g>
+    <rect x="944" y="1110" width="170" height="18" rx="6" fill="#b97d55"/>
+    <rect x="1010" y="1128" width="14" height="420" fill="#a26b47"/>
+    <path d="M970 1110 l 6 -26 h 110 l 6 26 z" fill="#fff"/>
+    <rect x="976" y="1084" width="116" height="8" fill="#e4dfd3"/>
+    <ellipse cx="1046" cy="1076" rx="42" ry="8" fill="#fff"/>
+    <path d="M1022 1074 v -44 a 6 6 0 0 1 6 -6 h 40 a 6 6 0 0 1 6 6 v 44 z" fill="#2554e8"/>
+    <path d="M1074 1036 c 22 0 22 30 0 30" stroke="#2554e8" stroke-width="8" fill="none"/>
+    <path class="m-steam" d="M1036 1012 c -12 -16 12 -24 0 -42 M1058 1012 c -12 -16 12 -24 0 -42" stroke="#d6cfc0" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

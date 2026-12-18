@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale wall with a panelled lower half -->
+  <rect width="1080" height="1920" fill="#eef3ff"/>
+  <rect y="1320" width="1080" height="600" fill="#dbe6ff"/>
+  <rect y="1308" width="1080" height="14" fill="#fff"/>
+  <!-- arched window, story-only band, right -->
+  <g>
+    <path d="M810 270 V 120 A 100 100 0 0 1 1010 120 V 270 Z" fill="#fff"/>
+    <path d="M826 260 V 124 A 84 84 0 0 1 994 124 V 260 Z" fill="#7aa2ff"/>
+    <path d="M858 214 a 26 26 0 0 1 44 -18 a 30 30 0 0 1 52 10 a 20 20 0 0 1 4 38 h -96 a 16 16 0 0 1 -4 -30 z" fill="#fff"/>
+    <rect x="904" y="40" width="12" height="225" fill="#fff"/>
+    <rect x="796" y="262" width="228" height="18" rx="6" fill="#fff"/>
+  </g>
+  <!-- wooden bookshelf, left, with a trailing plant on top -->
+  <g>
+    <rect x="-10" y="676" width="146" height="1244" fill="#b97d55"/>
+    <rect x="-10" y="694" width="124" height="1226" fill="#a26b47"/>
+    <g fill="#b97d55">
+      <rect x="-10" y="920" width="146" height="18"/><rect x="-10" y="1170" width="146" height="18"/>
+      <rect x="-10" y="1420" width="146" height="18"/>
+    </g>
+    <rect x="2" y="802" width="24" height="118" rx="3" fill="#2554e8"/>
+    <rect x="28" y="822" width="20" height="98" rx="3" fill="#ffd66b"/>
+    <rect x="50" y="792" width="28" height="128" rx="3" fill="#e85d75"/>
+    <path d="M82 920 l 18 -104 l 18 3 l -18 101 z" fill="#3fb57f"/>
+    <rect x="0" y="1060" width="22" height="110" rx="3" fill="#3fb57f"/>
+    <rect x="24" y="1042" width="26" height="128" rx="3" fill="#1c2b4d"/>
+    <rect x="52" y="1068" width="22" height="102" rx="3" fill="#f59323"/>
+    <rect x="76" y="1050" width="26" height="120" rx="3" fill="#7aa2ff"/>
+    <rect x="0" y="1300" width="28" height="120" rx="3" fill="#e85d75"/>
+    <rect x="30" y="1320" width="22" height="100" rx="3" fill="#2554e8"/>
+    <rect x="54" y="1294" width="26" height="126" rx="3" fill="#ffd66b"/>
+    <rect x="0" y="1550" width="24" height="120" rx="3" fill="#7aa2ff"/>
+    <rect x="26" y="1530" width="28" height="140" rx="3" fill="#3fb57f"/>
+    <!-- plant pot and leaves on top of the shelf -->
+    <path d="M18 616 h 84 l -10 60 h -64 z" fill="#e07a5f"/>
+    <g class="m-a02-leaves"><path d="M60 616 C 36 590, 30 566, 46 548 C 66 566, 70 592, 60 616 Z" fill="#3fb57f"/>
+    <path d="M62 616 C 84 588, 112 574, 146 576 C 128 600, 96 616, 62 616 Z" fill="#2f9e6e"/>
+    <path d="M58 618 C 30 612, 6 596, -4 574 C 24 572, 46 592, 58 618 Z" fill="#2f9e6e"/></g>
+    <path d="M30 640 C 14 690, 22 740, 6 800" stroke="#2f9e6e" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g fill="#3fb57f"><ellipse cx="20" cy="690" rx="16" ry="10"/><ellipse cx="12" cy="742" rx="15" ry="9"/><ellipse cx="6" cy="792" rx="14" ry="9"/></g>
+  </g>
+  <!-- wall shelf, right, with a steaming mug at the phone's top-right corner -->
+  <g>
+    <rect x="930" y="700" width="160" height="16" rx="4" fill="#b97d55"/>
+    <path d="M1046 716 h 30 l -30 40 z" fill="#a26b47"/>
+    <rect x="952" y="618" width="80" height="82" rx="14" fill="#ffd66b"/>
+    <path d="M1032 638 c 32 0 32 44 0 44" stroke="#ffd66b" stroke-width="13" fill="none"/>
+    <rect x="952" y="618" width="80" height="14" rx="7" fill="#f59323" opacity=".35"/>
+    <path class="m-a02-steam" d="M976 604 c -16 -14 8 -26 -8 -44 M1004 604 c -14 -16 12 -26 -4 -46" stroke="#7aa2ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <!-- side table, right: a stack of books and a green reading lamp -->
+  <g>
+    <rect x="920" y="1380" width="170" height="20" rx="4" fill="#b97d55"/>
+    <rect x="1040" y="1400" width="18" height="260" fill="#a26b47"/>
+    <rect x="948" y="1350" width="132" height="30" rx="4" fill="#2554e8"/>
+    <rect x="958" y="1322" width="120" height="28" rx="4" fill="#e85d75"/>
+    <rect x="952" y="1296" width="126" height="26" rx="4" fill="#3fb57f"/>
+    <rect x="1000" y="1214" width="12" height="82" fill="#f59323"/>
+    <ellipse cx="1006" cy="1296" rx="40" ry="8" fill="#f59323"/>
+    <path d="M944 1226 C 950 1180, 1062 1180, 1070 1226 Z" fill="#2f9e6e"/>
+    <rect x="944" y="1222" width="126" height="10" rx="5" fill="#3fb57f"/>
+  </g>
+</svg>

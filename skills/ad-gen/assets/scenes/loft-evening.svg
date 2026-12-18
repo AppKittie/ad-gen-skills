@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- loft wall and ceiling beam -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <rect width="1080" height="56" fill="#16223e"/>
+  <!-- string of warm bulbs, story-only top band -->
+  <path d="M-20 70 Q 135 170 290 90 Q 445 190 600 96 Q 755 190 910 90 Q 936 72 946 56" stroke="#0b1220" stroke-width="4" fill="none"/>
+  <g fill="#ffd66b" class="m-bulbs">
+    <circle cx="57" cy="126" r="11"/><circle cx="212" cy="136" r="11"/><circle cx="367" cy="145" r="11"/><circle cx="522" cy="148" r="11"/>
+    <circle cx="677" cy="148" r="11"/><circle cx="832" cy="145" r="11"/>
+  </g>
+  <g fill="#0b1220">
+    <rect x="53" y="106" width="8" height="12" rx="2"/><rect x="208" y="116" width="8" height="12" rx="2"/><rect x="363" y="125" width="8" height="12" rx="2"/>
+    <rect x="518" y="128" width="8" height="12" rx="2"/><rect x="673" y="128" width="8" height="12" rx="2"/><rect x="828" y="125" width="8" height="12" rx="2"/>
+  </g>
+  <!-- toy rocket hanging on a string, peeking round the phone's top-right corner -->
+  <g class="m-rocket">
+  <rect x="1003" y="56" width="3" height="500" fill="#7aa2ff" opacity=".55"/>
+  <g transform="rotate(14 1005 600)">
+    <path d="M1005 546 c 24 18 28 52 23 94 h -46 c -5 -42 -1 -76 23 -94 z" fill="#f4f1ea"/>
+    <path d="M1005 546 c 12 9 19 22 21 36 h -42 c 2 -14 9 -27 21 -36 z" fill="#e85d75"/>
+    <circle cx="1005" cy="604" r="11" fill="#2554e8"/>
+    <path d="M982 614 l -18 32 h 20 z M1028 614 l 18 32 h -20 z" fill="#e85d75"/>
+    <path d="M993 642 q 12 34 12 34 q 0 0 12 -34 z" fill="#ffd66b"/>
+  </g>
+  </g>
+  <!-- whiteboard edge, left, with blank sticky squares -->
+  <g>
+    <rect x="-40" y="660" width="160" height="620" rx="10" fill="#7aa2ff"/>
+    <rect x="-30" y="672" width="138" height="596" rx="4" fill="#f4f1ea"/>
+    <rect x="2" y="716" width="46" height="46" fill="#ffd66b" transform="rotate(-5 25 739)"/>
+    <rect x="60" y="738" width="46" height="46" fill="#e85d75" transform="rotate(6 83 761)"/>
+    <rect x="10" y="812" width="46" height="46" fill="#3fb57f" transform="rotate(3 33 835)"/>
+    <rect x="64" y="842" width="46" height="46" fill="#ffd66b" transform="rotate(-4 87 865)"/>
+    <rect x="4" y="906" width="46" height="46" fill="#e85d75" transform="rotate(-3 27 929)"/>
+    <rect x="58" y="1010" width="46" height="46" fill="#3fb57f" transform="rotate(5 81 1033)"/>
+    <rect x="-40" y="1268" width="170" height="14" rx="4" fill="#7aa2ff"/>
+    <rect x="10" y="1256" width="60" height="12" rx="6" fill="#e85d75"/>
+  </g>
+  <!-- desk -->
+  <rect y="1290" width="1080" height="630" fill="#2a3f78"/>
+  <rect y="1290" width="1080" height="22" fill="#4d7dff"/>
+  <!-- stack of books with a tall plant, right -->
+  <g>
+    <g fill="#2f9e6e">
+      <path d="M1022 1110 C 980 1010, 940 960, 930 860 C 985 900, 1020 980, 1022 1110 Z"/>
+      <path d="M1026 1110 C 1030 980, 1060 880, 1100 800 C 1110 900, 1070 1010, 1026 1110 Z"/>
+    </g>
+    <g fill="#3fb57f">
+      <path d="M1024 1110 C 1000 990, 1000 880, 1030 760 C 1060 870, 1050 990, 1024 1110 Z"/>
+      <path d="M1024 1110 C 1060 1040, 1100 1010, 1130 980 C 1110 1060, 1070 1100, 1024 1110 Z"/>
+    </g>
+    <path d="M976 1100 h 100 l -10 92 h -80 z" fill="#e07a5f"/>
+    <rect x="958" y="1190" width="136" height="32" rx="5" fill="#e85d75"/>
+    <rect x="972" y="1222" width="124" height="34" rx="5" fill="#ffd66b"/>
+    <rect x="962" y="1256" width="140" height="34" rx="5" fill="#2554e8"/>
+  </g>
+</svg>

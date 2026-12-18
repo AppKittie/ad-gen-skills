@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- paper wall -->
+  <rect width="1080" height="1920" fill="#f4f1ea"/>
+  <!-- paper snowflakes on strings, story-only top band -->
+  <g stroke="#7aa2ff" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M190 0 v 156 M820 0 v 118 M930 0 v 196" stroke="#2a3f78" stroke-width="3"/>
+    <g transform="translate(190 200)"><g class="m-flake"><path d="M0 -44 V44 M-38 -22 L38 22 M-38 22 L38 -22"/><path d="M-10 -36 L0 -26 L10 -36 M-10 36 L0 26 L10 36 M-36 -8 L-23 -13 L-27 -27 M36 8 L23 13 L27 27 M-36 8 L-23 13 L-27 27 M36 -8 L23 -13 L27 -27" stroke-width="5"/></g></g>
+    <g transform="translate(820 152)"><g class="m-flake"><path d="M0 -34 V34 M-29 -17 L29 17 M-29 17 L29 -17"/><path d="M-8 -27 L0 -19 L8 -27 M-8 27 L0 19 L8 27 M-27 -6 L-17 -10 L-20 -21 M27 6 L17 10 L20 21 M-27 6 L-17 10 L-20 21 M27 -6 L17 -10 L20 -21" stroke-width="4"/></g></g>
+    <g transform="translate(930 226)"><g class="m-flake"><path d="M0 -30 V30 M-26 -15 L26 15 M-26 15 L26 -15"/><path d="M-7 -24 L0 -17 L7 -24 M-7 24 L0 17 L7 24 M-24 -5 L-15 -9 L-18 -19 M24 5 L15 9 L18 19 M-24 5 L-15 9 L-18 19 M24 -5 L15 -9 L18 -19" stroke-width="4"/></g></g>
+  </g>
+  <!-- window, left: winter sky, snowy rooftop, falling snow -->
+  <g>
+    <rect x="-30" y="612" width="250" height="560" rx="16" fill="#fff"/>
+    <rect x="-14" y="628" width="218" height="528" rx="8" fill="#7aa2ff"/>
+    <path d="M-14 980 L 70 900 L 204 900 L 204 1156 L -14 1156 Z" fill="#2a3f78"/>
+    <path d="M-14 980 L 70 900 L 204 900 L 204 922 L 78 922 L -14 1004 Z" fill="#fff"/>
+    <rect x="20" y="1010" width="34" height="44" rx="4" fill="#ffd66b"/>
+    <rect x="120" y="1010" width="34" height="44" rx="4" fill="#ffd66b"/>
+    <rect x="130" y="862" width="30" height="40" fill="#2a3f78"/>
+    <rect x="126" y="852" width="38" height="14" rx="6" fill="#fff"/>
+    <g fill="#fff">
+      <circle class="m-snow m-snow-c" cx="10" cy="680" r="6"/><circle class="m-snow m-snow-b" cx="70" cy="720" r="5"/><circle class="m-snow m-snow-c" cx="150" cy="670" r="6"/>
+      <circle class="m-snow m-snow-a" cx="40" cy="800" r="5"/><circle class="m-snow m-snow-b" cx="180" cy="770" r="5"/><circle class="m-snow m-snow-a" cx="110" cy="830" r="6"/>
+      <circle class="m-snow m-snow-b" cx="0" cy="880" r="5"/><circle class="m-snow m-snow-a" cx="170" cy="1100" r="5"/><circle class="m-snow m-snow-c" cx="80" cy="1090" r="5"/>
+    </g>
+    <rect x="96" y="628" width="10" height="528" fill="#fff"/>
+    <rect x="-14" y="884" width="218" height="10" fill="#fff"/>
+    <path d="M-14 1156 c 30 -20 60 -20 90 -6 c 30 -16 80 -18 128 6 z" fill="#fff"/>
+    <rect x="-40" y="1164" width="280" height="26" rx="8" fill="#eef3ff"/>
+  </g>
+  <!-- knitted bobble hat on a peg round the phone's top-right corner, striped scarf hanging below -->
+  <g>
+    <rect x="1018" y="680" width="40" height="230" rx="8" fill="#2a3f78"/>
+    <rect x="1062" y="680" width="40" height="190" rx="8" fill="#2a3f78"/>
+    <g fill="#fff">
+      <rect x="1018" y="760" width="40" height="12"/><rect x="1018" y="800" width="40" height="12"/><rect x="1018" y="868" width="40" height="12"/>
+      <rect x="1062" y="740" width="40" height="12"/><rect x="1062" y="780" width="40" height="12"/><rect x="1062" y="830" width="40" height="12"/>
+    </g>
+    <path d="M1024 910 v 16 M1038 910 v 16 M1052 910 v 16 M1068 870 v 16 M1082 870 v 16 M1096 870 v 16" stroke="#2a3f78" stroke-width="5" stroke-linecap="round"/>
+    <path d="M950 676 C 950 598, 1070 598, 1070 676 Z" fill="#e85d75"/>
+    <path d="M962 640 C 990 630, 1030 630, 1058 640" stroke="#fff" stroke-opacity=".55" stroke-width="8" fill="none"/>
+    <rect x="942" y="664" width="136" height="36" rx="12" fill="#e85d75"/>
+    <path d="M960 670 v 24 M980 670 v 24 M1000 670 v 24 M1020 670 v 24 M1040 670 v 24 M1060 670 v 24" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="1010" cy="596" r="24" fill="#fff"/>
+  </g>
+  <!-- desk -->
+  <rect y="1240" width="1080" height="680" fill="#fff"/>
+  <rect y="1240" width="1080" height="20" fill="#eef3ff"/>
+  <!-- coin jar and mug, right -->
+  <g>
+    <rect x="966" y="1130" width="70" height="112" rx="14" fill="#fff" opacity=".65"/>
+    <rect x="972" y="1116" width="58" height="18" rx="5" fill="#2a3f78"/>
+    <ellipse cx="1000" cy="1222" rx="26" ry="8" fill="#ffb84d"/>
+    <ellipse cx="1000" cy="1212" rx="26" ry="8" fill="#ffd66b"/>
+    <ellipse cx="994" cy="1200" rx="22" ry="7" fill="#ffb84d"/>
+    <rect x="1046" y="1160" width="70" height="82" rx="12" fill="#3fb57f"/>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd2ff"/>
+      <stop offset=".55" stop-color="#dbe6ff"/>
+      <stop offset="1" stop-color="#eef3ff"/>
+    </linearGradient>
+  </defs>
+  <!-- sky -->
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <!-- sun, story-only band -->
+  <circle cx="190" cy="140" r="128" fill="#fff" opacity=".35"/>
+  <circle cx="190" cy="140" r="88" fill="#fff" opacity=".45"/>
+  <circle cx="190" cy="140" r="56" fill="#ffd66b"/>
+  <!-- clouds, story-only band -->
+  <g fill="#fff">
+    <rect x="640" y="150" width="230" height="46" rx="23"/>
+    <rect x="690" y="118" width="120" height="56" rx="28"/>
+    <rect x="420" y="232" width="150" height="34" rx="17" opacity=".8"/>
+  </g>
+  <!-- far city at the sides -->
+  <g fill="#c9d9ff">
+    <rect x="-10" y="1010" width="70" height="400"/><rect x="52" y="1080" width="90" height="330"/>
+    <rect x="950" y="1040" width="60" height="370"/><rect x="1004" y="960" width="90" height="450"/>
+  </g>
+  <!-- parapet and deck -->
+  <rect x="0" y="1330" width="1080" height="160" fill="#f4f1ea"/>
+  <rect x="0" y="1316" width="1080" height="22" rx="6" fill="#fff"/>
+  <rect x="0" y="1490" width="1080" height="430" fill="#b97d55"/>
+  <g fill="#a26b47"><rect x="0" y="1560" width="1080" height="8"/><rect x="0" y="1650" width="1080" height="8"/><rect x="0" y="1750" width="1080" height="8"/></g>
+  <!-- olive tree in a pot, left -->
+  <g>
+    <g class="m-tree">
+    <path d="M70 1170 C 62 1080, 86 1000, 72 930" stroke="#a26b47" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M74 1010 C 40 980, 20 950, 6 900" stroke="#a26b47" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M76 980 C 110 950, 130 910, 150 870" stroke="#a26b47" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#2f9e6e">
+      <ellipse cx="20" cy="860" rx="70" ry="52"/><ellipse cx="96" cy="820" rx="78" ry="60"/>
+      <ellipse cx="150" cy="880" rx="58" ry="44"/><ellipse cx="0" cy="950" rx="48" ry="38"/>
+    </g>
+    <g fill="#a8e6c1">
+      <ellipse cx="40" cy="840" rx="16" ry="7" transform="rotate(-24 40 840)"/><ellipse cx="96" cy="800" rx="16" ry="7" transform="rotate(18 96 800)"/>
+      <ellipse cx="126" cy="860" rx="16" ry="7" transform="rotate(-30 126 860)"/><ellipse cx="10" cy="930" rx="15" ry="7" transform="rotate(20 10 930)"/>
+      <ellipse cx="62" cy="880" rx="15" ry="7" transform="rotate(30 62 880)"/>
+    </g>
+    <g fill="#3fb57f"><circle cx="70" cy="852" r="9"/><circle cx="138" cy="896" r="8"/><circle cx="18" cy="886" r="8"/></g>
+    </g>
+    <path d="M-10 1160 h 170 l -22 150 h -126 z" fill="#e07a5f"/>
+    <rect x="-18" y="1150" width="186" height="30" rx="8" fill="#e85d75"/>
+  </g>
+  <!-- umbrella pole, right -->
+  <rect x="1066" y="650" width="14" height="670" fill="#f4f1ea"/>
+  <!-- bench with laptop bag and bottle, right -->
+  <g>
+    <rect x="930" y="1196" width="170" height="26" rx="8" fill="#a26b47"/>
+    <rect x="950" y="1222" width="16" height="96" fill="#a26b47"/><rect x="1060" y="1222" width="16" height="96" fill="#a26b47"/>
+    <path d="M950 1110 h 112 l 8 86 h -128 z" fill="#e07a5f"/>
+    <path d="M968 1110 c 0 -46, 76 -46, 76 0" stroke="#e07a5f" stroke-width="10" fill="none"/>
+    <rect x="946" y="1138" width="120" height="10" fill="#e85d75"/>
+    <rect x="1018" y="1090" width="40" height="106" rx="12" fill="#2554e8"/>
+    <rect x="1024" y="1074" width="28" height="22" rx="6" fill="#1c2b4d"/>
+    <rect x="1018" y="1130" width="40" height="18" fill="#4d7dff"/>
+  </g>
+  <!-- striped umbrella, peeking round the top-right corner -->
+  <clipPath id="can"><path d="M870 620 C 930 520, 1010 470, 1130 446 L 1130 620 Z"/></clipPath>
+  <g transform="translate(0 90)">
+  <g clip-path="url(#can)">
+    <rect x="860" y="430" width="280" height="200" fill="#ffd66b"/>
+    <path d="M1130 440 L 870 620 L 930 620 Z M1130 440 L 990 620 L 1050 620 Z" fill="#fff"/>
+  </g>
+  <path d="M870 619 q 30 26 60 0 z M990 619 q 30 26 60 0 z" fill="#fff"/>
+  <path d="M930 619 q 30 26 60 0 z M1050 619 q 30 26 60 0 z" fill="#ffd66b"/>
+  <!-- pigeon on the canopy -->
+  <g>
+    <ellipse cx="1004" cy="462" rx="40" ry="28" fill="#9fb0d6"/>
+    <path d="M970 462 l -32 -12 l 22 24 z" fill="#7d8fb8"/>
+    <g class="m-head">
+    <circle cx="1034" cy="432" r="20" fill="#9fb0d6"/>
+    <path d="M1024 448 q 14 10 28 2 q -4 -14 -14 -16 z" fill="#3fb57f" opacity=".8"/>
+    <circle cx="1040" cy="428" r="4" fill="#0b1220"/>
+    <path d="M1053 432 l 14 5 l -14 4 z" fill="#f59323"/>
+    </g>
+    <ellipse cx="994" cy="466" rx="22" ry="12" fill="#7d8fb8"/>
+    <path d="M998 488 v 10 M1014 488 v 10" stroke="#f59323" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>

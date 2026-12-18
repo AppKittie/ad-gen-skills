@@ -1,0 +1,25 @@
+id,statement,value,source,as_of
+F01,Imprint: Visual Micro Learning: Meta ads that started 11-17 Dec 2026 (ads in AppKittie's index),65,"AppKittie search_ads (appSlug app-imprint-visual-micro-learning-id1482780647, adSource meta, startedAfter 2026-12-11) pagination.totalCount",2026-12-17
+F02,Deepstash: Smarter Every Day!: Meta ads that started 11-17 Dec 2026 (ads in AppKittie's index),11,"AppKittie search_ads (appSlug app-deepstash-smarter-every-day-id1445023295, adSource meta, startedAfter 2026-12-11) pagination.totalCount",2026-12-17
+F03,Imprint est. Meta ad spend in the last 7 days,$32.9K (32913.72) est.,AppKittie search_apps meta_ads_estimated_spend_7d_usd,2026-12-17
+F04,Cal AI - Calorie Tracker: est. monthly revenue on the App Store (30 days),$2M (2000000) est.,"AppKittie get_app_detail 6480417616 (record updated 2026-12-15)",2026-12-17
+F05,Cal AI - Calorie Tracker: est. monthly downloads on the App Store (30 days),310K (310000) est.,"AppKittie get_app_detail 6480417616 (record updated 2026-12-15)",2026-12-17
+F06,"appkittie.com/apps/cal-ai exists with title ""Cal AI Revenue and Downloads (2026)"" and h1 ""How much does Cal AI make?"", showing Revenue / month (est.) and Downloads / month (est.) per store",page,"https://www.appkittie.com/apps/cal-ai (read 17 Dec 2026)",2026-12-17
+F07,Stella - Manifest Anything: released on the App Store,28 Jan 2026,AppKittie search_apps app_released_date_timestamp 1769587200,2026-12-17
+F08,Stella - Manifest Anything: est. monthly revenue on the App Store,$300K (300000) est.,"AppKittie search_apps (categories Health & Fitness, releasedAfter 2026-01-01, sortBy revenue): rank 1",2026-12-17
+F09,Tipple: Alcohol Moderation Pet: est. monthly revenue on the App Store (released 15 May 2026),$240K (240000) est.,AppKittie search_apps (same query): rank 2,2026-12-17
+F10,MacroFactor Workouts: Tracker: est. monthly revenue on the App Store (released 12 Jan 2026),$180K (180000) est.,AppKittie search_apps (same query): rank 3,2026-12-17
+F11,Formo - Calorie Counter: est. monthly revenue on the App Store (released 20 Jan 2026),$130K (130000) est.,AppKittie search_apps (same query): rank 4,2026-12-17
+F12,PictureThis - Plant Identifier: Meta video ad meta_ad_1117176943488119 running days (started 25 Jan 2025; last seen delivering 15 Dec 2026),691,AppKittie get_ad_detail running_days,2026-12-17
+F13,PictureThis - Plant Identifier: est. monthly revenue on the App Store,$5.0M (5006530.43) est.,AppKittie get_ad_detail app_revenue,2026-12-17
+F14,NeatEat Recipes & Meal Planner: est. monthly downloads on the App Store,200K (200000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
+F15,NeatEat Recipes & Meal Planner: change in est. monthly downloads over 30 days,+1822% (1822.34) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +29.4% in 30 days, +167.5% in 90 days)",2026-12-17
+F16,ReelyGo - Stream Short Dramas: est. monthly downloads on the App Store,370K (370000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
+F17,ReelyGo - Stream Short Dramas: change in est. monthly downloads over 30 days,+1819% (1818.69) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +93.9% in 30 days)",2026-12-17
+F18,Tipple: Alcohol Moderation Pet: est. monthly downloads on the App Store,50K (50000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
+F19,Tipple: Alcohol Moderation Pet: change in est. monthly downloads over 30 days,+315% (314.87) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +24.1% in 30 days, +127.2% in 60 days)",2026-12-17
+F20,"Sparklines for F14-F19: est. monthly downloads, 19 Sep-16 Dec 2026, every 3 days (last known value)",series,AppKittie get_app_historicals downloads 90d (values in specs/A05.json),2026-12-17
+F21,"Keyword ""habit tracker"", US App Store: popularity / difficulty (0-100)",86 / 34,AppKittie batch_keyword_difficulty,2026-12-17
+F22,"Keyword ""habit builder"", US App Store: popularity / difficulty (0-100)",57 / 21,AppKittie batch_keyword_difficulty,2026-12-17
+F23,"Keyword ""routine planner"", US App Store: popularity / difficulty (0-100)",41 / 18,AppKittie batch_keyword_difficulty,2026-12-17
+F24,Apps covered by AppKittie (App Store and Google Play),2M+,AppKittie MCP README (mcp/README.md),2026-12-17

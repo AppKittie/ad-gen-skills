@@ -1,0 +1,10 @@
+/* kitchen-blinds-basil: scene motion, played in videos only. */
+.m-basil { transform-box: view-box; transform-origin: 996px 640px; animation: a13-basil 4.2s ease-in-out infinite }
+.m-steam { transform-box: fill-box; transform-origin: center bottom; animation: a13-steam 2.8s ease-in-out infinite }
+@keyframes a13-basil { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(2.5deg) } 75% { transform: rotate(-2.5deg) } }
+@keyframes a13-steam {
+  0%, 100% { transform: none; opacity: 1 }
+  25% { transform: translate(2px, -5px); opacity: .8 }
+  50% { transform: translate(0, -9px); opacity: .45 }
+  75% { transform: translate(-2px, -5px); opacity: .8 }
+}

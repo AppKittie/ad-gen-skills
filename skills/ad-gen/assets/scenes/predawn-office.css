@@ -1,0 +1,13 @@
+/* predawn-office: scene motion, played in videos only. */
+.m-steam { transform-box: fill-box; transform-origin: center bottom; animation: m-steam 2.4s ease-in-out infinite }
+.m-star1, .m-star2, .m-star3 { animation-duration: 2.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite }
+.m-star1 { animation-name: m-tw1 }
+.m-star2 { animation-name: m-tw2 }
+.m-star3 { animation-name: m-tw3 }
+@keyframes m-steam {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 1 }
+  50% { transform: translateY(-8px) scaleY(1.08); opacity: .45 }
+}
+@keyframes m-tw1 { 0%, 40%, 100% { opacity: 1 } 20% { opacity: .25 } }
+@keyframes m-tw2 { 0%, 30%, 70%, 100% { opacity: 1 } 50% { opacity: .25 } }
+@keyframes m-tw3 { 0%, 60%, 100% { opacity: 1 } 80% { opacity: .25 } }

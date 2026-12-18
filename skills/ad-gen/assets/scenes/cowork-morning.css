@@ -1,0 +1,7 @@
+/* cowork-morning: scene motion, played in videos only. */
+.m-plant { transform-box: view-box; transform-origin: 90px 0px; animation: m-sway 3.95s ease-in-out infinite }
+@keyframes m-sway {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(-1deg) }
+  75% { transform: rotate(1deg) }
+}

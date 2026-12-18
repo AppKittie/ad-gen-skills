@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale sky-blue wall -->
+  <rect width="1080" height="1920" fill="#eef3ff"/>
+  <!-- ceiling and pendant lamp, story-only band -->
+  <rect width="1080" height="54" fill="#dbe6ff"/>
+  <rect x="318" y="54" width="4" height="104" fill="#2a3f78"/>
+  <path d="M262 214 C 262 170, 290 152, 320 152 C 350 152, 378 170, 378 214 Z" fill="#2554e8"/>
+  <ellipse cx="320" cy="216" rx="24" ry="9" fill="#ffd66b"/>
+  <!-- big window, left, with a hot-air balloon rising -->
+  <g>
+    <rect x="-60" y="628" width="300" height="640" rx="18" fill="#fff"/>
+    <rect x="-44" y="644" width="268" height="608" rx="10" fill="#7aa2ff"/>
+    <ellipse cx="18" cy="728" rx="44" ry="15" fill="#fff" opacity=".85"/>
+    <ellipse cx="44" cy="716" rx="28" ry="14" fill="#fff" opacity=".85"/>
+    <ellipse cx="86" cy="1040" rx="40" ry="12" fill="#fff" opacity=".7"/>
+    <path d="M-44 1150 C 20 1100, 110 1120, 224 1080 L 224 1252 L -44 1252 Z" fill="#a8e6c1"/>
+    <path d="M-44 1200 C 50 1160, 150 1190, 224 1170 L 224 1252 L -44 1252 Z" fill="#3fb57f"/>
+    <!-- balloon -->
+    <g class="m-balloon"><g transform="translate(58 880)">
+      <path d="M0 -62 C 40 -62, 52 -30, 46 -6 C 40 18, 14 36, 8 52 L -8 52 C -14 36, -40 18, -46 -6 C -52 -30, -40 -62, 0 -62 Z" fill="#e85d75"/>
+      <path d="M0 -62 C 18 -62, 22 -30, 19 -6 C 16 18, 6 36, 4 52 L -4 52 C -6 36, -16 18, -19 -6 C -22 -30, -18 -62, 0 -62 Z" fill="#ffd66b"/>
+      <path d="M-8 52 L -11 72 M8 52 L 11 72" stroke="#a26b47" stroke-width="3"/>
+      <rect x="-14" y="70" width="28" height="22" rx="4" fill="#a26b47"/>
+    </g></g>
+    <rect x="96" y="644" width="12" height="608" fill="#fff"/>
+    <rect x="-44" y="942" width="268" height="12" fill="#fff"/>
+    <rect x="-70" y="1262" width="330" height="24" rx="8" fill="#dbe6ff"/>
+  </g>
+  <!-- desk -->
+  <rect y="1330" width="1080" height="590" fill="#dbe6ff"/>
+  <rect y="1318" width="1080" height="22" fill="#fff"/>
+  <!-- pencil cup, right -->
+  <g>
+    <rect x="962" y="1168" width="10" height="96" rx="4" fill="#ffd66b" transform="rotate(-10 967 1264)"/>
+    <rect x="980" y="1180" width="10" height="90" rx="4" fill="#e85d75" transform="rotate(8 985 1270)"/>
+    <rect x="958" y="1244" width="48" height="76" rx="8" fill="#2554e8"/>
+  </g>
+  <!-- tall potted plant, right; top leaves peek round the phone's top-right corner -->
+  <g>
+    <g class="m-plant">
+    <path d="M1062 1214 C 1050 1000, 1040 820, 990 610" stroke="#2f9e6e" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#3fb57f">
+      <ellipse cx="936" cy="602" rx="62" ry="28" transform="rotate(-28 936 602)"/>
+      <ellipse cx="1046" cy="672" rx="58" ry="27" transform="rotate(-38 1046 672)"/>
+      <ellipse cx="1060" cy="904" rx="58" ry="27" transform="rotate(-30 1060 904)"/>
+      <ellipse cx="1072" cy="1128" rx="54" ry="25" transform="rotate(-24 1072 1128)"/>
+    </g>
+    <g fill="#2f9e6e">
+      <ellipse cx="972" cy="768" rx="58" ry="27" transform="rotate(32 972 768)"/>
+      <ellipse cx="1000" cy="1010" rx="56" ry="26" transform="rotate(26 1000 1010)"/>
+    </g>
+    </g>
+    <path d="M1004 1214 h 120 l -14 106 h -92 z" fill="#f59323"/>
+    <rect x="996" y="1204" width="136" height="22" rx="6" fill="#e07a5f"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+/* winter-office: scene motion, played in videos only. */
+.m-snow-a { animation: a37-snow-a 4s ease-in-out infinite }
+.m-snow-b { animation: a37-snow-b 4s ease-in-out infinite }
+.m-flake1, .m-flake3 { transform-box: fill-box; transform-origin: center }
+.m-flake1 { animation: a37-turn-1 4s ease-in-out infinite }
+.m-flake3 { animation: a37-turn-3 4s ease-in-out infinite }
+@keyframes a37-snow-a {
+  0%, 100% { transform: translate(0, 0) }
+  50% { transform: translate(5px, 9px) }
+}
+@keyframes a37-snow-b {
+  0%, 100% { transform: translate(0, 0) }
+  50% { transform: translate(-4px, 7px) }
+}
+@keyframes a37-turn-1 {
+  0%, 60%, 100% { transform: scaleX(1) }
+  30% { transform: scaleX(.75) }
+}
+@keyframes a37-turn-3 {
+  0%, 40%, 100% { transform: scaleX(1) }
+  70% { transform: scaleX(.75) }
+}

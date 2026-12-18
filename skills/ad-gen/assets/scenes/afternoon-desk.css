@@ -1,0 +1,7 @@
+/* afternoon-desk: scene motion, played in videos only. */
+.m-vines { transform-box: fill-box; transform-origin: center top; animation: m23-vines 4.65s ease-in-out infinite }
+@keyframes m23-vines {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(1.6deg) }
+  75% { transform: rotate(-1.6deg) }
+}

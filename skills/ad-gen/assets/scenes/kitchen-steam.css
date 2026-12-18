@@ -1,0 +1,26 @@
+/* kitchen-steam: scene motion, played in videos only. */
+.m-w1, .m-w2, .m-w3, .m-w4 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation-duration: 3.03s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.m-w1 { animation-name: a42-w1 }
+.m-w2 { animation-name: a42-w2 }
+.m-w3 { animation-name: a42-w3 }
+.m-w4 { animation-name: a42-w4 }
+.m-leaves {
+  transform-box: view-box;
+  transform-origin: 285px 190px;
+  animation: a42-leaves 4.545s ease-in-out infinite;
+}
+@keyframes a42-w1 { 0%, 100% { transform: none; opacity: 1 } 40% { transform: translate(3px, -9px) scaleY(1.04); opacity: .55 } }
+@keyframes a42-w2 { 0%, 15%, 100% { transform: none; opacity: 1 } 60% { transform: translate(-2px, -8px); opacity: .45 } }
+@keyframes a42-w3 { 0%, 30%, 100% { transform: none; opacity: 1 } 70% { transform: translate(4px, -10px) scaleY(1.03); opacity: .5 } }
+@keyframes a42-w4 { 0%, 100% { transform: none; opacity: 1 } 50% { transform: translate(-4px, -8px); opacity: .6 } }
+@keyframes a42-leaves {
+  0%, 100% { transform: rotate(0deg) }
+  40% { transform: rotate(3deg) }
+  75% { transform: rotate(-1.5deg) }
+}

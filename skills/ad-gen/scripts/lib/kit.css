@@ -1,0 +1,268 @@
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { background: #fff }
+body { font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+
+/* ---------- canvas ---------- */
+.canvas { position: relative; width: 1080px; overflow: hidden; background: #e9efff }
+.scene { position: absolute; inset: 0 }
+.scene svg { width: 100%; height: 100%; display: block }
+.hand { position: absolute; left: 0; top: 0; pointer-events: none }
+.props { position: absolute; inset: 0; pointer-events: none }
+.props svg { width: 100%; height: 100%; display: block }
+
+.headzone { position: absolute; left: 64px; right: 64px; display: flex; align-items: center; justify-content: center }
+.headline { text-align: center; font-family: -apple-system, 'SF Pro Display', Inter, system-ui, sans-serif;
+  font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; color: #0b1220; text-wrap: balance }
+.headline.light { color: #fff; text-shadow: 0 2px 18px rgba(4, 10, 30, .35) }
+.headline em { font-style: normal; color: var(--brand) }
+.headline.light em { color: #ffd66b }
+
+.mark { display: inline-grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; line-height: 1; flex: none; overflow: hidden }
+.mark.img { background: none }
+.mark img { width: 100%; height: 100%; display: block; object-fit: cover }
+.mark svg { width: 74%; height: 74%; fill: #fff }
+
+/* ---------- phone ---------- */
+.phone { position: absolute; box-shadow: 0 40px 80px -20px rgba(11, 18, 32, .45), 0 10px 24px rgba(11, 18, 32, .18) }
+.phone-edge { position: absolute; inset: 0; box-shadow: inset 0 0 0 4px #3a3d44, inset 0 0 0 9px #111316 }
+.screen-clip { position: absolute; overflow: hidden; background: #fff }
+.screen { position: absolute; left: 0; top: 0; width: 393px; height: 852px; transform-origin: 0 0; overflow: hidden; color: #000; font-size: 17px; letter-spacing: -0.41px }
+.island { position: absolute; background: #000 }
+
+.statusbar { position: absolute; left: 0; right: 0; top: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 46px; z-index: 5 }
+.sb-time { font-weight: 600; font-size: 17px; letter-spacing: -0.4px; width: 56px; text-align: center }
+.sb-icons { width: 78px; height: 14px }
+
+/* ---------- lock screen ---------- */
+.lock { position: absolute; inset: 0; color: #fff }
+.lock .wall { position: absolute; inset: 0 }
+.lock .wall svg { width: 100%; height: 100%; display: block }
+.lock .date { position: absolute; top: 76px; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 21px; letter-spacing: -0.2px; opacity: .92 }
+.lock .clock { position: absolute; top: 96px; left: 0; right: 0; text-align: center; font-family: -apple-system, 'SF Pro Rounded', Inter, system-ui; font-weight: 700; font-size: 96px; letter-spacing: -2px; line-height: 1 }
+.lock .stack { position: absolute; left: 11px; right: 11px; display: flex; flex-direction: column; gap: 8px }
+.note { background: rgba(250, 250, 252, .86); color: #000; border-radius: 22px; padding: 13px 15px 13px 13px; display: flex; gap: 11px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12) }
+.lock.dark-glass .note { background: rgba(32, 34, 40, .82); color: #fff }
+.note .mark { border-radius: 9px }
+.note .body { flex: 1; min-width: 0 }
+.note .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.note .title { font-weight: 600; font-size: 15px; letter-spacing: -0.24px; line-height: 20px }
+.note .when { font-size: 13px; color: rgba(60, 60, 67, .6); flex: none }
+.lock.dark-glass .note .when { color: rgba(235, 235, 245, .6) }
+.note .text { font-size: 15px; line-height: 20px; letter-spacing: -0.24px }
+.note .text b { font-weight: 600 }
+.note.ghost { transform: scale(.94); opacity: .7; margin-top: -60px; z-index: -1; height: 60px }
+.lock .flash, .lock .cam { position: absolute; bottom: 44px; width: 50px; height: 50px; border-radius: 25px; background: rgba(0, 0, 0, .28) }
+
+/* ---------- shared app chrome ---------- */
+.app { position: absolute; inset: 0; background: #fff }
+.app.dark { background: #000; color: #fff }
+.nav { position: absolute; top: 54px; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px }
+.nav .back { display: flex; align-items: center; gap: 4px; font-size: 17px }
+.nav .back svg { width: 12px; height: 21px }
+.nav .acts { display: flex; gap: 20px; align-items: center }
+.nav .acts svg { width: 24px; height: 24px }
+.large-title { font-weight: 700; font-size: 34px; letter-spacing: 0.37px; line-height: 41px }
+
+/* ---------- notes ---------- */
+.notes { --accent: #e0a100 }
+.notes .back, .notes .acts { color: var(--accent) }
+.notes .stamp { position: absolute; top: 104px; left: 0; right: 0; text-align: center; font-size: 13px; color: rgba(60, 60, 67, .6) }
+.notes .doc { position: absolute; top: 134px; left: 20px; right: 20px }
+.notes h1 { font-size: 28px; font-weight: 700; letter-spacing: 0.36px; line-height: 34px; margin-bottom: 10px }
+.notes h2 { font-size: 22px; font-weight: 700; letter-spacing: 0.35px; line-height: 28px; margin: 14px 0 4px }
+.notes p { font-size: 17px; line-height: 24px; margin: 2px 0 }
+.notes .row { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; line-height: 24px; padding: 4px 0 }
+.notes .row .dot { width: 6px; height: 6px; border-radius: 3px; background: #000; margin: 9px 6px 0 6px; flex: none }
+.notes .row .ck { width: 22px; height: 22px; border-radius: 11px; border: 1.6px solid #c4c4c8; flex: none; margin-top: 1px; display: grid; place-items: center }
+.notes .row .ck.on { background: var(--accent); border-color: var(--accent) }
+.notes .row .ck.on svg { width: 12px; height: 12px }
+.notes .row.done .t { color: rgba(60, 60, 67, .55) }
+.notes .row .t { flex: 1 }
+.notes .row .v { font-weight: 600; flex: none; font-variant-numeric: tabular-nums }
+.notes .rule { border-top: 1px dashed #c8c8cc; margin: 10px 0 }
+.notes mark { background: #ffe58a; color: inherit; padding: 0 2px; border-radius: 3px }
+
+/* ---------- reminders ---------- */
+.reminders { --accent: #0a84ff }
+.reminders .back { color: var(--accent) }
+.reminders .acts { color: var(--accent) }
+.reminders .head { position: absolute; top: 104px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: baseline }
+.reminders .head .large-title { color: var(--accent) }
+.reminders .head .count { font-size: 34px; font-weight: 600; color: var(--accent) }
+.reminders .list { position: absolute; top: 162px; left: 20px; right: 0 }
+.reminders .item { display: flex; gap: 12px; padding: 11px 0 }
+.reminders .item + .item { border-top: .5px solid rgba(60, 60, 67, .29) }
+.reminders .circ { width: 22px; height: 22px; border-radius: 11px; border: 1.6px solid #c4c4c8; flex: none; margin-top: 1px; display: grid; place-items: center }
+.reminders .circ.on { border-color: var(--accent) }
+.reminders .circ.on::after { content: ''; width: 14px; height: 14px; border-radius: 7px; background: var(--accent) }
+.reminders .it { flex: 1; padding-right: 20px }
+.reminders .it .t { font-size: 17px; line-height: 22px }
+.reminders .item.on .t { color: rgba(60, 60, 67, .55) }
+.reminders .it .s { font-size: 15px; line-height: 20px; color: rgba(60, 60, 67, .6); margin-top: 2px }
+.reminders .flag { color: #ff9500 }
+
+/* ---------- chat with keyboard ---------- */
+.chat .title { position: absolute; top: 54px; left: 0; right: 0; height: 44px; display: grid; place-items: center; font-weight: 600; font-size: 17px }
+.chat .menu, .chat .newc { position: absolute; top: 64px; width: 24px; height: 24px }
+.chat .menu { left: 18px } .chat .newc { right: 18px }
+.chat .thread { position: absolute; left: 16px; right: 16px; top: 104px; display: flex; flex-direction: column; gap: 12px }
+.chat .u { align-self: flex-end; max-width: 82%; background: #f0f1f4; border-radius: 20px; padding: 10px 14px; font-size: 16px; line-height: 21px }
+.chat .a { font-size: 16px; line-height: 22px; letter-spacing: -0.3px }
+.chat .a p + p, .chat .a p + table, .chat .a table + p { margin-top: 8px }
+.chat .tool { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #555b66; background: #f3f6ff; border: 1px solid #dfe6fb; border-radius: 9px; padding: 4px 9px 4px 5px; margin-bottom: 8px }
+.chat .tool .mark { border-radius: 5px }
+.chat table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums }
+.chat td { padding: 6px 0; border-bottom: .5px solid #e2e4e8 }
+.chat td:last-child { text-align: right; font-weight: 600 }
+.chat .inputbar { position: absolute; left: 10px; right: 10px; display: flex; align-items: flex-end; gap: 8px }
+.chat .field { flex: 1; min-height: 44px; border: 1px solid #dedfe3; border-radius: 22px; padding: 11px 50px 11px 16px; font-size: 16px; line-height: 21px; position: relative; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05) }
+.chat .send { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; border-radius: 16px; background: #111; display: grid; place-items: center }
+.chat .send svg { width: 16px; height: 16px }
+.caret { display: inline-block; width: 2px; height: 20px; background: #0a84ff; vertical-align: -4px; margin-left: 1px; border-radius: 1px }
+.placeholder { color: #a1a4ab }
+
+/* ---------- keyboard ---------- */
+.kb { position: absolute; left: 0; right: 0; bottom: 0; height: 336px; background: #d2d5db; padding: 8px 3px 0 }
+.kb .krow { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px }
+.kb .k { width: 33px; height: 43px; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #898a8d; display: grid; place-items: center; font-size: 22.5px; font-weight: 400 }
+.kb .k.wide { width: 44px; background: #abb0ba }
+.kb .k.space { width: 190px; font-size: 16px }
+.kb .k.ret { width: 90px; background: #abb0ba; font-size: 16px }
+.kb .k.num { width: 90px; background: #abb0ba; font-size: 16px }
+.kb .sug { display: flex; height: 38px; margin: -8px -3px 8px; background: #d2d5db; border-bottom: .5px solid #b5b8be }
+.kb .sug span { flex: 1; display: grid; place-items: center; font-size: 16px; color: #111 }
+.kb .sug span + span { border-left: .5px solid #b5b8be }
+
+/* ---------- search ---------- */
+.search .bar { position: absolute; top: 60px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px }
+.search .box { flex: 1; height: 40px; background: #eeeef0; border-radius: 12px; display: flex; align-items: center; gap: 7px; padding: 0 10px; font-size: 17px }
+.search .box svg { width: 17px; height: 17px; flex: none }
+.search .cancel { color: #0a84ff; font-size: 17px }
+.search .sugs { position: absolute; top: 114px; left: 0; right: 0 }
+.search .sg { display: flex; align-items: center; gap: 14px; padding: 11px 20px; font-size: 17px }
+.search .sg svg { width: 17px; height: 17px; flex: none }
+.search .sg + .sg { border-top: .5px solid rgba(60, 60, 67, .18) }
+.search .sg b { font-weight: 600 }
+.search .card { position: absolute; left: 16px; right: 16px; border-radius: 16px; background: #fff; border: 1px solid #dfe6fb; box-shadow: 0 10px 30px -10px rgba(37, 84, 232, .25); padding: 14px 16px }
+.search .card .src { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555b66 }
+.search .card .ct { font-size: 19px; font-weight: 600; margin: 8px 0 2px; color: #1a0dab; letter-spacing: -0.3px }
+.search .card .cd { font-size: 15px; color: #3c3c43; line-height: 20px }
+.search .card .figs { display: flex; gap: 8px; margin-top: 10px }
+.search .card .fig { flex: 1; background: #f3f6ff; border-radius: 10px; padding: 8px 10px }
+.search .card .fig .l { font-size: 12px; color: #6b7280 }
+.search .card .fig .n { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums }
+
+/* ---------- messages ---------- */
+.msgs .hdr { position: absolute; top: 50px; left: 0; right: 0; height: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(249, 249, 249, .94); border-bottom: .5px solid rgba(0, 0, 0, .15) }
+.msgs .av { width: 52px; height: 52px; border-radius: 26px; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 21px; background: linear-gradient(#a5abb8, #868c99); margin-top: 6px }
+.msgs .who { font-size: 12px; color: #000 }
+.msgs .back { position: absolute; left: 10px; top: 72px; color: #0a84ff }
+.msgs .back svg { width: 12px; height: 21px }
+.msgs .thread { position: absolute; top: 162px; left: 14px; right: 14px; display: flex; flex-direction: column; gap: 3px }
+.msgs .stamp { text-align: center; font-size: 12px; color: #8e8e93; margin: 4px 0 8px }
+.msgs .stamp b { font-weight: 600 }
+.bub { max-width: 76%; padding: 8px 13px; border-radius: 19px; font-size: 17px; line-height: 22px }
+.bub.in { align-self: flex-start; background: #e9e9eb; color: #000 }
+.bub.out { align-self: flex-end; background: #0b84fe; color: #fff }
+.bub.gap { margin-top: 8px }
+.bub.card { padding: 0; overflow: hidden; background: #fff; color: #000; border: 1px solid #e3e3e6; width: 76% }
+.bub.card .ci { padding: 11px 13px }
+.bub.card .cs { font-size: 12px; color: #8e8e93; display: flex; gap: 6px; align-items: center }
+.bub.card .cn { font-size: 26px; font-weight: 700; letter-spacing: -0.6px; margin-top: 2px }
+.bub.card .cl { font-size: 14px; color: #3c3c43 }
+.bub.card .cf { background: #f2f2f7; font-size: 13px; color: #3c3c43; padding: 7px 13px }
+.msgs .deliv { align-self: flex-end; font-size: 12px; color: #8e8e93; margin: 2px 4px 0 0 }
+.tapback { position: relative }
+
+/* ---------- mail ---------- */
+.mail .back { color: #0a84ff }
+.mail .acts { color: #0a84ff; font-size: 17px }
+.mail .head { position: absolute; top: 100px; left: 20px }
+.mail .list { position: absolute; top: 158px; left: 0; right: 0 }
+.mail .m { display: flex; gap: 10px; padding: 11px 16px 11px 10px }
+.mail .m + .m .mb { border-top: .5px solid rgba(60, 60, 67, .29) }
+.mail .ud { width: 10px; height: 10px; border-radius: 5px; background: #0a84ff; margin-top: 7px; flex: none }
+.mail .ud.read { background: transparent }
+.mail .mb { flex: 1; min-width: 0; margin-top: -11px; padding-top: 11px }
+.mail .mt { display: flex; justify-content: space-between; align-items: baseline }
+.mail .from { font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 7px }
+.mail .tm { font-size: 15px; color: rgba(60, 60, 67, .6) }
+.mail .sub { font-size: 15px; line-height: 20px; margin-top: 1px }
+.mail .pre { font-size: 15px; line-height: 20px; color: rgba(60, 60, 67, .6); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+
+/* ---------- stocks ---------- */
+.stocks { background: #000; color: #fff }
+.stocks .head { position: absolute; top: 58px; left: 16px; right: 16px }
+.stocks .brand { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 36px }
+.stocks .date { font-size: 30px; font-weight: 800; color: #8e8e93; letter-spacing: -0.5px; line-height: 36px }
+.stocks .sbox { margin-top: 12px; height: 36px; border-radius: 10px; background: #1c1c1e; color: #8e8e93; display: flex; align-items: center; gap: 7px; padding: 0 9px; font-size: 17px }
+.stocks .sbox svg { width: 16px; height: 16px }
+.stocks .wl { margin-top: 16px; font-weight: 700; font-size: 22px; letter-spacing: 0.35px; display: flex; justify-content: space-between }
+.stocks .list { position: absolute; top: 226px; left: 16px; right: 16px }
+.stocks .r { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: .5px solid #38383a }
+.stocks .r .nm { flex: 1; min-width: 0 }
+.stocks .r .sym { font-weight: 700; font-size: 19px; letter-spacing: -0.3px }
+.stocks .r .co { font-size: 14px; color: #8e8e93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.stocks .r svg { width: 72px; height: 32px; flex: none }
+.stocks .r .px { text-align: right; width: 96px; flex: none }
+.stocks .r .p { font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums }
+.stocks .r .chg { display: inline-block; margin-top: 3px; min-width: 76px; text-align: right; padding: 3px 7px; border-radius: 6px; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; background: #30d158 }
+.stocks .r .chg.down { background: #ff453a }
+
+/* ---------- calculator ---------- */
+.calc { background: #000; color: #fff }
+.calc .disp { position: absolute; left: 22px; right: 22px; text-align: right }
+.calc .expr { font-size: 30px; color: #a5a5a5; letter-spacing: -0.5px; font-variant-numeric: tabular-nums }
+.calc .res { font-size: 82px; font-weight: 300; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap }
+.calc .pad { position: absolute; left: 16px; right: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px }
+.calc .b { aspect-ratio: 1; border-radius: 50%; background: #333; display: grid; place-items: center; font-size: 36px; font-weight: 400 }
+.calc .b.fn { background: #a5a5a5; color: #000; font-size: 30px; font-weight: 500 }
+.calc .b.op { background: #ff9f0a; font-size: 40px }
+.calc .b.op.on { background: #fff; color: #ff9f0a }
+
+/* ---------- widgets on home screen ---------- */
+.home { position: absolute; inset: 0 }
+.home .wall { position: absolute; inset: 0 }
+.home .wall svg { width: 100%; height: 100%; display: block }
+.wgt { position: absolute; left: 24px; right: 24px; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 16px 18px; color: #000 }
+.wgt .wh { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #3c3c43 }
+.wgt .wh .mark { border-radius: 6px }
+.wgt .wn { font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-top: 6px; font-variant-numeric: tabular-nums; line-height: 1.05 }
+.wgt .wl { font-size: 15px; color: #3c3c43 }
+.wgt .wd { display: block; font-size: 15px; font-weight: 600; color: var(--brand) }
+.wgt svg.spark { width: 100%; height: 92px; margin-top: 8px; display: block }
+.wgt .rows { margin-top: 8px }
+.wgt .wr { display: flex; justify-content: space-between; font-size: 15px; padding: 6px 0; border-top: .5px solid #e5e5ea; font-variant-numeric: tabular-nums }
+.wgt .wr b { font-weight: 600 }
+.home .icons { position: absolute; left: 24px; right: 24px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 22px; justify-items: center }
+.home .ic { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .3) }
+.home .ic i { width: 62px; height: 62px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .12) }
+.home .ic i svg { width: 34px; height: 34px }
+.home .dock { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 92px; border-radius: 32px; background: rgba(255, 255, 255, .32) }
+
+/* ---------- settings ---------- */
+.settings { background: #f2f2f7 }
+.settings .back { color: #0a84ff }
+.settings .stitle { position: absolute; top: 100px; left: 20px }
+.settings .groups { position: absolute; top: 160px; left: 16px; right: 16px }
+.settings .gh { font-size: 13px; color: rgba(60, 60, 67, .6); text-transform: uppercase; margin: 14px 16px 6px; letter-spacing: -0.08px }
+.settings .gf { font-size: 13px; color: rgba(60, 60, 67, .6); margin: 6px 16px 0; line-height: 18px }
+.settings .grp { background: #fff; border-radius: 12px; overflow: hidden }
+.settings .srow { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 7px 16px; position: relative }
+.settings .srow + .srow::before { content: ''; position: absolute; top: 0; right: 0; left: 58px; border-top: .5px solid rgba(60, 60, 67, .29) }
+.settings .si { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; flex: none; color: #fff; font-style: normal; font-size: 16px; font-weight: 600 }
+.settings .si svg { width: 19px; height: 19px }
+.settings .sl { flex: 1; font-size: 17px; line-height: 22px }
+.settings .sv { color: rgba(60, 60, 67, .6); font-size: 17px; font-variant-numeric: tabular-nums }
+.settings .chev { color: #c4c4c7; font-size: 22px; margin-left: 4px }
+.tg { width: 51px; height: 31px; border-radius: 16px; background: #e9e9ea; position: relative; flex: none }
+.tg i { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 14px; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 1px 1px rgba(0, 0, 0, .16) }
+.tg.on { background: #34c759 }
+.tg.on i { left: 22px }
+
+/* ---------- your app's own screen, and a screen recording ---------- */
+.shot { overflow: hidden }
+.shot .shot-img { width: 393px; display: block; position: absolute; left: 0; top: 0 }
+.rec { background: #000; overflow: hidden }
+.rec .frames { width: 393px; height: 852px; object-fit: cover; display: block; position: absolute; inset: 0 }
+.hot { position: absolute }

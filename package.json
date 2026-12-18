@@ -1,0 +1,9 @@
+{
+  "name": "ad-gen-skills",
+  "private": true,
+  "description": "Claude Code plugin: the ad-gen skill. Claude Code installs this dependency when the plugin is installed.",
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

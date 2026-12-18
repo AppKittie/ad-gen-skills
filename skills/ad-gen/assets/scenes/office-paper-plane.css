@@ -1,0 +1,20 @@
+/* office-paper-plane: scene motion, played in videos only. */
+.m-tree {
+  transform-box: view-box;
+  transform-origin: 54px 1000px;
+  animation: a32-tree 3.75s ease-in-out infinite;
+}
+.m-sunglow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a32-glow 3.75s ease-in-out infinite;
+}
+@keyframes a32-tree {
+  0%, 100% { transform: rotate(0deg) }
+  30% { transform: rotate(-1.4deg) }
+  70% { transform: rotate(0.9deg) }
+}
+@keyframes a32-glow {
+  0%, 100% { transform: scale(1); opacity: .45 }
+  50% { transform: scale(1.07); opacity: .3 }
+}

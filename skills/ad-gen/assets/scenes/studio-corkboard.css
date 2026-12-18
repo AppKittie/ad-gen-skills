@@ -1,0 +1,7 @@
+/* studio-corkboard: scene motion, played in videos only. */
+.m-bird-head { transform-box: fill-box; transform-origin: 10px 36px; animation: a27-head 4s ease-in-out infinite }
+.m-flag { transform-box: fill-box; transform-origin: center top; animation: a27-flag 4s ease-in-out infinite }
+.m-flag-b { animation-name: a27-flag-b }
+@keyframes a27-head { 0%, 45%, 85%, 100% { transform: rotate(0deg) } 55%, 75% { transform: rotate(-12deg) } }
+@keyframes a27-flag { 0%, 100% { transform: rotate(0deg) } 25% { transform: rotate(4deg) } 75% { transform: rotate(-4deg) } }
+@keyframes a27-flag-b { 0%, 100% { transform: rotate(0deg) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }

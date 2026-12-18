@@ -1,0 +1,5 @@
+/* photo-studio: scene motion, played in videos only. */
+.m-glow { animation: m21-glow 4s ease-in-out infinite }
+.m-rec { animation: m21-rec 2s ease-in-out infinite }
+@keyframes m21-glow { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
+@keyframes m21-rec { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }

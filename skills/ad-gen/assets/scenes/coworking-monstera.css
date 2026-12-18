@@ -1,0 +1,5 @@
+/* coworking-monstera: scene motion, played in videos only. */
+.m-leaf { transform-box: view-box; transform-origin: 965px 760px; animation: a12-leaf 4.2s ease-in-out infinite }
+.m-clouds { animation: a12-clouds 8.4s ease-in-out infinite }
+@keyframes a12-leaf { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-3deg) } 75% { transform: rotate(2deg) } }
+@keyframes a12-clouds { 0%, 100% { transform: none } 50% { transform: translateX(10px) } }

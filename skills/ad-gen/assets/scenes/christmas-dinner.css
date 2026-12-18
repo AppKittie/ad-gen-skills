@@ -1,0 +1,8 @@
+/* christmas-dinner: scene motion, played in videos only. */
+.m-a04-flame1, .m-a04-flame2 { transform-box: fill-box; transform-origin: 50% 100% }
+.m-a04-flame1 { animation: a04-flame1 2.15s ease-in-out infinite }
+.m-a04-flame2 { animation: a04-flame2 2.15s ease-in-out infinite }
+.m-a04-star { transform-box: fill-box; transform-origin: center; animation: a04-star 4.3s ease-in-out infinite }
+@keyframes a04-flame1 { 0%, 50%, 100% { transform: none } 25% { transform: scaleY(1.12) skewX(-4deg) } 75% { transform: scaleY(1.04) skewX(3deg) } }
+@keyframes a04-flame2 { 0%, 50%, 100% { transform: none } 25% { transform: scaleY(1.05) skewX(3deg) } 75% { transform: scaleY(1.12) skewX(-4deg) } }
+@keyframes a04-star { 0%, 100% { transform: none } 50% { transform: scale(1.14) rotate(10deg) } }

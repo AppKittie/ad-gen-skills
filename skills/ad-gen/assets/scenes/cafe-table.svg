@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale cream cafe wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- green pendant lamp, story-only top band -->
+  <rect x="858" y="0" width="4" height="150" fill="#a26b47"/>
+  <rect x="850" y="146" width="20" height="18" rx="5" fill="#a26b47"/>
+  <path d="M790 226 a 70 66 0 0 1 140 0 z" fill="#2f9e6e"/>
+  <ellipse cx="860" cy="228" rx="22" ry="8" fill="#fff3c4"/>
+  <!-- small shelf with a cactus peeking round the phone's top-left corner -->
+  <rect x="-20" y="650" width="250" height="16" rx="6" fill="#b97d55"/>
+  <g fill="#3fb57f">
+    <rect x="140" y="522" width="40" height="100" rx="20"/>
+    <rect x="110" y="548" width="22" height="46" rx="11"/>
+    <rect x="118" y="578" width="30" height="14" rx="7"/>
+    <rect x="188" y="566" width="20" height="34" rx="10"/>
+    <rect x="172" y="588" width="28" height="12" rx="6"/>
+  </g>
+  <g fill="#2f9e6e"><rect x="152" y="540" width="4" height="60" rx="2"/><rect x="164" y="536" width="4" height="64" rx="2"/></g>
+  <circle cx="160" cy="520" r="10" fill="#e85d75"/>
+  <path d="M116 612 h 88 l -10 38 h -68 z" fill="#e07a5f"/>
+  <rect x="110" y="604" width="100" height="16" rx="5" fill="#f59323"/>
+  <!-- window with a striped awning outside, left -->
+  <g>
+    <rect x="-40" y="720" width="250" height="450" rx="14" fill="#ffffff"/>
+    <rect x="-24" y="736" width="218" height="418" rx="8" fill="#dbe6ff"/>
+    <circle cx="140" cy="860" r="44" fill="#ffd66b"/>
+    <ellipse cx="20" cy="1120" rx="90" ry="70" fill="#a8e6c1"/>
+    <ellipse cx="150" cy="1140" rx="80" ry="56" fill="#3fb57f"/>
+    <g fill="#e85d75">
+      <rect x="-24" y="736" width="36" height="64"/><rect x="48" y="736" width="36" height="64"/><rect x="120" y="736" width="36" height="64"/>
+      <circle cx="-6" cy="800" r="18"/><circle cx="66" cy="800" r="18"/><circle cx="138" cy="800" r="18"/>
+    </g>
+    <g fill="#ffffff">
+      <rect x="12" y="736" width="36" height="64"/><rect x="84" y="736" width="36" height="64"/><rect x="156" y="736" width="38" height="64"/>
+      <circle cx="30" cy="800" r="18"/><circle cx="102" cy="800" r="18"/><circle cx="174" cy="800" r="18"/>
+    </g>
+    <rect x="-24" y="960" width="218" height="10" fill="#ffffff"/>
+    <rect x="85" y="820" width="10" height="334" fill="#ffffff"/>
+    <rect x="-50" y="1160" width="280" height="22" rx="8" fill="#e8dcc6"/>
+  </g>
+  <!-- cafe table -->
+  <rect y="1250" width="1080" height="670" fill="#a8e6c1"/>
+  <rect y="1250" width="1080" height="16" fill="#3fb57f"/>
+  <!-- coffee cup with steam, right -->
+  <g transform="translate(22 0)">
+    <path class="m-steam" d="M992 1150 c -14 -20 14 -32 0 -56 M1030 1150 c -14 -20 14 -32 0 -56" stroke="#7aa2ff" stroke-opacity=".55" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="1012" cy="1252" rx="70" ry="13" fill="#ffffff"/>
+    <path d="M1056 1186 c 44 0 44 54 0 54" stroke="#2554e8" stroke-width="14" fill="none"/>
+    <rect x="964" y="1170" width="96" height="76" rx="18" fill="#2554e8"/>
+    <ellipse cx="1012" cy="1174" rx="46" ry="9" fill="#a26b47"/>
+  </g>
+  <!-- croissant on a small plate, in front of the cup -->
+  <g transform="translate(22 0)">
+    <ellipse cx="1024" cy="1308" rx="84" ry="17" fill="#ffffff"/>
+    <path d="M968 1300 C 960 1262, 1000 1242, 1024 1242 C 1048 1242, 1088 1262, 1080 1300 C 1066 1286, 1046 1280, 1024 1280 C 1002 1280, 982 1286, 968 1300 Z" fill="#ffb84d"/>
+    <path d="M1004 1246 C 998 1262, 998 1276, 1002 1282 M1044 1246 C 1050 1262, 1050 1276, 1046 1282 M982 1262 C 984 1274, 986 1284, 988 1288 M1066 1262 C 1064 1274, 1062 1284, 1060 1288" stroke="#e07a5f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M1010 1252 C 1016 1248, 1032 1248, 1038 1252" stroke="#fff3c4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

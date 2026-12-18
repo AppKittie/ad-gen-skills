@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="glass"><rect x="-70" y="572" width="292" height="648" rx="58"/></clipPath>
+  </defs>
+  <!-- carriage wall -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <rect y="1520" width="1080" height="400" fill="#16223e"/>
+  <!-- luggage rack with a duffel bag, story-only top band -->
+  <path d="M690 110 a 40 40 0 0 1 80 0 M770 110 a 40 40 0 0 1 80 0" stroke="#f59323" stroke-width="10" fill="none"/>
+  <rect x="610" y="100" width="320" height="98" rx="44" fill="#ffb84d"/>
+  <path d="M610 160 h 320 v 2 a 36 36 0 0 1 -36 36 h -248 a 36 36 0 0 1 -36 -36 z" fill="#f59323"/>
+  <rect x="650" y="124" width="240" height="6" rx="3" fill="#f59323"/>
+  <rect x="0" y="198" width="1080" height="14" rx="7" fill="#2a3f78"/>
+  <g fill="#0d1529"><rect x="150" y="198" width="12" height="44"/><rect x="534" y="198" width="12" height="44"/><rect x="918" y="198" width="12" height="44"/></g>
+  <!-- train window, left: night hills, a farmhouse light, the moon at the top corner -->
+  <rect x="-90" y="552" width="332" height="688" rx="74" fill="#0d1529"/>
+  <g clip-path="url(#glass)">
+    <rect x="-70" y="572" width="292" height="648" fill="#2a3f78"/>
+    <circle class="m-glow" cx="140" cy="618" r="60" fill="#ffe7a1" opacity=".12"/>
+    <circle cx="140" cy="618" r="33" fill="#ffe7a1"/>
+    <g fill="#fff">
+      <circle cx="22" cy="650" r="4"/><circle cx="84" cy="760" r="3"/><circle cx="34" cy="842" r="4"/><circle cx="104" cy="900" r="3"/><circle cx="196" cy="780" r="3"/>
+    </g>
+    <path d="M-70 990 C -10 930, 50 920, 110 960 C 150 985, 190 950, 222 940 L 222 1220 L -70 1220 Z" fill="#16223e"/>
+    <path d="M28 990 h 52 v 40 h -52 z" fill="#0b1220"/>
+    <path d="M20 992 L 54 962 L 88 992 Z" fill="#0b1220"/>
+    <rect x="44" y="1004" width="14" height="14" rx="2" fill="#ffd66b"/>
+    <path d="M-70 1070 C 10 1030, 80 1050, 130 1080 C 170 1100, 200 1080, 222 1074 L 222 1220 L -70 1220 Z" fill="#0b1220"/>
+    <rect x="-70" y="700" width="292" height="12" fill="#0d1529"/>
+  </g>
+  <rect x="-90" y="1232" width="350" height="24" rx="8" fill="#0d1529"/>
+  <!-- seat, right, with a backpack on it -->
+  <rect x="926" y="760" width="220" height="780" rx="60" fill="#2a3f78"/>
+  <rect x="948" y="782" width="180" height="84" rx="22" fill="#f4f1ea"/>
+  <path d="M992 930 a 22 22 0 0 1 44 0" stroke="#0d1529" stroke-width="9" fill="none"/>
+  <rect x="954" y="926" width="170" height="270" rx="56" fill="#e07a5f"/>
+  <path d="M954 982 a 56 56 0 0 1 56 -56 h 58 a 56 56 0 0 1 56 56 v 34 c -50 22 -120 22 -170 0 z" fill="#e85d75"/>
+  <rect x="1028" y="1026" width="22" height="34" rx="5" fill="#f4f1ea"/>
+  <rect x="978" y="1092" width="122" height="84" rx="24" fill="#e85d75"/>
+  <!-- fold-down table with a paper cup, right -->
+  <rect x="900" y="1382" width="200" height="22" rx="8" fill="#0d1529"/>
+  <path d="M970 1272 h 68 l -9 110 h -50 z" fill="#f4f1ea"/>
+  <rect x="972" y="1300" width="64" height="38" fill="#ffb84d"/>
+  <rect x="962" y="1258" width="84" height="20" rx="7" fill="#fff"/>
+  <path class="m-steam" d="M988 1240 c -12 -16 12 -26 0 -44 M1020 1240 c -12 -16 12 -26 0 -44" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

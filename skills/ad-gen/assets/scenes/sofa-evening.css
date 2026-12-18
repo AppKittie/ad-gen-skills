@@ -1,0 +1,10 @@
+/* sofa-evening: scene motion, played in videos only. */
+.m-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a49-glow 4.55s ease-in-out infinite;
+}
+@keyframes a49-glow {
+  0%, 100% { transform: scale(1); opacity: .1 }
+  50% { transform: scale(1.07); opacity: .2 }
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="a41sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7aa2ff"/>
+      <stop offset="1" stop-color="#dbe6ff"/>
+    </linearGradient>
+  </defs>
+  <!-- pale yellow wall, wood floor -->
+  <rect width="1080" height="1920" fill="#fff3d1"/>
+  <rect y="1650" width="1080" height="270" fill="#b97d55"/>
+  <rect y="1650" width="1080" height="16" fill="#a26b47"/>
+  <!-- pendant lamp, story-only top band -->
+  <rect x="238" y="0" width="4" height="166" fill="#a26b47"/>
+  <path d="M180 220 a 60 60 0 0 1 120 0 z" fill="#e07a5f"/>
+  <ellipse cx="240" cy="222" rx="22" ry="8" fill="#fff"/>
+  <!-- open balcony door, left -->
+  <g>
+    <rect x="-40" y="626" width="290" height="1040" fill="#fff"/>
+    <rect x="-20" y="646" width="250" height="1004" fill="url(#a41sky)"/>
+    <!-- sun -->
+    <circle cx="78" cy="790" r="110" fill="#fff" opacity=".3"/>
+    <circle cx="78" cy="790" r="46" fill="#ffd66b"/>
+    <!-- rooftops -->
+    <path d="M-20 1170 L40 1130 L120 1130 L170 1170 Z" fill="#e07a5f"/>
+    <rect x="-10" y="1170" width="170" height="240" fill="#fbf6ec"/>
+    <path d="M90 1230 L150 1196 L240 1196 L240 1230 Z" fill="#f59323"/>
+    <rect x="96" y="1230" width="144" height="180" fill="#ffd66b"/>
+    <path d="M-20 1262 L20 1236 L80 1236 L110 1262 Z" fill="#f59323"/>
+    <rect x="-20" y="1262" width="120" height="150" fill="#ffd66b"/>
+    <g fill="#7aa2ff">
+      <rect x="20" y="1196" width="22" height="30" rx="4"/><rect x="62" y="1196" width="22" height="30" rx="4"/>
+      <rect x="10" y="1290" width="22" height="30" rx="4"/><rect x="52" y="1290" width="22" height="30" rx="4"/>
+      <rect x="120" y="1256" width="22" height="30" rx="4"/>
+    </g>
+    <!-- balcony railing and floor -->
+    <rect x="-20" y="1520" width="250" height="130" fill="#f4f1ea"/>
+    <g fill="#fff">
+      <rect x="-20" y="1400" width="250" height="16" rx="6"/>
+      <rect x="0" y="1414" width="10" height="106"/><rect x="34" y="1414" width="10" height="106"/>
+      <rect x="68" y="1414" width="10" height="106"/><rect x="102" y="1414" width="10" height="106"/>
+    </g>
+    <!-- curtain blowing in -->
+    <path class="m-curtain" d="M-20 646 L 26 646 C 40 820, 14 960, 34 1120 C 50 1250, 24 1400, 40 1560 L -20 1590 Z" fill="#fff" opacity=".9"/>
+  </g>
+  <!-- lemon tree, right: trunk in a pot on the floor, behind the wall shelf -->
+  <path d="M1050 1560 C 1046 1100, 1060 940, 1040 760" stroke="#a26b47" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <g class="m-branch">
+  <path d="M1040 780 C 1000 700, 960 650, 905 612" stroke="#a26b47" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <g fill="#2f9e6e">
+    <ellipse cx="1040" cy="720" rx="70" ry="44" transform="rotate(-20 1040 720)"/>
+    <ellipse cx="1060" cy="820" rx="56" ry="30" transform="rotate(25 1060 820)"/>
+    <ellipse cx="936" cy="604" rx="40" ry="20" transform="rotate(-35 936 604)"/>
+  </g>
+  <g fill="#3fb57f">
+    <ellipse cx="985" cy="660" rx="44" ry="22" transform="rotate(30 985 660)"/>
+    <ellipse cx="1060" cy="650" rx="44" ry="24" transform="rotate(-40 1060 650)"/>
+    <ellipse cx="880" cy="640" rx="36" ry="17" transform="rotate(20 880 640)"/>
+    <ellipse cx="1000" cy="790" rx="40" ry="20" transform="rotate(-25 1000 790)"/>
+  </g>
+  <g fill="#ffd66b">
+    <ellipse cx="908" cy="610" rx="22" ry="18"/>
+    <ellipse cx="1020" cy="742" rx="20" ry="17"/>
+    <ellipse cx="1066" cy="700" rx="18" ry="15"/>
+  </g>
+  </g>
+  <!-- terracotta pot on the floor -->
+  <path d="M985 1545 h110 l-14 105 h-82 z" fill="#e07a5f"/>
+  <rect x="978" y="1532" width="124" height="18" rx="6" fill="#e07a5f"/>
+  <!-- wall shelf with the globe and a coffee cup -->
+  <rect x="930" y="1270" width="170" height="26" rx="13" fill="#2554e8"/>
+  <path d="M1024 1270 v -30" stroke="#a26b47" stroke-width="8"/>
+  <ellipse cx="1024" cy="1268" rx="30" ry="8" fill="#a26b47"/>
+  <circle cx="1024" cy="1190" r="50" fill="#4d7dff"/>
+  <path transform="translate(-16 0)" d="M1004 1172 c 14 -22, 34 -18, 40 -2 c 4 14, -8 22, -18 30 c -10 8, -18 -2, -22 -12 Z M1050 1210 c 10 -6, 24 -4, 26 8 c -6 12, -20 14, -28 4 Z" fill="#3fb57f"/>
+  <path d="M1078 1160 A 58 58 0 0 1 1044 1246" stroke="#a26b47" stroke-width="7" fill="none"/>
+  <rect x="964" y="1218" width="46" height="52" rx="10" fill="#fff"/>
+  <path d="M1010 1232 c 18 0 18 26 0 26" stroke="#fff" stroke-width="8" fill="none"/>
+  <path d="M978 1204 c -8 -12 8 -18 0 -30 M996 1204 c -8 -12 8 -18 0 -30" stroke="#a26b47" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

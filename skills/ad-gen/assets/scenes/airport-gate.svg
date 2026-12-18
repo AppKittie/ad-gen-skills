@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbe6ff"/>
+      <stop offset="1" stop-color="#ffe2c4"/>
+    </linearGradient>
+  </defs>
+  <!-- peach wall, ceiling for the story band -->
+  <rect width="1080" height="1920" fill="#fde6d4"/>
+  <rect width="1080" height="150" fill="#fff4ea"/>
+  <rect y="150" width="1080" height="10" fill="#f6d6bf"/>
+  <!-- floor-to-ceiling window, left, with a plane's tail outside -->
+  <g>
+    <rect x="-40" y="612" width="272" height="830" rx="14" fill="#fff"/>
+    <rect x="-24" y="628" width="240" height="798" rx="8" fill="url(#sky)"/>
+    <ellipse cx="40" cy="742" rx="56" ry="16" fill="#fff"/>
+    <ellipse cx="78" cy="730" rx="34" ry="14" fill="#fff"/>
+    <circle cx="150" cy="1010" r="58" fill="#ffd66b" opacity=".85"/>
+    <rect x="-24" y="1250" width="240" height="176" fill="#c9d4ee"/>
+    <!-- tail fin, rounded tip, swept leading edge -->
+    <path d="M-74 1240 L -52 930 Q -49 910 -28 910 L 6 910 Q 22 910 28 926 L 118 1240 Z" fill="#2554e8"/>
+    <path d="M-57 1034 L 56 1034 L 67 1072 L -60 1072 Z" fill="#4d7dff"/>
+    <path d="M-60 1300 L -60 1246 Q 40 1220 240 1228 L 240 1300 Z" fill="#fff"/>
+    <g fill="#7aa2ff">
+      <rect x="-8" y="1252" width="16" height="20" rx="7"/><rect x="22" y="1250" width="16" height="20" rx="7"/><rect x="52" y="1249" width="16" height="20" rx="7"/><rect x="82" y="1248" width="16" height="20" rx="7"/>
+    </g>
+    <rect x="-24" y="852" width="240" height="10" fill="#fff"/>
+  </g>
+  <!-- round ceiling light, peeking round the phone's top-right corner -->
+  <circle cx="962" cy="592" r="120" fill="#ffd66b" opacity=".16"/>
+  <circle class="m-glow" cx="962" cy="592" r="78" fill="#ffd66b" opacity=".2"/>
+  <rect x="959" y="160" width="6" height="400" fill="#1c2b4d"/>
+  <rect x="946" y="548" width="32" height="14" rx="4" fill="#1c2b4d"/>
+  <circle cx="962" cy="598" r="40" fill="#fff"/>
+  <!-- floor -->
+  <rect y="1440" width="1080" height="480" fill="#7aa2ff"/>
+  <rect y="1440" width="1080" height="14" fill="#4d7dff"/>
+  <!-- mustard carry-on with a coffee cup, right -->
+  <g>
+    <rect x="1078" y="930" width="10" height="170" fill="#1c2b4d"/>
+    <rect x="1040" y="920" width="60" height="18" rx="9" fill="#1c2b4d"/>
+    <rect x="964" y="1090" width="150" height="330" rx="24" fill="#ffb84d"/>
+    <rect x="1000" y="1110" width="12" height="290" rx="6" fill="#f59323"/>
+    <rect x="1052" y="1110" width="12" height="290" rx="6" fill="#f59323"/>
+    <circle cx="990" cy="1436" r="14" fill="#1c2b4d"/>
+    <circle cx="1088" cy="1436" r="14" fill="#1c2b4d"/>
+    <path d="M1012 1092 L 1006 1020 L 1062 1020 L 1056 1092 Z" fill="#fff"/>
+    <rect x="1006" y="1046" width="56" height="22" fill="#2554e8"/>
+    <rect x="1000" y="1008" width="68" height="16" rx="6" fill="#dbe6ff"/>
+    <path class="m-steam" d="M1022 996 c -14 -20 14 -30 0 -52 M1046 996 c -14 -20 14 -30 0 -52" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- warm white wall -->
+  <rect width="1080" height="1920" fill="#fdf5ea"/>
+  <!-- afternoon sun through the window -->
+  <circle cx="60" cy="980" r="300" fill="#ffd66b" opacity=".10"/>
+  <circle cx="60" cy="980" r="180" fill="#ffd66b" opacity=".10"/>
+  <!-- window with half-drawn blinds, left -->
+  <g>
+    <rect x="-40" y="720" width="250" height="470" rx="14" fill="#ffffff"/>
+    <rect x="-24" y="736" width="218" height="438" rx="8" fill="#7aa2ff"/>
+    <ellipse cx="40" cy="1060" rx="70" ry="22" fill="#ffffff"/>
+    <ellipse cx="90" cy="1046" rx="46" ry="24" fill="#ffffff"/>
+    <ellipse cx="150" cy="1190" rx="110" ry="60" fill="#3fb57f"/>
+    <rect x="-24" y="736" width="218" height="230" fill="#f4f1ea"/>
+    <g fill="#e8dcc6">
+      <rect x="-24" y="768" width="218" height="6"/><rect x="-24" y="806" width="218" height="6"/><rect x="-24" y="844" width="218" height="6"/>
+      <rect x="-24" y="882" width="218" height="6"/><rect x="-24" y="920" width="218" height="6"/>
+    </g>
+    <rect x="-24" y="958" width="218" height="16" rx="4" fill="#b97d55"/>
+    <rect x="150" y="974" width="4" height="90" fill="#b97d55"/>
+    <circle cx="152" cy="1068" r="8" fill="#b97d55"/>
+    <rect x="-50" y="1180" width="280" height="22" rx="8" fill="#e8dcc6"/>
+  </g>
+  <!-- hanging planter: cord from the ceiling, trailing vines peek round the phone's top-left corner -->
+  <g>
+    <rect x="113" y="0" width="4" height="500" fill="#a26b47"/>
+    <path d="M115 496 L 66 570 M115 496 L 164 570 M115 496 L 115 570" stroke="#a26b47" stroke-width="4" fill="none"/>
+    <circle cx="115" cy="498" r="7" fill="#a26b47"/>
+    <g fill="#3fb57f">
+      <ellipse cx="88" cy="556" rx="20" ry="11" transform="rotate(-30 88 556)"/>
+      <ellipse cx="142" cy="552" rx="20" ry="11" transform="rotate(30 142 552)"/>
+      <ellipse cx="116" cy="546" rx="11" ry="18"/>
+    </g>
+    <path d="M60 566 h 110 c 0 40, -20 62, -55 62 c -35 0, -55 -22, -55 -62 z" fill="#e07a5f"/>
+    <rect x="56" y="560" width="118" height="14" rx="6" fill="#f59323"/>
+    <g class="m-vines">
+    <path d="M74 610 C 50 680, 70 760, 36 860 M100 624 C 94 700, 112 760, 96 840 M150 614 C 170 660, 160 700, 176 740" stroke="#2f9e6e" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="#3fb57f">
+      <ellipse cx="60" cy="664" rx="15" ry="9" transform="rotate(-40 60 664)"/>
+      <ellipse cx="76" cy="724" rx="15" ry="9" transform="rotate(30 76 724)"/>
+      <ellipse cx="50" cy="790" rx="15" ry="9" transform="rotate(-40 50 790)"/>
+      <ellipse cx="44" cy="852" rx="14" ry="8" transform="rotate(30 44 852)"/>
+      <ellipse cx="110" cy="690" rx="14" ry="8" transform="rotate(30 110 690)"/>
+      <ellipse cx="90" cy="760" rx="14" ry="8" transform="rotate(-30 90 760)"/>
+      <ellipse cx="108" cy="826" rx="14" ry="8" transform="rotate(30 108 826)"/>
+      <ellipse cx="170" cy="668" rx="14" ry="8" transform="rotate(30 170 668)"/>
+    </g>
+    </g>
+  </g>
+  <!-- cork pinboard edge with blank cards, right -->
+  <g>
+    <rect x="930" y="650" width="200" height="420" rx="10" fill="#a26b47"/>
+    <rect x="946" y="666" width="168" height="388" rx="4" fill="#d9a066"/>
+    <rect x="964" y="696" width="84" height="64" rx="3" fill="#ffffff" transform="rotate(-4 1006 728)"/>
+    <rect x="990" y="796" width="72" height="72" rx="3" fill="#ffd66b" transform="rotate(5 1026 832)"/>
+    <rect x="962" y="912" width="90" height="62" rx="3" fill="#dbe6ff" transform="rotate(-3 1007 943)"/>
+    <circle cx="1006" cy="702" r="7" fill="#e85d75"/><circle cx="1026" cy="804" r="7" fill="#2554e8"/><circle cx="1007" cy="918" r="7" fill="#2f9e6e"/>
+  </g>
+  <!-- desk -->
+  <rect y="1260" width="1080" height="660" fill="#dbe6ff"/>
+  <rect y="1260" width="1080" height="26" fill="#eef3ff"/>
+  <!-- pen cup, right -->
+  <g>
+    <path d="M984 1180 L 972 1110" stroke="#e85d75" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1010 1178 L 1014 1096" stroke="#0b1220" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1034 1180 L 1052 1120" stroke="#ffd66b" stroke-width="12" stroke-linecap="round"/>
+    <rect x="966" y="1160" width="90" height="104" rx="12" fill="#2f9e6e"/>
+    <rect x="966" y="1176" width="90" height="10" fill="#3fb57f"/>
+  </g>
+</svg>

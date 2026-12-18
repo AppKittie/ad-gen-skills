@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- plain navy carriage wall -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <rect y="1470" width="1080" height="450" fill="#16223e"/>
+  <!-- luggage rack with a bag, story-only band -->
+  <rect width="1080" height="34" fill="#16223e"/>
+  <path d="M600 196 C 600 140, 640 112, 700 112 H 840 C 900 112, 930 140, 930 196 Z" fill="#e85d75"/>
+  <path d="M690 114 C 700 70, 830 70, 840 114" stroke="#e07a5f" stroke-width="12" fill="none"/>
+  <rect x="640" y="150" width="250" height="6" rx="3" fill="#fff" opacity=".3"/>
+  <rect x="0" y="196" width="1080" height="12" rx="6" fill="#7aa2ff"/>
+  <rect x="0" y="226" width="1080" height="10" rx="5" fill="#2a3f78"/>
+  <rect x="150" y="196" width="10" height="44" fill="#2a3f78"/>
+  <rect x="930" y="196" width="10" height="44" fill="#2a3f78"/>
+  <!-- train window, left: passing city lights, a pale moon at the phone's top-left corner -->
+  <g>
+    <rect x="-90" y="574" width="290" height="700" rx="64" fill="#2a3f78"/>
+    <rect x="-70" y="594" width="250" height="660" rx="48" fill="#0b1220"/>
+    <circle cx="106" cy="648" r="38" fill="#fbf6ec"/>
+    <circle cx="94" cy="640" r="7" fill="#e8dcc6"/>
+    <circle cx="118" cy="662" r="5" fill="#e8dcc6"/>
+    <g fill="#ffd66b">
+      <circle cx="30" cy="760" r="5"/><circle cx="84" cy="812" r="4"/><circle cx="20" cy="880" r="4"/>
+      <circle cx="96" cy="930" r="5"/><circle cx="50" cy="990" r="4"/><circle cx="110" cy="1060" r="4"/>
+    </g>
+    <g class="m-streaks" fill="#ffb84d" opacity=".85">
+      <rect x="-10" y="830" width="70" height="6" rx="3"/><rect x="40" y="904" width="90" height="6" rx="3"/>
+      <rect x="0" y="1024" width="60" height="6" rx="3"/>
+    </g>
+    <path d="M-70 1254 V 1130 H -20 V 1090 H 30 V 1150 H 70 V 1110 H 120 V 1170 H 180 V 1254 Z" fill="#16223e"/>
+    <g fill="#ffd66b" opacity=".7">
+      <rect x="-6" y="1104" width="8" height="10" rx="1"/><rect x="44" y="1166" width="8" height="10" rx="1"/>
+      <rect x="86" y="1128" width="8" height="10" rx="1"/><rect x="134" y="1186" width="8" height="10" rx="1"/>
+    </g>
+    <rect x="-90" y="1262" width="300" height="28" rx="10" fill="#0d1529"/>
+  </g>
+  <!-- fold-down table, right, with a paper coffee cup and a backpack strap -->
+  <g>
+    <path class="m-steam" d="M988 1084 c -12 -18 10 -28 -2 -48 M1014 1084 c -12 -18 10 -28 -2 -48" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M966 1118 h 76 l -9 126 h -58 z" fill="#f4f1ea"/>
+    <path d="M970 1160 h 68 l -3 40 h -62 z" fill="#b97d55"/>
+    <rect x="958" y="1098" width="92" height="22" rx="8" fill="#fff"/>
+    <rect x="1050" y="1104" width="80" height="140" rx="26" fill="#2f9e6e"/>
+    <path d="M1066 1170 C 1040 1200, 1030 1270, 1060 1330 C 1080 1370, 1110 1360, 1120 1320" stroke="#3fb57f" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <rect x="1036" y="1250" width="34" height="22" rx="5" fill="#0d1529"/>
+    <rect x="900" y="1244" width="220" height="22" rx="6" fill="#a26b47"/>
+    <rect x="900" y="1266" width="220" height="10" fill="#7a4b2c"/>
+  </g>
+</svg>

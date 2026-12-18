@@ -1,0 +1,20 @@
+/* reading-chair: scene motion, played in videos only. */
+.m-tail {
+  transform-box: view-box;
+  transform-origin: 114px 1250px;
+  animation: a50-tail 4s ease-in-out infinite;
+}
+.m-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: a50-steam 2.6667s ease-in-out infinite;
+}
+@keyframes a50-tail {
+  0%, 100% { transform: rotate(0deg) }
+  35% { transform: rotate(-4deg) }
+  70% { transform: rotate(2deg) }
+}
+@keyframes a50-steam {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 1 }
+  50% { transform: translateY(-7px) scaleY(1.06); opacity: .45 }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "ad-gen",
+  "version": "1.0.0",
+  "description": "Generate scroll-stopping Meta, Instagram and TikTok ads, as images and videos, from real market data: research with the AppKittie MCP, distinct ideas, cartoon phone-screen ads with motion and UI sounds, copy, translations and a launch plan.",
+  "author": {
+    "name": "AppKittie",
+    "url": "https://www.appkittie.com"
+  },
+  "homepage": "https://github.com/AppKittie/ad-gen-skills#readme",
+  "repository": "https://github.com/AppKittie/ad-gen-skills",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "ad-creatives",
+    "meta-ads",
+    "tiktok-ads",
+    "video-ads",
+    "reels",
+    "marketing",
+    "app-marketing",
+    "appkittie",
+    "claude-code",
+    "skills"
+  ],
+  "privacyPolicyUrl": "https://www.appkittie.com/privacy",
+  "icon": ".claude-plugin/icon.png"
+}

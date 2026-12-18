@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="a09glass"><rect x="-24" y="656" width="142" height="608" rx="6"/></clipPath>
+    <linearGradient id="a09sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#dbe6ff"/>
+    </linearGradient>
+  </defs>
+  <!-- pale-blue wall -->
+  <rect width="1080" height="1920" fill="#eef3ff"/>
+  <!-- navy pendant lamp, story-only top band -->
+  <rect x="758" y="0" width="4" height="120" fill="#2a3f78"/>
+  <path d="M700 196 h 120 l -22 -76 h -76 z" fill="#2a3f78"/>
+  <ellipse cx="760" cy="198" rx="34" ry="9" fill="#ffd66b"/>
+  <!-- winter window, left: snowy flat rooftops, falling snow -->
+  <g>
+    <rect x="-40" y="640" width="175" height="640" rx="14" fill="#fff"/>
+    <rect x="-24" y="656" width="142" height="608" rx="6" fill="url(#a09sky)"/>
+    <g clip-path="url(#a09glass)">
+      <!-- three separate snowy buildings, sky between them -->
+      <rect x="-24" y="1120" width="50" height="150" fill="#2a3f78"/>
+      <rect x="58" y="1046" width="36" height="224" fill="#1c2b4d"/>
+      <rect x="102" y="1150" width="30" height="120" fill="#2a3f78"/>
+      <rect x="70" y="1084" width="13" height="18" rx="2" fill="#ffd66b"/>
+      <g fill="#fff">
+        <rect x="-28" y="1108" width="58" height="18" rx="9"/><circle cx="-2" cy="1126" r="5"/><circle cx="16" cy="1124" r="4"/>
+        <rect x="54" y="1034" width="44" height="18" rx="9"/><circle cx="66" cy="1052" r="4"/><circle cx="86" cy="1051" r="5"/>
+        <rect x="98" y="1138" width="38" height="18" rx="9"/><circle cx="110" cy="1156" r="4"/>
+        <path d="M-24 1264 C 0 1228, 40 1236, 60 1248 C 80 1230, 110 1232, 118 1244 L 118 1264 Z"/>
+        <circle class="m-snow m-snow-a" cx="4" cy="700" r="5"/><circle class="m-snow m-snow-b" cx="74" cy="730" r="4"/><circle class="m-snow m-snow-a" cx="30" cy="790" r="6"/><circle class="m-snow m-snow-b" cx="96" cy="820" r="5"/>
+        <circle class="m-snow m-snow-a" cx="10" cy="880" r="4"/><circle class="m-snow m-snow-b" cx="60" cy="910" r="6"/><circle class="m-snow m-snow-a" cx="100" cy="960" r="4"/><circle class="m-snow m-snow-b" cx="24" cy="1000" r="5"/>
+        <circle class="m-snow m-snow-a" cx="70" cy="1030" r="4"/><circle class="m-snow m-snow-b" cx="-4" cy="1060" r="5"/>
+      </g>
+    </g>
+    <rect x="44" y="656" width="10" height="608" fill="#fff"/>
+    <rect x="-24" y="950" width="142" height="10" fill="#fff"/>
+  </g>
+  <!-- second monitor in navy with coral headphones hanging on it, right -->
+  <g>
+    <rect x="984" y="910" width="200" height="320" rx="16" fill="#16223e"/>
+    <rect x="1000" y="926" width="184" height="288" rx="6" fill="#2a3f78"/>
+    <rect x="1052" y="1230" width="30" height="80" fill="#16223e"/>
+    <rect x="1008" y="1300" width="120" height="16" rx="6" fill="#16223e"/>
+    <path d="M1004 990 C 998 874, 1086 874, 1080 990" stroke="#e85d75" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <rect x="988" y="972" width="34" height="58" rx="15" fill="#e85d75"/>
+    <rect x="1062" y="972" width="34" height="58" rx="15" fill="#e85d75"/>
+  </g>
+  <!-- tall snake plant behind the phone, leaf tips fanning round its top-right corner -->
+  <g class="m-plant">
+    <path d="M846 940 C 838 800, 846 680, 866 596 C 890 680, 898 800, 894 940 Z" fill="#3fb57f"/>
+    <!-- taller leaves stretched up from the same base (y 940) so 2-3 tips clear the phone corner -->
+    <g transform="matrix(1 0 0 1.1276 0 -119.94)">
+    <path d="M888 940 C 886 780, 902 640, 926 548 C 950 640, 954 780, 946 940 Z" fill="#2f9e6e"/>
+    <path d="M904 940 C 904 800, 914 680, 926 610 C 938 680, 940 800, 932 940 Z" fill="#3fb57f"/>
+    <path d="M930 940 C 942 800, 962 680, 994 586 C 1004 690, 988 820, 974 940 Z" fill="#2f9e6e"/>
+    <path d="M950 940 C 968 830, 1004 740, 1046 690 C 1046 770, 1012 870, 990 940 Z" fill="#3fb57f"/>
+    <path d="M992 600 C 986 660, 978 730, 970 800" stroke="#a8e6c1" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M1040 700 C 1024 740, 1008 790, 996 830" stroke="#2f9e6e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- wood desk -->
+  <rect y="1316" width="1080" height="604" fill="#b97d55"/>
+  <rect y="1316" width="1080" height="14" fill="#a26b47"/>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "id": "A04",
+  "layout": "messages",
+  "scene": "cowork-pothos",
+  "theme": "light",
+  "headline": "Find the ads your rivals <em>keep paying for</em>",
+  "handY": {"feed": 1400},
+  "hand": {"skin": "#5a3825", "shade": "#3f2518", "sleeve": "#2554e8"},
+  "screen": {
+    "clock": "3:14",
+    "contact": "Sam",
+    "initials": "S",
+    "day": "Today",
+    "stamp": "3:12 PM",
+    "messages": [
+      {"from": "in", "text": "Which PictureThis ad should we look at first?"},
+      {
+        "from": "out",
+        "card": {"source": "appkittie.com", "value": "691 days", "label": "PictureThis · Meta video ad, still running", "foot": "Running since Jan 25, 2025"},
+        "gap": true
+      },
+      {"from": "out", "text": "They've kept this one running for almost two years."},
+      {"from": "in", "text": "Ok. That one first.", "gap": true}
+    ]
+  },
+  "video": {
+    "beats": [
+      {"do": "show", "sel": ".thread > .bub", "nth": 0, "fx": "pop", "origin": "left bottom", "sound": "receive", "at": 0.1},
+      {"do": "show", "sel": ".thread > .bub", "nth": 1, "fx": "pop", "origin": "right bottom", "sound": "send", "at": 1.6},
+      {"do": "count", "sel": ".thread > .bub .cn", "nth": 0, "gap": -0.2, "dur": 1.0},
+      {"do": "pulse", "sel": ".thread > .bub .cn", "nth": 0, "gap": 0.25, "amp": 0.06, "origin": "left center"},
+      {"do": "show", "sel": ".thread > .bub", "nth": 2, "fx": "pop", "origin": "right bottom", "sound": "send", "gap": 0.45},
+      {"do": "show", "sel": ".thread > .bub", "nth": 3, "fx": "pop", "origin": "left bottom", "sound": "receive", "typing": 0.3, "gap": 0.6}
+    ],
+    "hold": 3
+  },
+  "idea": "A co-founder moment: which rival ad to study first? The one they have kept paying for 691 days.",
+  "wave": 1,
+  "audience": "two-person app teams",
+  "facts": [
+    "PictureThis Meta video ad meta_ad_1117176943488119: running 691 days, since 25 Jan 2025, last seen 15 Dec 2026 (AppKittie, 17 Dec 2026)"
+  ],
+  "copy": {
+    "primary_text": "PictureThis has kept one Meta video ad running for 691 days, since 25 January 2025 (AppKittie ad index, 17 Dec 2026). An ad that runs that long is one an advertiser keeps paying for. AppKittie shows how long each Meta, TikTok and Google ad in its index has run.",
+    "headline": "See how long each ad has run",
+    "description": "Meta, TikTok and Google ads",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a04"
+  },
+  "translations": {
+    "de": "Anzeigen, die deine Konkurrenz <em>weiter bezahlt</em>",
+    "es": "Anuncios que tu competencia <em>sigue pagando</em>"
+  }
+}

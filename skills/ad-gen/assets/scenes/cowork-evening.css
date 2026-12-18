@@ -1,0 +1,20 @@
+/* cowork-evening: scene motion, played in videos only. */
+.m-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a33-glow 3.95s ease-in-out infinite;
+}
+.m-bulb { animation: a33-bulb 1.975s ease-in-out infinite }
+.m-bulb-b { animation-name: a33-bulb-b }
+@keyframes a33-glow {
+  0%, 100% { transform: scale(1); opacity: 1 }
+  50% { transform: scale(1.06); opacity: .6 }
+}
+@keyframes a33-bulb {
+  0%, 100% { opacity: 1 }
+  50% { opacity: .55 }
+}
+@keyframes a33-bulb-b {
+  0%, 50%, 100% { opacity: 1 }
+  25%, 75% { opacity: .7 }
+}

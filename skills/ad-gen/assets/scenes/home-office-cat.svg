@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- cream wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- headphones hanging on a peg, story-only top band -->
+  <g>
+    <path d="M150 196 C 150 96, 270 96, 270 196" stroke="#2a3f78" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="210" cy="136" r="12" fill="#b97d55"/>
+    <rect x="124" y="176" width="48" height="78" rx="22" fill="#e85d75"/>
+    <rect x="248" y="176" width="48" height="78" rx="22" fill="#e85d75"/>
+    <rect x="160" y="186" width="16" height="58" rx="8" fill="#2a3f78"/>
+    <rect x="244" y="186" width="16" height="58" rx="8" fill="#2a3f78"/>
+  </g>
+  <!-- window, left: flat sun and a round tree -->
+  <g>
+    <rect x="-30" y="612" width="250" height="520" rx="16" fill="#fff"/>
+    <rect x="-14" y="628" width="218" height="488" rx="8" fill="#dbe6ff"/>
+    <circle cx="56" cy="728" r="44" fill="#ffd66b"/>
+    <path d="M-14 1030 C 60 990, 140 1006, 204 980 V 1116 H -14 Z" fill="#a8e6c1"/>
+    <rect x="58" y="930" width="18" height="120" rx="6" fill="#b97d55"/>
+    <circle cx="66" cy="900" r="62" fill="#3fb57f"/>
+    <circle cx="40" cy="934" r="38" fill="#2f9e6e"/>
+    <rect x="96" y="628" width="10" height="488" fill="#fff"/>
+    <rect x="-14" y="842" width="218" height="10" fill="#fff"/>
+    <rect x="-40" y="1124" width="280" height="26" rx="8" fill="#e8dcc6"/>
+  </g>
+  <!-- sleeping navy cat on the sill, tail curling over the sill's front edge -->
+  <path class="m-tail" d="M40 1112 C 30 1150, -6 1190, 34 1246 C 30 1272, 0 1276, 4 1252" stroke="#2a3f78" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <g transform="translate(-25 0)">
+    <ellipse cx="10" cy="1090" rx="86" ry="38" fill="#2a3f78"/>
+    <path d="M-40 1062 q 8 20 0 40 M-10 1056 q 8 22 0 44" stroke="#1c2b4d" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M44 1066 L 40 1030 L 66 1054 Z M84 1054 L 100 1024 L 106 1062 Z" fill="#2a3f78"/>
+    <circle cx="74" cy="1086" r="36" fill="#2a3f78"/>
+    <path d="M56 1086 q 7 6 14 0 M82 1086 q 7 6 14 0" stroke="#fbf6ec" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="76" cy="1100" rx="5" ry="3.5" fill="#e07a5f"/>
+  </g>
+  <!-- bookshelf, right -->
+  <g>
+    <rect x="952" y="646" width="170" height="930" fill="#b97d55"/>
+    <rect x="966" y="660" width="140" height="900" fill="#e8dcc6"/>
+    <rect x="952" y="862" width="170" height="16" fill="#b97d55"/>
+    <rect x="952" y="1084" width="170" height="16" fill="#b97d55"/>
+    <rect x="952" y="1306" width="170" height="16" fill="#b97d55"/>
+    <rect x="972" y="722" width="30" height="140" rx="5" fill="#2554e8"/>
+    <rect x="1006" y="748" width="26" height="114" rx="5" fill="#ffd66b"/>
+    <rect x="1036" y="732" width="32" height="130" rx="5" fill="#e07a5f"/>
+    <rect x="972" y="972" width="34" height="112" rx="5" fill="#3fb57f"/>
+    <path d="M1012 1084 l 22 -104 l 28 6 l -22 104 z" fill="#2554e8"/>
+    <rect x="972" y="1178" width="28" height="128" rx="5" fill="#ffd66b"/>
+    <rect x="1004" y="1196" width="34" height="110" rx="5" fill="#2554e8"/>
+    <!-- plant on top, leaves round the phone's top-right corner -->
+    <path d="M960 600 h 84 l -10 46 h -64 z" fill="#e07a5f"/>
+    <g class="m-plant">
+    <path d="M990 600 C 960 570, 920 566, 884 584 C 918 606, 956 612, 990 600 Z" fill="#3fb57f"/>
+    <path d="M996 600 C 976 560, 980 512, 1006 484 C 1026 522, 1022 566, 996 600 Z" fill="#2f9e6e"/>
+    <path d="M1006 600 C 1032 566, 1066 552, 1100 560 C 1072 590, 1040 604, 1006 600 Z" fill="#3fb57f"/>
+    <path d="M986 604 C 958 612, 926 630, 902 662 C 940 664, 970 640, 986 604 Z" fill="#2f9e6e"/>
+    </g>
+  </g>
+  <!-- desk -->
+  <rect y="1560" width="1080" height="360" fill="#b97d55"/>
+  <rect y="1560" width="1080" height="26" fill="#e8dcc6"/>
+</svg>

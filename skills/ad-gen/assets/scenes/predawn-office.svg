@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="a10glass"><rect x="-22" y="658" width="134" height="484" rx="6"/></clipPath>
+    <linearGradient id="a10sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset=".62" stop-color="#2a3f78"/><stop offset="1" stop-color="#e07a5f"/>
+    </linearGradient>
+  </defs>
+  <!-- dark-navy wall -->
+  <rect width="1080" height="1920" fill="#16223e"/>
+  <!-- tall window, left: navy sky, three stars, the first light under snowy roofs -->
+  <g>
+    <rect x="-40" y="640" width="170" height="520" rx="14" fill="#0b1220"/>
+    <rect x="-22" y="658" width="134" height="484" rx="6" fill="url(#a10sky)"/>
+    <g clip-path="url(#a10glass)">
+      <g fill="#fff">
+        <circle class="m-star1" cx="18" cy="720" r="4"/><circle class="m-star2" cx="84" cy="790" r="3"/><circle class="m-star3" cx="30" cy="880" r="3.5"/>
+      </g>
+      <g fill="#0b1220">
+        <rect x="-22" y="1060" width="56" height="90"/><rect x="30" y="1090" width="44" height="60"/><rect x="72" y="1040" width="44" height="110"/>
+      </g>
+      <g fill="#dbe6ff">
+        <rect x="-26" y="1052" width="64" height="12" rx="6"/><rect x="26" y="1082" width="52" height="12" rx="6"/><rect x="68" y="1032" width="52" height="12" rx="6"/>
+      </g>
+      <rect x="86" y="1066" width="10" height="12" fill="#ffd66b"/>
+    </g>
+    <rect x="40" y="658" width="12" height="484" fill="#0b1220"/>
+    <rect x="-22" y="900" width="134" height="12" fill="#0b1220"/>
+    <rect x="-50" y="1150" width="200" height="24" rx="8" fill="#0b1220"/>
+    <path d="M-50 1152 C -20 1132, 20 1136, 40 1146 C 70 1130, 110 1134, 146 1150 Z" fill="#dbe6ff"/>
+  </g>
+  <!-- desk lamp: arm up the right edge, shade peeking round the phone's top-right corner -->
+  <g>
+    <path d="M1040 1240 L 1070 820 L 1044 596" stroke="#2a3f78" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1070" cy="820" r="12" fill="#2a3f78"/>
+    <path d="M1020 560 L 1068 592 L 1010 670 L 938 618 Z" fill="#ffb84d"/>
+    <ellipse cx="974" cy="644" rx="44" ry="11" transform="rotate(36 974 644)" fill="#ffd66b"/>
+    <ellipse cx="1040" cy="1240" rx="54" ry="12" fill="#2a3f78"/>
+  </g>
+  <!-- wood desk -->
+  <rect y="1240" width="1080" height="680" fill="#a26b47"/>
+  <rect y="1240" width="1080" height="26" fill="#b97d55"/>
+  <!-- steaming mug on the desk edge, right -->
+  <g>
+    <path class="m-steam" d="M986 1110 c -14 -20 14 -30 0 -52 M1018 1110 c -14 -20 14 -30 0 -52" stroke="#fff" stroke-opacity=".4" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="962" y="1128" width="96" height="116" rx="16" fill="#f4f1ea"/>
+    <rect x="962" y="1128" width="96" height="18" rx="9" fill="#dbe6ff"/>
+    <path d="M1056 1156 c 44 0 44 60 0 60" stroke="#f4f1ea" stroke-width="16" fill="none"/>
+  </g>
+</svg>

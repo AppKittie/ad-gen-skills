@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="a06glass"><rect x="-20" y="628" width="132" height="624" rx="6"/></clipPath>
+  </defs>
+  <!-- cream café wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- two green pendant lamps, story-only top band -->
+  <g>
+    <rect x="268" y="0" width="4" height="130" fill="#a26b47"/>
+    <path d="M206 196 a64 66 0 0 1 128 0 z" fill="#2f9e6e"/>
+    <ellipse cx="270" cy="198" rx="28" ry="9" fill="#ffd66b"/>
+    <rect x="808" y="0" width="4" height="90" fill="#a26b47"/>
+    <path d="M746 156 a64 66 0 0 1 128 0 z" fill="#2f9e6e"/>
+    <ellipse cx="810" cy="158" rx="28" ry="9" fill="#ffd66b"/>
+  </g>
+  <!-- window, left: striped awning outside, street plants below -->
+  <g>
+    <rect x="-40" y="610" width="170" height="660" rx="14" fill="#fff"/>
+    <rect x="-20" y="628" width="132" height="624" rx="6" fill="#dbe6ff"/>
+    <g clip-path="url(#a06glass)">
+      <circle cx="70" cy="860" r="40" fill="#ffd66b"/>
+      <g fill="#e85d75">
+        <rect x="-20" y="628" width="26" height="84"/><rect x="32" y="628" width="26" height="84"/><rect x="84" y="628" width="26" height="84"/>
+        <circle cx="-7" cy="712" r="13"/><circle cx="45" cy="712" r="13"/><circle cx="97" cy="712" r="13"/>
+      </g>
+      <g fill="#fff">
+        <rect x="6" y="628" width="26" height="84"/><rect x="58" y="628" width="26" height="84"/>
+        <circle cx="19" cy="712" r="13"/><circle cx="71" cy="712" r="13"/>
+      </g>
+      <circle cx="-10" cy="1210" r="74" fill="#3fb57f"/>
+      <circle cx="70" cy="1150" r="50" fill="#2f9e6e"/>
+      <circle cx="100" cy="1226" r="62" fill="#3fb57f"/>
+      <circle cx="20" cy="1120" r="34" fill="#2f9e6e"/>
+    </g>
+    <rect x="44" y="628" width="10" height="624" fill="#fff"/>
+    <rect x="-20" y="940" width="132" height="10" fill="#fff"/>
+    <rect x="-50" y="1262" width="196" height="22" rx="8" fill="#b97d55"/>
+  </g>
+  <!-- small shelf with a cactus peeking round the phone's top-right corner -->
+  <g>
+    <rect x="872" y="640" width="230" height="16" rx="5" fill="#b97d55"/>
+    <rect x="938" y="536" width="32" height="72" rx="16" fill="#3fb57f"/>
+    <rect x="920" y="556" width="15" height="32" rx="7.5" fill="#3fb57f"/>
+    <rect x="920" y="574" width="26" height="14" rx="7" fill="#3fb57f"/>
+    <rect x="974" y="548" width="15" height="34" rx="7.5" fill="#3fb57f"/>
+    <rect x="962" y="568" width="27" height="14" rx="7" fill="#3fb57f"/>
+    <g stroke="#2f9e6e" stroke-width="3" stroke-linecap="round">
+      <path d="M948 560 v10 M960 574 v10 M948 590 v8"/>
+    </g>
+    <circle cx="954" cy="536" r="8" fill="#e85d75"/>
+    <path d="M922 600 h64 l-7 40 h-50 z" fill="#e07a5f"/>
+    <rect x="918" y="596" width="72" height="12" rx="4" fill="#e07a5f"/>
+  </g>
+  <!-- café table -->
+  <rect y="1310" width="1080" height="610" fill="#b97d55"/>
+  <rect y="1310" width="1080" height="10" fill="#a26b47"/>
+  <!-- espresso with steam, right -->
+  <g transform="translate(0,-70)">
+    <path class="m-steam" d="M992 1300 c -12 -16 12 -26 0 -44 M1016 1300 c -12 -16 12 -26 0 -44" stroke="#7aa2ff" stroke-opacity=".55" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="1004" cy="1384" rx="62" ry="12" fill="#fff"/>
+    <path d="M968 1314 h72 l-8 58 a8 8 0 0 1 -8 7 h-40 a8 8 0 0 1 -8 -7 z" fill="#fff"/>
+    <path d="M1038 1328 c 28 0 28 34 0 34" stroke="#fff" stroke-width="10" fill="none"/>
+    <ellipse cx="1004" cy="1316" rx="34" ry="6" fill="#a26b47"/>
+  </g>
+  <!-- croissant on a plate, in front -->
+  <g transform="translate(0,-70)">
+    <ellipse cx="1034" cy="1482" rx="82" ry="15" fill="#fff"/>
+    <g fill="#ffb84d">
+      <ellipse cx="1034" cy="1456" rx="32" ry="24"/>
+      <ellipse cx="992" cy="1466" rx="24" ry="15" transform="rotate(-28 992 1466)"/>
+      <ellipse cx="1076" cy="1466" rx="24" ry="15" transform="rotate(28 1076 1466)"/>
+    </g>
+    <g stroke="#e07a5f" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M1018 1438 q -4 18 2 34 M1050 1438 q 4 18 -2 34 M998 1456 q 4 8 0 18 M1070 1456 q -4 8 0 18"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- deep navy wall -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+
+  <!-- paper star lantern hanging from the ceiling, story-only top band -->
+  <g class="m-lantern">
+  <rect x="868" y="0" width="4" height="120" fill="#0d1529"/>
+  <path d="M870 116 L 885 150 L 922 153 L 894 177 L 903 213 L 870 194 L 837 213 L 846 177 L 818 153 L 855 150 Z" fill="#ffd66b"/>
+  <path d="M870 116 L 885 150 L 922 153 L 894 177 L 870 165 Z" fill="#ffb84d"/>
+  </g>
+
+  <!-- night window, left, with a crescent moon peeking round the phone's top-left corner -->
+  <g>
+    <rect x="-40" y="584" width="260" height="620" rx="16" fill="#0d1529"/>
+    <rect x="-24" y="600" width="228" height="588" rx="8" fill="#2a3f78"/>
+    <circle cx="78" cy="652" r="40" fill="#ffe7a1"/>
+    <circle cx="98" cy="638" r="38" fill="#2a3f78"/>
+    <g fill="#fff">
+      <circle cx="170" cy="640" r="4"/><circle cx="60" cy="760" r="3"/><circle cx="14" cy="860" r="4"/>
+      <circle cx="96" cy="900" r="3"/><circle cx="40" cy="980" r="4"/><circle cx="160" cy="720" r="3"/>
+    </g>
+    <path d="M-24 1080 h 46 v -60 h 40 v 30 h 36 v -84 h 44 v 50 h 62 v 172 h -228 z" fill="#1a2a55"/>
+    <g fill="#ffd66b"><rect x="72" y="1034" width="8" height="10" rx="1"/><rect x="112" y="976" width="8" height="10" rx="1"/><rect x="112" y="1010" width="8" height="10" rx="1"/><rect x="34" y="1046" width="8" height="10" rx="1"/></g>
+    <rect x="-50" y="1196" width="290" height="24" rx="8" fill="#0d1529"/>
+  </g>
+
+  <!-- shelf with a cube puzzle and a film clapper, right -->
+  <g>
+    <rect x="890" y="610" width="210" height="18" rx="5" fill="#0d1529"/>
+    <rect x="962" y="552" width="58" height="58" rx="6" fill="#0b1220"/>
+    <g>
+      <rect x="966" y="556" width="15" height="15" rx="2" fill="#e85d75"/><rect x="984" y="556" width="15" height="15" rx="2" fill="#ffd66b"/><rect x="1002" y="556" width="15" height="15" rx="2" fill="#2554e8"/>
+      <rect x="966" y="574" width="15" height="15" rx="2" fill="#3fb57f"/><rect x="984" y="574" width="15" height="15" rx="2" fill="#fff"/><rect x="1002" y="574" width="15" height="15" rx="2" fill="#e85d75"/>
+      <rect x="966" y="592" width="15" height="15" rx="2" fill="#ffd66b"/><rect x="984" y="592" width="15" height="15" rx="2" fill="#2554e8"/><rect x="1002" y="592" width="15" height="15" rx="2" fill="#3fb57f"/>
+    </g>
+    <rect x="1028" y="572" width="70" height="38" rx="4" fill="#f4f1ea"/>
+    <g transform="rotate(-18 1028 568)">
+      <rect x="1028" y="556" width="72" height="12" rx="2" fill="#f4f1ea"/>
+      <path d="M1040 556 h 10 l -8 12 h -10 z M1060 556 h 10 l -8 12 h -10 z M1080 556 h 10 l -8 12 h -10 z" fill="#0b1220"/>
+    </g>
+    <path d="M1040 572 h 10 l -8 10 h -10 z M1060 572 h 10 l -8 10 h -10 z M1080 572 h 10 l -8 10 h -10 z" fill="#0b1220"/>
+  </g>
+
+  <!-- desk -->
+  <rect x="0" y="1420" width="1080" height="500" fill="#a26b47"/>
+  <rect x="0" y="1420" width="1080" height="32" fill="#b97d55"/>
+
+  <!-- books, left -->
+  <g>
+    <rect x="-10" y="1380" width="150" height="40" rx="5" fill="#2554e8"/>
+    <rect x="4" y="1344" width="130" height="36" rx="5" fill="#e85d75"/>
+  </g>
+
+  <!-- mug with steam, right -->
+  <g>
+    <rect x="960" y="1300" width="96" height="120" rx="16" fill="#f4f1ea"/>
+    <path d="M1056 1330 c 40 0 40 60 0 60" stroke="#f4f1ea" stroke-width="16" fill="none"/>
+    <path class="m-steam" d="M990 1276 c -14 -20 14 -30 0 -52 M1024 1276 c -14 -20 14 -30 0 -52" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

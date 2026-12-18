@@ -1,0 +1,24 @@
+/* snowy-window-gift: scene motion, played in videos only. */
+.m-snow-a { animation: a15-snow-a 4s linear infinite }
+.m-snow-b { animation: a15-snow-b 4s linear infinite }
+.m-star-a, .m-star-b { transform-box: fill-box; transform-origin: top center }
+.m-star-a { animation: a15-star-a 4s ease-in-out infinite }
+.m-star-b { animation: a15-star-b 4s ease-in-out infinite }
+@keyframes a15-snow-a {
+  0% { transform: translateY(0); opacity: 1 }
+  35% { transform: translateY(16.8px); opacity: 1 }
+  50% { transform: translateY(24px); opacity: 0 }
+  50.01% { transform: translateY(-24px); opacity: 0 }
+  65% { transform: translateY(-16.8px); opacity: 1 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+@keyframes a15-snow-b {
+  0% { transform: translateY(0); opacity: 1 }
+  60% { transform: translateY(28.8px); opacity: 1 }
+  75% { transform: translateY(36px); opacity: 0 }
+  75.01% { transform: translateY(-12px); opacity: 0 }
+  90% { transform: translateY(-4.8px); opacity: 1 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+@keyframes a15-star-a { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(5deg) } 75% { transform: rotate(-5deg) } }
+@keyframes a15-star-b { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }

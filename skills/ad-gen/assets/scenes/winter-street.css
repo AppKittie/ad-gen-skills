@@ -1,0 +1,27 @@
+/* winter-street: scene motion, played in videos only. */
+.m-snow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a31-snow 3.95s ease-in-out infinite;
+}
+.m-snow-b { animation-name: a31-snow-b }
+.m-robin {
+  transform-box: fill-box;
+  transform-origin: 45% 100%;
+  animation: a31-robin 3.95s ease-in-out infinite;
+}
+@keyframes a31-snow {
+  0%, 100% { transform: translate(0, 0) }
+  50% { transform: translate(6px, 12px) }
+}
+@keyframes a31-snow-b {
+  0%, 100% { transform: translate(0, 0) }
+  50% { transform: translate(-5px, 9px) }
+}
+@keyframes a31-robin {
+  0%, 55%, 100% { transform: rotate(0deg) }
+  63% { transform: rotate(-9deg) }
+  71% { transform: rotate(0deg) }
+  79% { transform: rotate(-7deg) }
+  87% { transform: rotate(0deg) }
+}

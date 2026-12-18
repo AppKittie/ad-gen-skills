@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="a42sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbe6ff"/>
+      <stop offset="1" stop-color="#fff3d1"/>
+    </linearGradient>
+  </defs>
+  <!-- cream wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- open shelf with jars, story-only top band -->
+  <g>
+    <rect x="40" y="246" width="330" height="16" rx="6" fill="#b97d55"/>
+    <rect x="74" y="176" width="58" height="70" rx="12" fill="#dbe6ff"/>
+    <rect x="80" y="166" width="46" height="16" rx="5" fill="#2554e8"/>
+    <rect x="152" y="196" width="50" height="50" rx="10" fill="#dbe6ff"/>
+    <rect x="157" y="188" width="40" height="13" rx="5" fill="#ffb84d"/>
+    <path d="M250 246 h 70 l -8 -56 h -54 z" fill="#e07a5f"/>
+    <path class="m-leaves" d="M285 190 C 270 160, 246 150, 236 124 C 262 128, 280 150, 285 190 Z M285 190 C 292 156, 314 140, 336 132 C 330 160, 308 178, 285 190 Z" fill="#2f9e6e"/>
+  </g>
+  <!-- window, left: rooftops and a low sun -->
+  <g>
+    <rect x="-30" y="660" width="262" height="520" rx="16" fill="#fff"/>
+    <rect x="-14" y="676" width="230" height="488" rx="8" fill="url(#a42sky)"/>
+    <circle cx="96" cy="1050" r="230" fill="#ffd66b" opacity=".12"/>
+    <circle cx="96" cy="1050" r="130" fill="#ffd66b" opacity=".2"/>
+    <circle cx="96" cy="1056" r="54" fill="#ffd66b"/>
+    <path d="M-14 1164 V 1080 h 40 v -30 l 34 -26 l 34 26 v 40 h 30 v -24 h 50 l 30 -30 l 30 30 v 50 h 52 V 1164 Z" fill="#7aa2ff"/>
+    <path d="M-14 1164 V 1112 h 60 l 28 -22 l 28 22 h 40 v -18 h 26 v 18 h 60 l 24 -20 l 24 20 V 1164 Z" fill="#4d7dff"/>
+    <rect x="94" y="676" width="10" height="488" fill="#fff"/>
+    <rect x="-14" y="912" width="230" height="10" fill="#fff"/>
+    <rect x="-44" y="1168" width="290" height="24" rx="8" fill="#e8dcc6"/>
+  </g>
+  <!-- kitchen table -->
+  <rect y="1290" width="1080" height="630" fill="#b97d55"/>
+  <rect y="1290" width="1080" height="14" fill="#a26b47"/>
+  <!-- mug, its steam rising in wisps and curling round the phone's top-right corner -->
+  <g stroke="#dbe6ff" fill="none" stroke-linecap="round">
+    <path class="m-w1" d="M1012 1158 C 1036 1120, 996 1092, 1016 1052 C 1030 1024, 1010 1002, 1018 982" stroke-width="9" stroke-opacity=".85"/>
+    <path class="m-w2" d="M1040 1150 C 1054 1124, 1032 1104, 1044 1080" stroke-width="6" stroke-opacity=".85"/>
+    <path class="m-w3" d="M1030 944 C 1050 904, 1010 874, 1028 834 C 1040 806, 1022 786, 1030 764" stroke-width="8" stroke-opacity=".55"/>
+    <path class="m-w4" d="M1016 726 C 1004 682, 966 660, 930 652 C 898 645, 886 620, 900 602 C 914 586, 938 594, 934 614" stroke-width="7" stroke-opacity=".55"/>
+  </g>
+  <path d="M1052 1206 c 36 0 36 58 0 58" stroke="#2554e8" stroke-width="15" fill="none"/>
+  <rect x="968" y="1176" width="86" height="118" rx="18" fill="#2554e8"/>
+  <rect x="968" y="1176" width="86" height="18" rx="9" fill="#1a3fbf"/>
+  <!-- plate of round biscuits, on the table in front of the mug -->
+  <g transform="translate(0 40)">
+    <ellipse cx="1016" cy="1380" rx="96" ry="22" fill="#fff"/>
+    <ellipse cx="1016" cy="1376" rx="70" ry="13" fill="#f4f1ea"/>
+    <circle cx="984" cy="1350" r="28" fill="#ffb84d"/>
+    <circle cx="1040" cy="1350" r="28" fill="#ffb84d"/>
+    <circle cx="1012" cy="1322" r="28" fill="#ffd66b"/>
+    <g fill="#f59323"><circle cx="1002" cy="1316" r="3.5"/><circle cx="1020" cy="1328" r="3.5"/><circle cx="974" cy="1352" r="3.5"/><circle cx="1050" cy="1346" r="3.5"/></g>
+  </g>
+</svg>

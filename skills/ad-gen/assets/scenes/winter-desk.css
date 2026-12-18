@@ -1,0 +1,20 @@
+/* winter-desk: scene motion, played in videos only. */
+.m-snow { transform-box: fill-box; animation-duration: 4s; animation-timing-function: linear; animation-iteration-count: infinite }
+.m-snow-a { animation-name: m-snow-a }
+.m-snow-b { animation-name: m-snow-b }
+@keyframes m-snow-a {
+  0% { transform: translateY(0); opacity: 1 }
+  20% { transform: translateY(9.6px); opacity: 1 }
+  33% { transform: translateY(15.84px); opacity: 0 }
+  33.01% { transform: translateY(-32.16px); opacity: 0 }
+  50% { transform: translateY(-24px); opacity: 1 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+@keyframes m-snow-b {
+  0% { transform: translateY(0); opacity: 1 }
+  54% { transform: translateY(25.92px); opacity: 1 }
+  67% { transform: translateY(32.16px); opacity: 0 }
+  67.01% { transform: translateY(-15.84px); opacity: 0 }
+  84% { transform: translateY(-7.68px); opacity: 1 }
+  100% { transform: translateY(0); opacity: 1 }
+}

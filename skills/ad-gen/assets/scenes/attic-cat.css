@@ -1,0 +1,5 @@
+/* attic-cat: scene motion, played in videos only. */
+.m-tail { transform-box: view-box; transform-origin: 930px 1130px; animation: m18-tail 3.775s ease-in-out infinite }
+.m-eye { transform-box: fill-box; transform-origin: center; animation: m18-blink 7.55s linear infinite }
+@keyframes m18-tail { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-3.5deg) } }
+@keyframes m18-blink { 0%, 60%, 64%, 100% { transform: scaleY(1) } 62% { transform: scaleY(.1) } }

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- wall and tiles -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <rect y="1160" width="1080" height="760" fill="#eef3ff"/>
+  <g fill="#dbe6ff">
+    <rect x="0" y="1160" width="1080" height="6"/><rect x="0" y="1260" width="1080" height="6"/><rect x="0" y="1360" width="1080" height="6"/>
+    <rect x="80" y="1160" width="6" height="320"/><rect x="1000" y="1160" width="6" height="320"/>
+  </g>
+  <!-- hanging plant, story-only top band (ends above y 285) -->
+  <rect x="808" y="0" width="4" height="80" fill="#a26b47"/>
+  <path d="M760 80 h 100 l -12 64 h -76 z" fill="#e07a5f"/>
+  <path d="M790 140 C 776 180, 784 210, 770 250 M810 140 C 814 190, 804 220, 814 262 M830 140 C 852 175, 846 205, 864 236" stroke="#2f9e6e" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g fill="#3fb57f"><ellipse cx="776" cy="196" rx="16" ry="9"/><ellipse cx="810" cy="220" rx="16" ry="9"/><ellipse cx="852" cy="192" rx="16" ry="9"/><ellipse cx="772" cy="246" rx="14" ry="8"/><ellipse cx="814" cy="258" rx="14" ry="8"/></g>
+  <!-- window, left, with the sun coming up -->
+  <g>
+    <rect x="-30" y="600" width="250" height="430" rx="16" fill="#ffffff"/>
+    <rect x="-14" y="616" width="218" height="398" rx="8" fill="#cfe0ff"/>
+    <circle cx="110" cy="900" r="70" fill="#ffd66b"/>
+    <path d="M-14 930 C 40 880, 110 900, 204 860 L 204 1014 L -14 1014 Z" fill="#a8e6c1"/>
+    <path d="M-14 980 C 60 940, 140 960, 204 940 L 204 1014 L -14 1014 Z" fill="#3fb57f"/>
+    <rect x="88" y="616" width="10" height="398" fill="#ffffff"/>
+    <rect x="-14" y="800" width="218" height="10" fill="#ffffff"/>
+    <rect x="-40" y="1020" width="280" height="24" rx="8" fill="#e8dcc6"/>
+  </g>
+  <!-- cat on the counter, peeking round the phone's left edge -->
+  <g>
+    <path d="M40 1120 C 20 1040, 70 980, 140 990 C 200 1000, 220 1080, 200 1140 Z" fill="#f59323"/>
+    <path d="M62 1010 L 56 950 L 100 990 Z M150 995 L 178 945 L 188 1010 Z" fill="#f59323"/>
+    <path d="M70 1000 L 66 966 L 90 990 Z" fill="#ffd8b0"/>
+    <circle cx="96" cy="1050" r="7" fill="#0b1220"/><circle cx="150" cy="1050" r="7" fill="#0b1220"/>
+    <path d="M114 1070 q 8 8 16 0" stroke="#0b1220" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M60 1140 C 0 1150, -10 1100, 20 1080" stroke="#f59323" stroke-width="22" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- coffee machine and mug, right -->
+  <g>
+    <rect x="930" y="900" width="170" height="250" rx="22" fill="#2554e8"/>
+    <rect x="950" y="930" width="130" height="60" rx="12" fill="#1a3fbf"/>
+    <rect x="975" y="1040" width="80" height="16" rx="8" fill="#0b1220" opacity=".5"/>
+    <rect x="975" y="1080" width="60" height="70" rx="12" fill="#fff"/>
+    <path d="M1000 1066 c -10 -14 10 -22 0 -36" stroke="#9fb6f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- counter -->
+  <rect y="1150" width="1080" height="30" fill="#e8dcc6"/>
+  <rect y="1180" width="1080" height="740" fill="#fffdf8"/>
+  <rect y="1180" width="1080" height="14" fill="#efe6d4"/>
+</svg>

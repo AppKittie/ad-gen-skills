@@ -1,0 +1,5 @@
+/* evening-office: scene motion, played in videos only. */
+.m-a01-tail { transform-box: fill-box; transform-origin: 100% 0%; animation: a01-tail 2.6s ease-in-out infinite }
+.m-a01-glow { transform-box: fill-box; transform-origin: center; animation: a01-glow 3.9s ease-in-out infinite }
+@keyframes a01-tail { 0%, 100% { transform: rotate(0deg) } 35% { transform: rotate(-9deg) } 70% { transform: rotate(4deg) } }
+@keyframes a01-glow { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08) } }

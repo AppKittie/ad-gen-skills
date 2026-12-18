@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852">
+  <defs>
+    <linearGradient id="a44wsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d7dff"/>
+      <stop offset=".45" stop-color="#6a93ff"/>
+      <stop offset=".62" stop-color="#a9c3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="393" height="852" fill="url(#a44wsky)"/>
+  <!-- sun and two flat clouds -->
+  <circle cx="318" cy="470" r="58" fill="#fff3c4" opacity=".35"/>
+  <circle cx="318" cy="470" r="30" fill="#ffd66b"/>
+    <path d="M28 468 h 104 a 13 13 0 0 0 0 -26 a 20 20 0 0 0 -36 -9 a 24 24 0 0 0 -44 7 a 14 14 0 0 0 -24 28 Z" fill="#fff" opacity=".9"/>
+  <path d="M176 486 h 70 a 10 10 0 0 0 0 -20 a 15 15 0 0 0 -27 -6 a 18 18 0 0 0 -32 6 a 10 10 0 0 0 -11 20 Z" fill="#fff" opacity=".9"/>
+  <!-- green hills low on the screen -->
+  <path d="M0 500 C 80 462, 170 470, 240 498 C 300 520, 350 500, 393 486 V 852 H 0 Z" fill="#a8e6c1"/>
+  <path d="M0 556 C 90 520, 190 530, 393 560 V 852 H 0 Z" fill="#3fb57f"/>
+  <path d="M0 650 C 120 610, 260 640, 393 620 V 852 H 0 Z" fill="#2f9e6e"/>
+</svg>

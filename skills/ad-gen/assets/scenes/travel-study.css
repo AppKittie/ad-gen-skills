@@ -1,0 +1,7 @@
+/* travel-study: scene motion, played in videos only. */
+.m-plane { transform-box: fill-box; transform-origin: 50% 0%; animation: m25-plane 3.4233s ease-in-out infinite }
+@keyframes m25-plane {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(2.5deg) }
+  75% { transform: rotate(-2.5deg) }
+}

@@ -1,0 +1,20 @@
+/* living-room-cat: scene motion, played in videos only. */
+.m-cat {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: a44-breathe 2.6833s ease-in-out infinite;
+}
+.m-vines {
+  transform-box: view-box;
+  transform-origin: 270px 100px;
+  animation: a44-vines 4.025s ease-in-out infinite;
+}
+@keyframes a44-breathe {
+  0%, 100% { transform: none }
+  45% { transform: scale(1.012, 1.04) }
+}
+@keyframes a44-vines {
+  0%, 100% { transform: rotate(0deg) }
+  40% { transform: rotate(2.5deg) }
+  75% { transform: rotate(-1deg) }
+}

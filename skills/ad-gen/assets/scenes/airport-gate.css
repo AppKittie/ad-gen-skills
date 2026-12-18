@@ -1,0 +1,19 @@
+/* airport-gate: scene motion, played in videos only. */
+.m-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: a46-steam 2.6833s ease-in-out infinite;
+}
+.m-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a46-glow 4.025s ease-in-out infinite;
+}
+@keyframes a46-steam {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 1 }
+  50% { transform: translateY(-7px) scaleY(1.06); opacity: .5 }
+}
+@keyframes a46-glow {
+  0%, 100% { transform: scale(1); opacity: .2 }
+  50% { transform: scale(1.06); opacity: .34 }
+}

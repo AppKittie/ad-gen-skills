@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16223e"/>
+      <stop offset=".314" stop-color="#2a3f78"/>
+      <stop offset=".454" stop-color="#e07a5f"/>
+      <stop offset=".554" stop-color="#ffb84d"/>
+    </linearGradient>
+  </defs>
+  <rect width="393" height="852" fill="url(#dawn)"/>
+  <!-- thin cloud bands just above the horizon -->
+  <rect x="200" y="426" width="166" height="7" rx="3.5" fill="#f59323"/>
+  <rect x="8" y="448" width="54" height="6" rx="3" fill="#f59323" opacity=".8"/>
+  <!-- half sun on the horizon -->
+  <circle cx="130" cy="472" r="56" fill="#ffd66b"/>
+  <!-- calm sea -->
+  <rect y="470" width="393" height="382" fill="#2a3f78"/>
+  <rect y="570" width="393" height="282" fill="#1c2b4d"/>
+  <g fill="#ffd66b">
+    <rect x="86" y="488" width="88" height="5" rx="2.5"/>
+    <rect x="100" y="508" width="60" height="4" rx="2" opacity=".8"/>
+    <rect x="112" y="526" width="36" height="4" rx="2" opacity=".6"/>
+  </g>
+</svg>

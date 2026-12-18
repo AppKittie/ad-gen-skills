@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale cream wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- story-only band: pendant lamp -->
+  <rect x="538" y="0" width="4" height="96" fill="#0b1220"/>
+  <path d="M452 196 Q 452 96 540 96 Q 628 96 628 196 Z" fill="#2554e8"/>
+  <ellipse cx="540" cy="200" rx="40" ry="12" fill="#fff3c4"/>
+  <!-- fridge, left, two blank notes under magnets -->
+  <g>
+    <rect x="-40" y="610" width="208" height="1110" rx="22" fill="#dbe6ff"/>
+    <rect x="-40" y="904" width="208" height="10" fill="#c9d4ee"/>
+    <rect x="98" y="800" width="12" height="84" rx="6" fill="#c9d4ee"/>
+    <rect x="98" y="1086" width="12" height="170" rx="6" fill="#c9d4ee"/>
+    <g transform="rotate(-5 60 700)"><rect x="18" y="652" width="84" height="92" rx="3" fill="#fff"/></g>
+    <circle cx="58" cy="656" r="12" fill="#e85d75"/>
+    <g transform="rotate(4 52 1010)"><rect x="8" y="960" width="90" height="100" rx="3" fill="#ffd66b"/></g>
+    <circle cx="54" cy="966" r="12" fill="#2554e8"/>
+  </g>
+  <!-- open shelf, right: two mugs, steam curling round the phone's corner -->
+  <rect x="930" y="700" width="180" height="16" rx="6" fill="#b97d55"/>
+  <g>
+    <rect x="958" y="628" width="44" height="72" rx="12" fill="#ffd66b"/>
+    <path d="M1002 646 c 18 0 18 34 0 34" stroke="#ffd66b" stroke-width="10" fill="none"/>
+    <rect x="1018" y="620" width="46" height="80" rx="12" fill="#2554e8"/>
+    <path d="M1064 640 c 20 0 20 40 0 40" stroke="#2554e8" stroke-width="10" fill="none"/>
+    <path class="m-steam" d="M1032 606 c -16 -20 14 -30 0 -52 c -12 -16 6 -28 -6 -42 M1054 606 c -14 -18 12 -28 0 -48" stroke="#d9cdb6" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- counter with a toaster, toast popping up -->
+  <g>
+    <rect x="990" y="1000" width="34" height="60" rx="6" fill="#ffb84d"/>
+    <rect x="1040" y="992" width="34" height="68" rx="6" fill="#ffb84d"/>
+    <rect x="964" y="1040" width="150" height="110" rx="26" fill="#e85d75"/>
+    <rect x="964" y="1100" width="150" height="10" fill="#c94a62"/>
+    <rect x="1002" y="1124" width="24" height="10" rx="5" fill="#fbf6ec"/>
+  </g>
+  <rect x="150" y="1150" width="960" height="24" fill="#efe6d4"/>
+  <rect x="150" y="1174" width="960" height="760" fill="#fffdf8"/>
+  <rect x="990" y="1220" width="8" height="90" rx="4" fill="#efe6d4"/>
+</svg>

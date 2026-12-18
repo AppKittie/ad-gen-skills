@@ -1,0 +1,22 @@
+/* creator-desk: scene motion, played in videos only. */
+.m-fern {
+  transform-box: view-box;
+  transform-origin: 150px 604px;
+  animation: a47-fern 4.45s ease-in-out infinite;
+}
+.m-print {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: a47-print 2.9667s ease-in-out infinite;
+}
+.m-print-2, .m-print-4 { animation-direction: reverse }
+@keyframes a47-fern {
+  0%, 100% { transform: rotate(0deg) }
+  30% { transform: rotate(-2deg) }
+  70% { transform: rotate(1.2deg) }
+}
+@keyframes a47-print {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(1.2deg) }
+  75% { transform: rotate(-1.2deg) }
+}

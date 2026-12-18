@@ -1,0 +1,11 @@
+/* night-office-mic: scene motion, played in videos only. */
+.m-glow1 { animation: a45-glow1 3.80993s ease-in-out infinite }
+.m-glow2 { animation: a45-glow2 3.80993s ease-in-out infinite }
+@keyframes a45-glow1 {
+  0%, 100% { opacity: .1 }
+  45% { opacity: .17 }
+}
+@keyframes a45-glow2 {
+  0%, 15%, 100% { opacity: .12 }
+  60% { opacity: .2 }
+}

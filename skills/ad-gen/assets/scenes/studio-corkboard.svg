@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale blue wall -->
+  <rect width="1080" height="1920" fill="#eef3ff"/>
+  <!-- paper bunting, story-only top band -->
+  <path d="M-20 110 Q 540 250 1100 110" stroke="#2a3f78" stroke-width="4" fill="none"/>
+  <g>
+    <path class="m-flag" d="M70 140 l 70 18 l -46 52 z" fill="#ffd66b"/>
+    <path class="m-flag m-flag-b" d="M230 176 l 72 12 l -40 58 z" fill="#e85d75"/>
+    <path class="m-flag" d="M400 196 l 72 6 l -34 62 z" fill="#4d7dff"/>
+    <path class="m-flag m-flag-b" d="M580 202 l 72 -2 l -38 62 z" fill="#fff"/>
+    <path class="m-flag" d="M760 190 l 72 -10 l -30 60 z" fill="#ffd66b"/>
+    <path class="m-flag m-flag-b" d="M930 160 l 70 -18 l -24 64 z" fill="#e85d75"/>
+  </g>
+  <!-- cork board, left, with blank paper cut-outs -->
+  <g>
+    <rect x="-40" y="628" width="236" height="560" rx="12" fill="#a26b47"/>
+    <rect x="-28" y="640" width="212" height="536" rx="6" fill="#b97d55"/>
+    <rect x="-10" y="690" width="110" height="140" rx="4" fill="#fff" transform="rotate(-5 45 760)"/>
+    <circle cx="44" cy="690" r="9" fill="#e85d75"/>
+    <path d="M60 870 l 16 34 l 37 5 l -27 26 l 7 37 l -33 -18 l -33 18 l 7 -37 l -27 -26 l 37 -5 z" fill="#ffd66b"/>
+    <circle cx="60" cy="918" r="8" fill="#2554e8"/>
+    <rect x="-8" y="1010" width="104" height="104" rx="52" fill="#4d7dff"/>
+    <circle cx="44" cy="1020" r="8" fill="#e85d75"/>
+  </g>
+  <!-- little blue bird on the board's top edge, round the phone's top-left corner -->
+  <g>
+    <path d="M118 612 l -26 -10 l 10 22 z" fill="#2554e8"/>
+    <ellipse cx="148" cy="604" rx="38" ry="28" fill="#4d7dff"/>
+    <g class="m-bird-head">
+    <circle cx="170" cy="582" r="20" fill="#4d7dff"/>
+    <path d="M188 578 l 16 6 l -16 6 z" fill="#ffb84d"/>
+    <circle cx="176" cy="577" r="4" fill="#0b1220"/>
+    </g>
+    <path d="M120 598 C 132 584, 156 584, 166 600 C 150 612, 130 612, 120 598 Z" fill="#2554e8"/>
+    <path d="M140 630 v 10 M156 630 v 10" stroke="#f59323" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- shelves, right: succulent up top, pen cup with scissors and a glue stick below -->
+  <g>
+    <rect x="930" y="640" width="180" height="16" rx="5" fill="#a26b47"/>
+    <path d="M958 592 h 80 l -8 48 h -64 z" fill="#e85d75"/>
+    <path d="M998 596 C 980 560, 986 534, 998 516 C 1012 534, 1016 562, 998 596 Z" fill="#3fb57f"/>
+    <path d="M992 598 C 962 590, 930 578, 900 582 C 920 602, 958 610, 992 598 Z" fill="#a8e6c1"/>
+    <path d="M994 596 C 970 572, 954 548, 952 526 C 976 534, 994 560, 994 596 Z" fill="#3fb57f"/>
+    <path d="M1004 596 C 1030 572, 1046 548, 1048 526 C 1024 534, 1006 560, 1004 596 Z" fill="#3fb57f"/>
+    <path d="M1006 598 C 1036 590, 1066 580, 1090 584 C 1070 604, 1038 610, 1006 598 Z" fill="#a8e6c1"/>
+    <rect x="930" y="1000" width="180" height="16" rx="5" fill="#a26b47"/>
+    <rect x="984" y="864" width="26" height="80" rx="4" fill="#ffd66b"/>
+    <rect x="984" y="852" width="26" height="22" rx="4" fill="#fff"/>
+    <path d="M1030 944 L 1060 846 L 1068 848 L 1040 944 Z M1060 944 L 1040 846 L 1048 844 L 1070 944 Z" fill="#dbe6ff"/>
+    <circle cx="1030" cy="826" r="19" fill="none" stroke="#e85d75" stroke-width="10" transform="rotate(-20 1030 826)"/>
+    <circle cx="1076" cy="818" r="19" fill="none" stroke="#e85d75" stroke-width="10"/>
+    <path d="M1036 844 l 10 -4 M1066 836 l -10 6" stroke="#e85d75" stroke-width="10" stroke-linecap="round"/>
+    <path d="M966 900 h 110 l -8 100 h -94 z" fill="#2554e8"/>
+  </g>
+  <!-- white desk -->
+  <rect y="1500" width="1080" height="420" fill="#fff"/>
+  <rect y="1500" width="1080" height="18" fill="#dbe6ff"/>
+</svg>

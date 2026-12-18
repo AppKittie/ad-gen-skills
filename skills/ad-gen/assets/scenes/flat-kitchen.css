@@ -1,0 +1,10 @@
+/* flat-kitchen: scene motion, played in videos only. */
+.m-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: a48-steam 2.7167s ease-in-out infinite;
+}
+@keyframes a48-steam {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 1 }
+  50% { transform: translateY(-8px) scaleY(1.06); opacity: .45 }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "A03",
+  "layout": "chat",
+  "scene": "evening-desk-rocket",
+  "theme": "dark",
+  "headline": "Ask Claude which new apps <em>make money</em>",
+  "handY": {"feed": 1420},
+  "hand": {"skin": "#c98b62", "shade": "#a66d47", "sleeve": "#ffd66b"},
+  "screen": {
+    "clock": "11:08",
+    "title": "New fitness apps",
+    "messages": [
+      {"role": "user", "text": "New fitness apps making the most?"},
+      {
+        "role": "ai",
+        "tool": "AppKittie · search_apps",
+        "text": "Released in 2026, est. App Store revenue a month:",
+        "rows": [
+          ["Stella – Manifest Anything", "$300K"],
+          ["Tipple: Alcohol Moderation Pet", "$240K"],
+          ["MacroFactor Workouts", "$180K"],
+          ["Formo – Calorie Counter", "$130K"]
+        ]
+      }
+    ],
+    "input": "Show Stella's Meta ads",
+    "suggestions": ["\"ads\"", "ad", "adds"]
+  },
+  "video": {
+    "beats": [
+      {"do": "compose", "sel": ".thread > :nth-child(1)", "at": 0.2, "cps": 15, "pause": 0.2},
+      {"do": "show", "sel": ".thread > :nth-child(2) .tool", "fx": "fade", "gap": 0.1, "dur": 0.25},
+      {"do": "wait", "dur": 0.1},
+      {"do": "type", "sel": ".thread > :nth-child(2) > p", "unit": "word", "wps": 20, "gap": 0.05},
+      {"do": "show", "sel": ".thread > :nth-child(2) tr", "nth": 0, "fx": "rise", "gap": 0.05, "dur": 0.3, "sound": false},
+      {"do": "pulse", "sel": ".thread > :nth-child(2) tr:first-child td:last-child", "gap": 0.2, "amp": 0.08, "origin": "right center"},
+      {"do": "show", "sel": ".thread > :nth-child(2) tr:nth-child(n+2)", "fx": "rise", "gap": 0.2, "stagger": 0.5, "dur": 0.3, "sound": false},
+      {"do": "type", "sel": ".inputbar .field", "cps": 15, "keys": ".kb .k", "gap": 0.3}
+    ],
+    "hold": 3
+  },
+  "idea": "Ask Claude a market question and get AppKittie's numbers back through the MCP.",
+  "wave": 1,
+  "audience": "founders who research with AI",
+  "facts": [
+    "Health & Fitness apps released in 2026, App Store, by est. monthly revenue: Stella $300K, Tipple $240K, MacroFactor Workouts $180K, Formo $130K (AppKittie search_apps, 17 Dec 2026)",
+    "Stella - Manifest Anything released 28 Jan 2026 (App Store)"
+  ],
+  "copy": {
+    "primary_text": "Connect the AppKittie MCP and ask Claude about any app market. Asked which Health & Fitness apps released in 2026 make the most, it found Stella, out since 28 January, at an estimated $300K a month (App Store, AppKittie estimates, 17 Dec 2026). Works in Claude, ChatGPT and Cursor.",
+    "headline": "App market data inside Claude",
+    "description": "The AppKittie MCP server",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a03"
+  },
+  "translations": {"de": "Frag Claude, welche neuen Apps <em>Geld verdienen</em>", "es": "Pregunta a Claude qué apps nuevas <em>ganan dinero</em>"}
+}

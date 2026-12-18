@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- dark navy wall -->
+  <rect width="1080" height="1920" fill="#16223e"/>
+  <!-- upper cabinets, story-only top band -->
+  <g>
+    <rect x="-20" y="0" width="300" height="220" rx="12" fill="#1c2b4d"/>
+    <rect x="130" y="0" width="6" height="220" fill="#16223e"/>
+    <rect x="88" y="182" width="36" height="8" rx="4" fill="#2a3f78"/>
+    <rect x="142" y="182" width="36" height="8" rx="4" fill="#2a3f78"/>
+    <rect x="620" y="0" width="300" height="220" rx="12" fill="#1c2b4d"/>
+    <rect x="767" y="0" width="6" height="220" fill="#16223e"/>
+    <rect x="725" y="182" width="36" height="8" rx="4" fill="#2a3f78"/>
+    <rect x="779" y="182" width="36" height="8" rx="4" fill="#2a3f78"/>
+  </g>
+  <!-- small window with a crescent moon, left -->
+  <g>
+    <rect x="-40" y="640" width="200" height="300" rx="14" fill="#0b1220"/>
+    <rect x="-26" y="654" width="172" height="272" rx="8" fill="#2a3f78"/>
+    <circle cx="58" cy="740" r="40" fill="#ffd66b"/>
+    <circle cx="78" cy="726" r="38" fill="#2a3f78"/>
+    <circle cx="20" cy="860" r="4" fill="#fff"/><circle cx="104" cy="820" r="3" fill="#fff"/><circle cx="-4" cy="700" r="3" fill="#fff"/>
+    <rect x="-50" y="934" width="220" height="20" rx="6" fill="#0b1220"/>
+  </g>
+  <!-- pendant lamp glowing at the phone's top-right corner -->
+  <g class="m-glow">
+  <circle cx="990" cy="630" r="170" fill="#ffd66b" opacity=".08"/>
+  <circle cx="990" cy="630" r="100" fill="#ffd66b" opacity=".1"/>
+  </g>
+  <rect x="988" y="0" width="5" height="540" fill="#0b1220"/>
+  <path d="M920 610 h 140 l -30 -76 h -80 z" fill="#ffb84d"/>
+  <ellipse cx="990" cy="612" rx="44" ry="11" fill="#fff3c4"/>
+  <!-- kitchen table -->
+  <rect y="1230" width="1080" height="690" fill="#2a3f78"/>
+  <rect y="1230" width="1080" height="26" fill="#4d7dff"/>
+  <!-- fruit bowl, left -->
+  <g>
+    <circle cx="20" cy="1148" r="38" fill="#e85d75"/>
+    <circle cx="86" cy="1156" r="34" fill="#ffb84d"/>
+    <circle cx="52" cy="1128" r="32" fill="#3fb57f"/>
+    <path d="M52 1098 q 6 -18 20 -20" stroke="#a26b47" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-50 1166 h 200 c -10 50 -50 70 -100 70 c -50 0 -90 -20 -100 -70 z" fill="#f4f1ea"/>
+  </g>
+  <!-- teapot and cup, right; steam curling up -->
+  <g>
+    <path class="m-steam" d="M1000 1050 c -18 -24 18 -38 0 -64 M1036 1040 c -18 -24 18 -38 0 -64" stroke="#fff" stroke-opacity=".4" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M960 1180 C 940 1160, 930 1120, 940 1100 L 990 1150 Z" fill="#3fb57f"/>
+    <path d="M1100 1130 c 40 10 40 80 -10 90" stroke="#3fb57f" stroke-width="18" fill="none"/>
+    <ellipse cx="1040" cy="1170" rx="80" ry="64" fill="#3fb57f"/>
+    <rect x="990" y="1100" width="100" height="18" rx="9" fill="#2f9e6e"/>
+    <circle cx="1040" cy="1090" r="12" fill="#2f9e6e"/>
+    <rect x="962" y="1196" width="60" height="44" rx="10" fill="#f4f1ea"/>
+    <ellipse cx="992" cy="1240" rx="46" ry="8" fill="#f4f1ea"/>
+  </g>
+</svg>

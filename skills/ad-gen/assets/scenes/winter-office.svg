@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- pale peach wall -->
+  <rect width="1080" height="1920" fill="#fde9dc"/>
+  <!-- paper snowflakes on strings, story-only band -->
+  <g stroke="#7aa2ff" stroke-linecap="round" fill="none">
+    <path d="M300 0 v 150 M560 0 v 90 M800 0 v 190" stroke-width="3" stroke="#e8c9b4"/>
+    <g class="m-flake1"><g stroke-width="8" transform="translate(300 190)">
+      <path d="M0 -40 V 40 M-35 -20 L 35 20 M-35 20 L 35 -20"/>
+      <path d="M-10 -30 L 0 -20 L 10 -30 M-10 30 L 0 20 L 10 30" stroke-width="6"/>
+    </g></g>
+    <g class="m-flake2"><g stroke-width="7" transform="translate(560 122)">
+      <path d="M0 -32 V 32 M-28 -16 L 28 16 M-28 16 L 28 -16"/>
+    </g></g>
+    <g class="m-flake3"><g stroke-width="8" transform="translate(800 230)">
+      <path d="M0 -40 V 40 M-35 -20 L 35 20 M-35 20 L 35 -20"/>
+      <path d="M-10 -30 L 0 -20 L 10 -30 M-10 30 L 0 20 L 10 30" stroke-width="6"/>
+    </g></g>
+  </g>
+  <!-- window, left: pale winter afternoon, snow on the ledge -->
+  <g>
+    <rect x="-30" y="640" width="260" height="470" rx="16" fill="#fff"/>
+    <rect x="-14" y="656" width="228" height="438" rx="8" fill="#dbe6ff"/>
+    <circle cx="70" cy="930" r="90" fill="#fff" opacity=".45"/>
+    <circle cx="70" cy="930" r="46" fill="#ffd66b"/>
+    <path d="M-14 990 L 40 950 L 90 990 L 90 1094 L -14 1094 Z" fill="#7aa2ff"/>
+    <path d="M100 1000 L 160 960 L 214 1000 L 214 1094 L 100 1094 Z" fill="#9fb6f5"/>
+    <path d="M-14 992 L 40 952 L 90 992 L 90 1004 L 40 966 L -14 1006 Z M100 1002 L 160 962 L 214 1002 L 214 1014 L 160 976 L 100 1016 Z" fill="#fff"/>
+    <g fill="#fff">
+      <g class="m-snow-a"><circle cx="20" cy="700" r="6"/></g><g class="m-snow-b"><circle cx="160" cy="720" r="5"/></g><g class="m-snow-a"><circle cx="60" cy="790" r="5"/></g>
+      <g class="m-snow-b"><circle cx="190" cy="830" r="6"/></g><g class="m-snow-a"><circle cx="130" cy="880" r="5"/></g><g class="m-snow-b"><circle cx="10" cy="860" r="5"/></g>
+      <g class="m-snow-a"><circle cx="150" cy="790" r="4"/></g>
+    </g>
+    <path d="M-14 1094 C -14 1060, 30 1056, 50 1074 C 70 1050, 120 1052, 140 1072 C 160 1056, 214 1060, 214 1094 Z" fill="#fff"/>
+    <rect x="88" y="656" width="10" height="438" fill="#fff"/>
+    <rect x="-14" y="860" width="228" height="10" fill="#fff"/>
+    <rect x="-40" y="1104" width="290" height="26" rx="8" fill="#f4f1ea"/>
+  </g>
+  <!-- sticky-note pad, peeking round the phone's top-right corner -->
+  <g transform="rotate(-8 960 630)">
+    <rect x="910" y="576" width="116" height="116" rx="6" fill="#ffb84d"/>
+    <rect x="906" y="570" width="116" height="116" rx="6" fill="#ffd66b"/>
+    <rect x="906" y="570" width="116" height="20" rx="6" fill="#ffc94f"/>
+  </g>
+  <!-- ring light and phone on a mini tripod, on a wall shelf, right -->
+  <circle cx="1020" cy="870" r="130" fill="#ffd66b" opacity=".12"/>
+  <circle cx="1020" cy="870" r="70" fill="none" stroke="#fff3c4" stroke-width="16"/>
+  <g>
+    <rect x="993" y="818" width="54" height="100" rx="10" fill="#16223e"/>
+    <rect x="999" y="826" width="42" height="84" rx="6" fill="#7aa2ff"/>
+    <path d="M1004 896 L 1028 832 L 1035 832 L 1011 896 Z" fill="#fff" opacity=".55"/>
+    <rect x="1012" y="830" width="16" height="5" rx="2.5" fill="#16223e"/>
+    <rect x="985" y="856" width="11" height="16" rx="3" fill="#0b1220"/>
+    <rect x="1044" y="856" width="11" height="16" rx="3" fill="#0b1220"/>
+    <rect x="1016" y="918" width="8" height="90" fill="#0b1220"/>
+    <path d="M1020 1000 L 975 1060 M1020 1000 L 1020 1060 M1020 1000 L 1065 1060" stroke="#0b1220" stroke-width="7" stroke-linecap="round"/>
+    <rect x="930" y="1060" width="170" height="20" rx="6" fill="#a26b47"/>
+  </g>
+  <!-- desk -->
+  <rect y="1210" width="1080" height="710" fill="#a26b47"/>
+  <rect y="1210" width="1080" height="30" fill="#b97d55"/>
+  <!-- mug, right -->
+  <g>
+    <rect x="962" y="1110" width="84" height="102" rx="16" fill="#e07a5f"/>
+    <path d="M1046 1134 c 40 0 40 56 0 56" stroke="#e07a5f" stroke-width="14" fill="none"/>
+    <rect x="962" y="1110" width="84" height="16" rx="8" fill="#c9634c"/>
+  </g>
+</svg>

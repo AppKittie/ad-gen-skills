@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852">
+  <defs>
+    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d7dff"/>
+      <stop offset=".25" stop-color="#2554e8"/>
+      <stop offset=".7" stop-color="#1c2b4d"/>
+      <stop offset="1" stop-color="#16223e"/>
+    </linearGradient>
+  </defs>
+  <rect width="393" height="852" fill="url(#wsky)"/>
+  <!-- soft clouds -->
+  <g fill="#fff" opacity=".22">
+    <rect x="262" y="66" width="70" height="14" rx="7"/>
+    <rect x="290" y="58" width="34" height="14" rx="7"/>
+  </g>
+  <!-- globe -->
+  <circle cx="196" cy="128" r="62" fill="#fff" opacity=".12"/>
+  <circle cx="196" cy="128" r="54" fill="#dbe6ff"/>
+  <path d="M160 92 c 14 -8 30 -6 36 6 c 6 12 -6 18 -2 30 c 4 12 -10 24 -22 18 c -10 -6 -4 -18 -14 -26 c -8 -8 -8 -22 2 -28 z" fill="#3fb57f"/>
+  <path d="M210 82 c 16 2 30 14 34 30 c -10 -2 -18 4 -22 0 c -6 -6 -20 -2 -22 -12 c -2 -8 2 -16 10 -18 z" fill="#3fb57f"/>
+  <path d="M214 140 c 12 -4 24 4 22 16 c -2 12 -16 22 -26 16 c -8 -6 -6 -28 4 -32 z" fill="#2f9e6e"/>
+  <path d="M196 74 a 54 54 0 0 1 0 108" fill="none" stroke="#2554e8" stroke-opacity=".18" stroke-width="2"/>
+  <ellipse cx="176" cy="100" rx="12" ry="7" fill="#fff" opacity=".5" transform="rotate(-30 176 100)"/>
+  <!-- balloon, left -->
+  <g class="m-balloon-l">
+    <path d="M64 66 c 30 0 44 22 44 42 c 0 22 -22 38 -34 48 h -20 c -12 -10 -34 -26 -34 -48 c 0 -20 14 -42 44 -42 z" fill="#ffb84d"/>
+    <path d="M64 66 c 12 6 16 24 16 42 c 0 20 -6 36 -10 48 h -12 c -4 -12 -10 -28 -10 -48 c 0 -18 4 -36 16 -42 z" fill="#e85d75"/>
+    <path d="M56 156 l 2 12 M72 156 l -2 12" stroke="#fbf6ec" stroke-width="1.6"/>
+    <rect x="54" y="168" width="20" height="14" rx="3" fill="#a26b47"/>
+  </g>
+  <!-- balloon, right -->
+  <g class="m-balloon-r">
+    <path d="M330 104 c 22 0 32 16 32 30 c 0 16 -16 28 -25 35 h -14 c -9 -7 -25 -19 -25 -35 c 0 -14 10 -30 32 -30 z" fill="#ffd66b"/>
+    <path d="M330 104 c 9 5 12 18 12 30 c 0 14 -4 26 -7 35 h -10 c -3 -9 -7 -21 -7 -35 c 0 -12 3 -25 12 -30 z" fill="#f59323"/>
+    <path d="M324 169 l 1 9 M336 169 l -1 9" stroke="#fbf6ec" stroke-width="1.4"/>
+    <rect x="322" y="178" width="16" height="11" rx="2.5" fill="#a26b47"/>
+  </g>
+</svg>

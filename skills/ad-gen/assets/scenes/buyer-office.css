@@ -1,0 +1,5 @@
+/* buyer-office: scene motion, played in videos only. */
+.m-leaves { transform-box: view-box; transform-origin: 1005px 820px; animation: m20-sway 4.275s ease-in-out infinite }
+.m-tile { animation: m20-tile 4.275s ease-in-out infinite }
+@keyframes m20-sway { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-1.5deg) } }
+@keyframes m20-tile { 0%, 40%, 60%, 100% { opacity: 1 } 50% { opacity: .2 } }

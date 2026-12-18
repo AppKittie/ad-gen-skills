@@ -1,0 +1,21 @@
+/* rooftop-umbrella: scene motion, played in videos only. */
+.m-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: a36-sway 4.1s ease-in-out infinite;
+}
+.m-head {
+  transform-box: fill-box;
+  transform-origin: 30% 90%;
+  animation: a36-nod 4.1s ease-in-out infinite;
+}
+@keyframes a36-sway {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(-0.9deg) }
+  75% { transform: rotate(0.9deg) }
+}
+@keyframes a36-nod {
+  0%, 38%, 62%, 100% { transform: none }
+  46% { transform: translate(3px, 5px) rotate(9deg) }
+  54% { transform: translate(0, 1px) rotate(-2deg) }
+}

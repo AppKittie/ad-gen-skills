@@ -1,0 +1,11 @@
+/* workshop-office: scene motion, played in videos only. */
+.m-lamp {
+  transform-box: view-box;
+  transform-origin: 960.5px 0px;
+  animation: a35-lamp 4.25s ease-in-out infinite;
+}
+@keyframes a35-lamp {
+  0%, 100% { transform: rotate(0deg) }
+  25% { transform: rotate(0.7deg) }
+  75% { transform: rotate(-0.7deg) }
+}

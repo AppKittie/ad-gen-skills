@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- plain navy wall and floor -->
+  <rect width="1080" height="1920" fill="#1c2b4d"/>
+  <rect y="1420" width="1080" height="500" fill="#16223e"/>
+  <!-- string of warm lights, story-only band -->
+  <path d="M-20 70 C 200 200, 360 200, 560 120 C 760 40, 900 150, 1100 90" stroke="#0d1529" stroke-width="5" fill="none"/>
+  <g fill="#ffd66b">
+    <circle cx="90" cy="134" r="11"/><circle cx="250" cy="178" r="11"/><circle cx="410" cy="170" r="11"/>
+    <circle cx="660" cy="86" r="11"/><circle cx="820" cy="104" r="11"/><circle cx="980" cy="114" r="11"/>
+  </g>
+  <g fill="#ffd66b" opacity=".16">
+    <circle cx="90" cy="134" r="26"/><circle cx="250" cy="178" r="26"/><circle cx="410" cy="170" r="26"/>
+    <circle cx="660" cy="86" r="26"/><circle cx="820" cy="104" r="26"/><circle cx="980" cy="114" r="26"/>
+  </g>
+  <!-- wall shelf, left, with a robot toy peeking round the phone's top-left corner -->
+  <rect x="-40" y="782" width="250" height="18" rx="6" fill="#0d1529"/>
+  <g>
+    <g class="m-arm"><path d="M44 700 C 20 680, 4 650, 0 622" stroke="#7aa2ff" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="616" r="13" fill="#7aa2ff"/></g>
+    <rect x="40" y="676" width="128" height="106" rx="24" fill="#7aa2ff"/>
+    <rect x="66" y="700" width="76" height="44" rx="12" fill="#dbe6ff"/>
+    <rect x="98" y="536" width="6" height="34" fill="#dbe6ff"/>
+    <circle class="m-bulb" cx="101" cy="530" r="11" fill="#e85d75"/>
+    <circle cx="38" cy="616" r="11" fill="#7aa2ff"/>
+    <circle cx="164" cy="616" r="11" fill="#7aa2ff"/>
+    <circle cx="101" cy="616" r="62" fill="#dbe6ff"/>
+    <rect x="54" y="590" width="94" height="50" rx="25" fill="#0b1220"/>
+    <circle cx="82" cy="614" r="8" fill="#ffd66b"/>
+    <circle cx="120" cy="614" r="8" fill="#ffd66b"/>
+  </g>
+  <!-- floor lamp, right, with one warm glow -->
+  <circle cx="1050" cy="760" r="220" fill="#ffd66b" opacity=".07"/>
+  <circle cx="1050" cy="760" r="130" fill="#ffd66b" opacity=".08"/>
+  <rect x="1040" y="700" width="12" height="720" fill="#0d1529"/>
+  <ellipse cx="1046" cy="1420" rx="66" ry="14" fill="#0d1529"/>
+  <path d="M950 712 h 196 l -36 -112 h -124 z" fill="#ffb84d"/>
+  <ellipse cx="1048" cy="714" rx="72" ry="10" fill="#fff3c4"/>
+  <!-- potted plant near the bottom, right -->
+  <g>
+    <path d="M1020 1316 C 980 1260, 930 1240, 910 1190 C 960 1196, 1008 1240, 1020 1316 Z" fill="#2f9e6e"/>
+    <path d="M1020 1316 C 1036 1240, 1080 1210, 1120 1190 C 1112 1250, 1070 1296, 1020 1316 Z" fill="#3fb57f"/>
+    <path d="M1020 1316 C 1004 1240, 1016 1180, 1048 1136 C 1062 1196, 1046 1270, 1020 1316 Z" fill="#3fb57f"/>
+    <path d="M962 1310 h 116 l -14 110 h -88 z" fill="#e07a5f"/>
+  </g>
+</svg>

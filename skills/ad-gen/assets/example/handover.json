@@ -1,0 +1,14 @@
+{
+  "found": [
+    "PictureThis has kept one Meta video ad running for **691 days** (since 25 Jan 2025, last seen 15 Dec 2026). From about 4 seconds in, a hand holds a phone and the app names a plant: the real product, on a phone, in a hand.",
+    "Gossip Harbor has Meta videos that started on 2 Sep 2024 and still run (834+ days), and CollX an image ad at 673 days. Running that long shows an advertiser kept paying for an ad. It does not prove the ad made a profit.",
+    "Among subscription apps, Imprint started **65 Meta ads** in the 7 days to 17 Dec 2026 and Deepstash started 11. A01 puts that count on a lock screen.",
+    "\"How much does <app> make?\" is a question founders type, and appkittie.com has a page with that title for Cal AI. A02 shows the search and the page's two estimates."
+  ],
+  "todo": [
+    "The estimates on the screens are from 15 to 17 Dec 2026. If you launch more than a few weeks later, update the numbers in the specs and in `research/facts.csv`, then render again.",
+    "A01 shows two alert emails. Check their wording against the alerts AppKittie sends today.",
+    "A03 names Claude in its headline. Read Anthropic's brand guidelines before you spend on it.",
+    "Record each visitor's `utm_content` with their purchase before the first day of spend. That is how you count sales per ad in your own data."
+  ]
+}

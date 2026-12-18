@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="a08glass"><rect x="-22" y="668" width="134" height="664" rx="6"/></clipPath>
+  </defs>
+  <!-- warm off-white wall -->
+  <rect width="1080" height="1920" fill="#fbf6ec"/>
+  <!-- hanging plant: pot in the story-only top band, vines down the left edge -->
+  <g class="m-plant">
+    <path d="M90 0 L 50 196 M90 0 L 130 196 M90 0 V 196" stroke="#a26b47" stroke-width="3" fill="none"/>
+    <path d="M36 190 h 108 l -14 66 h -80 z" fill="#e85d75"/>
+    <g stroke="#2f9e6e" stroke-width="8" fill="none" stroke-linecap="round">
+      <path d="M58 250 C 40 320, 66 380, 50 460"/>
+      <path d="M92 254 C 104 340, 84 430, 108 520"/>
+      <path d="M124 250 C 132 360, 110 470, 128 560 C 136 596, 158 618, 186 632"/>
+    </g>
+    <g fill="#3fb57f">
+      <ellipse cx="44" cy="300" rx="17" ry="9" transform="rotate(-30 44 300)"/>
+      <ellipse cx="64" cy="364" rx="17" ry="9" transform="rotate(30 64 364)"/>
+      <ellipse cx="40" cy="420" rx="17" ry="9" transform="rotate(-30 40 420)"/>
+      <ellipse cx="50" cy="466" rx="14" ry="8"/>
+      <ellipse cx="108" cy="320" rx="17" ry="9" transform="rotate(30 108 320)"/>
+      <ellipse cx="82" cy="402" rx="17" ry="9" transform="rotate(-30 82 402)"/>
+      <ellipse cx="104" cy="470" rx="17" ry="9" transform="rotate(30 104 470)"/>
+      <ellipse cx="108" cy="526" rx="14" ry="8"/>
+      <ellipse cx="136" cy="330" rx="15" ry="8" transform="rotate(30 136 330)"/>
+      <ellipse cx="116" cy="430" rx="15" ry="8" transform="rotate(-30 116 430)"/>
+      <ellipse cx="128" cy="520" rx="15" ry="8" transform="rotate(30 128 520)"/>
+      <ellipse cx="150" cy="606" rx="17" ry="9" transform="rotate(30 150 606)"/>
+      <ellipse cx="178" cy="612" rx="16" ry="9" transform="rotate(-20 178 612)"/>
+      <ellipse cx="192" cy="634" rx="15" ry="9"/>
+    </g>
+  </g>
+  <!-- tall pale-blue window, left, with a green hill -->
+  <g>
+    <rect x="-40" y="650" width="170" height="700" rx="14" fill="#fff"/>
+    <rect x="-22" y="668" width="134" height="664" rx="6" fill="#dbe6ff"/>
+    <g clip-path="url(#a08glass)">
+      <circle cx="74" cy="800" r="34" fill="#ffd66b"/>
+      <path d="M-22 1110 C 30 1040, 90 1050, 130 1080 L 130 1332 L -22 1332 Z" fill="#a8e6c1"/>
+      <path d="M-22 1200 C 40 1160, 90 1170, 130 1190 L 130 1332 L -22 1332 Z" fill="#3fb57f"/>
+    </g>
+    <rect x="42" y="668" width="10" height="664" fill="#fff"/>
+    <rect x="-22" y="980" width="134" height="10" fill="#fff"/>
+  </g>
+  <!-- desk -->
+  <rect y="1420" width="1080" height="500" fill="#fff"/>
+  <rect y="1420" width="1080" height="16" fill="#dbe6ff"/>
+  <!-- three books with a succulent on top, right -->
+  <g>
+    <rect x="962" y="1380" width="140" height="40" rx="6" fill="#2554e8"/>
+    <rect x="976" y="1342" width="126" height="38" rx="6" fill="#ffd66b"/>
+    <rect x="966" y="1306" width="134" height="36" rx="6" fill="#e85d75"/>
+    <path d="M988 1306 l -6 -42 h 74 l -6 42 z" fill="#7aa2ff"/>
+    <g fill="#3fb57f">
+      <ellipse cx="1019" cy="1246" rx="12" ry="26"/>
+      <ellipse cx="996" cy="1252" rx="11" ry="22" transform="rotate(-38 996 1252)"/>
+      <ellipse cx="1042" cy="1252" rx="11" ry="22" transform="rotate(38 1042 1252)"/>
+    </g>
+    <g fill="#2f9e6e">
+      <ellipse cx="986" cy="1262" rx="9" ry="16" transform="rotate(-70 986 1262)"/>
+      <ellipse cx="1052" cy="1262" rx="9" ry="16" transform="rotate(70 1052 1262)"/>
+    </g>
+  </g>
+</svg>

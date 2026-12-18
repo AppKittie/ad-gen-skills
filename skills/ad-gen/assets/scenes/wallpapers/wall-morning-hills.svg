@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852">
+  <defs>
+    <linearGradient id="a16sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d7dff"/>
+      <stop offset="1" stop-color="#b9ccff"/>
+    </linearGradient>
+    <linearGradient id="a16deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3f78"/>
+      <stop offset="1" stop-color="#16223e"/>
+    </linearGradient>
+  </defs>
+  <rect width="393" height="250" fill="url(#a16sky)"/>
+  <circle cx="384" cy="190" r="30" fill="#ffd66b"/>
+  <path d="M0 196 C 70 160, 150 176, 220 200 C 280 220, 340 186, 393 176 L 393 260 L 0 260 Z" fill="#a8e6c1"/>
+  <path d="M0 230 C 90 200, 180 214, 260 232 C 310 242, 360 224, 393 216 L 393 262 L 0 262 Z" fill="#3fb57f"/>
+  <path d="M0 262 C 120 248, 260 270, 393 254 L393 852 L0 852Z" fill="url(#a16deep)"/>
+  <g fill="#7aa2ff" opacity=".35">
+    <rect x="40" y="300" width="60" height="3" rx="1.5"/>
+    <rect x="250" y="318" width="80" height="3" rx="1.5"/>
+    <rect x="120" y="350" width="44" height="3" rx="1.5"/>
+  </g>
+</svg>

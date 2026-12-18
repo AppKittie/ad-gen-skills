@@ -1,0 +1,21 @@
+/* balcony-lemon: scene motion, played in videos only. */
+.m-branch {
+  transform-box: view-box;
+  transform-origin: 1045px 790px;
+  animation: a41-sway 4.4s ease-in-out infinite;
+}
+.m-curtain {
+  transform-box: view-box;
+  transform-origin: 0px 646px;
+  animation: a41-curtain 8.8s ease-in-out infinite;
+}
+@keyframes a41-sway {
+  0%, 100% { transform: rotate(0deg) }
+  45% { transform: rotate(-2.4deg) }
+  75% { transform: rotate(0.6deg) }
+}
+@keyframes a41-curtain {
+  0%, 100% { transform: rotate(0deg) }
+  35% { transform: rotate(-1.3deg) }
+  70% { transform: rotate(0.3deg) }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "A05",
+  "layout": "stocks",
+  "scene": "airport-gate",
+  "theme": "light",
+  "headline": "See which apps <em>took off</em> this month",
+  "handY": {"feed": 1400},
+  "hand": {"skin": "#e0a47a", "shade": "#bf8358", "sleeve": "#16223e"},
+  "screen": {
+    "clock": "8:05",
+    "title": "Breakouts",
+    "date": "December 17",
+    "list": "Downloads a month, est.",
+    "rows": [
+      {
+        "sym": "NeatEat",
+        "co": "Recipes & Meal Planner",
+        "spark": [9088, 9187, 9187, 9187, 9492, 10065, 10143, 10324, 11906, 12968, 10466, 11817, 12170, 12370, 12624, 10028, 10133, 10238, 10322, 10384, 10485, 191270, 200453, 204396, 208730, 202830, 211556, 217417, 221840, 200000],
+        "p": "200K",
+        "chg": "+1,822%"
+      },
+      {
+        "sym": "ReelyGo",
+        "co": "Stream Short Dramas",
+        "spark": [2199, 2199, 2199, 2199, 2199, 2445, 2589, 2700, 4540, 5342, 7967, 8578, 11396, 9927, 9781, 9920, 12600, 13636, 14508, 19284, 19821, 376883, 399578, 418357, 434936, 374334, 401011, 435654, 455407, 370000],
+        "p": "370K",
+        "chg": "+1,819%"
+      },
+      {
+        "sym": "Tipple",
+        "co": "Alcohol Moderation Pet",
+        "spark": [15592, 14802, 14802, 14802, 14802, 10024, 10072, 10120, 10192, 10216, 10312, 10359, 11532, 12230, 13737, 14178, 10523, 11038, 11784, 12052, 12208, 12555, 51233, 52383, 53443, 54818, 55825, 57084, 58100, 50000],
+        "p": "50K",
+        "chg": "+315%"
+      }
+    ]
+  },
+  "video": {
+    "beats": [
+      {"do": "show", "sel": ".list .r", "fx": "fade", "at": 0.2, "stagger": 0.6, "dur": 0.25, "sound": "tick"},
+      {"do": "draw", "sel": ".list .r svg", "with": true, "stagger": 0.6, "dur": 0.8},
+      {"do": "count", "sel": ".list .r .p", "with": true, "stagger": 0.6, "dur": 0.8},
+      {"do": "show", "sel": ".list .r .chg", "fx": "pop", "at": 0.8, "stagger": 0.6, "dur": 0.3, "sound": false},
+      {"do": "count", "sel": ".list .r .chg", "with": true, "stagger": 0.6, "dur": 0.9},
+      {"do": "pulse", "sel": ".list .r .chg", "nth": 0, "gap": 0.4, "amp": 0.08, "origin": "right center"}
+    ],
+    "hold": 3.4
+  },
+  "idea": "A watchlist of apps whose downloads jumped this month, read like stocks.",
+  "wave": 1,
+  "audience": "growth marketers",
+  "facts": [
+    "NeatEat: est. 200K downloads a month, +1,822% in 30 days (AppKittie, App Store, 17 Dec 2026)",
+    "ReelyGo: est. 370K downloads a month, +1,819% in 30 days (AppKittie, App Store, 17 Dec 2026)",
+    "Tipple: est. 50K downloads a month, +315% in 30 days (AppKittie, App Store, 17 Dec 2026)",
+    "Lines: est. monthly downloads 19 Sep-16 Dec 2026, every 3 days (AppKittie historicals)"
+  ],
+  "copy": {
+    "primary_text": "NeatEat's estimated downloads rose 1,822% in 30 days, to 200K a month (AppKittie estimates, App Store, 17 Dec 2026). See which apps are growing, by downloads and revenue, across 2M+ App Store and Google Play apps.",
+    "headline": "Find the apps that are growing",
+    "description": "Downloads and revenue for 2M+ apps",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a05"
+  },
+  "translations": {"de": "Welche Apps diesen Monat <em>durchstarten</em>", "es": "Mira qué apps <em>despegaron</em> este mes"}
+}

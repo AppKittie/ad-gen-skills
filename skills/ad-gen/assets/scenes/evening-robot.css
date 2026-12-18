@@ -1,0 +1,5 @@
+/* evening-robot: scene motion, played in videos only. */
+.m-arm { transform-box: view-box; transform-origin: 44px 700px; animation: m17-wave 3.975s ease-in-out infinite }
+.m-bulb { animation: m17-bulb 1.9875s ease-in-out infinite }
+@keyframes m17-wave { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(9deg) } }
+@keyframes m17-bulb { 0%, 55%, 100% { opacity: 1 } 75% { opacity: .35 } }

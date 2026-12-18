@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <clipPath id="pane"><rect x="-44" y="576" width="254" height="556" rx="8"/></clipPath>
+  </defs>
+  <!-- deep navy wall -->
+  <rect width="1080" height="1920" fill="#16223e"/>
+  <!-- fairy lights, story-only top band -->
+  <path d="M-20 40 Q 270 230 540 60 Q 810 230 1100 40" stroke="#0b1220" stroke-width="4" fill="none"/>
+  <g class="m-lights"><g opacity=".18" fill="#fff3c4">
+    <circle cx="95" cy="114" r="16"/><circle cx="209" cy="147" r="16"/><circle cx="321" cy="151" r="16"/>
+    <circle cx="431" cy="126" r="16"/><circle cx="649" cy="126" r="16"/><circle cx="759" cy="151" r="16"/>
+    <circle cx="871" cy="147" r="16"/><circle cx="985" cy="114" r="16"/>
+  </g></g>
+  <g>
+    <ellipse cx="95" cy="114" rx="9" ry="13" fill="#ffd66b"/><ellipse cx="209" cy="147" rx="9" ry="13" fill="#ffb84d"/>
+    <ellipse cx="321" cy="151" rx="9" ry="13" fill="#ffd66b"/><ellipse cx="431" cy="126" rx="9" ry="13" fill="#ffb84d"/>
+    <ellipse cx="649" cy="126" rx="9" ry="13" fill="#ffd66b"/><ellipse cx="759" cy="151" rx="9" ry="13" fill="#ffb84d"/>
+    <ellipse cx="871" cy="147" rx="9" ry="13" fill="#ffd66b"/><ellipse cx="985" cy="114" rx="9" ry="13" fill="#ffb84d"/>
+  </g>
+  <!-- window, left: falling snow, a thin moon at the phone's top-left corner -->
+  <rect x="-60" y="560" width="286" height="588" rx="16" fill="#0b1220"/>
+  <g clip-path="url(#pane)">
+    <rect x="-44" y="576" width="254" height="556" fill="#2a3f78"/>
+    <circle cx="146" cy="616" r="34" fill="#ffe7a1"/>
+    <circle cx="164" cy="604" r="30" fill="#2a3f78"/>
+    <g fill="#fff">
+      <g class="m-snow-a"><circle cx="20" cy="640" r="5"/><circle cx="70" cy="700" r="4"/><circle cx="30" cy="770" r="6"/><circle cx="100" cy="820" r="4"/></g>
+      <g class="m-snow-b"><circle cx="10" cy="880" r="5"/><circle cx="60" cy="930" r="6"/><circle cx="110" cy="980" r="4"/><circle cx="24" cy="1020" r="5"/></g>
+      <g class="m-snow-a"><circle cx="180" cy="720" r="5"/><circle cx="196" cy="860" r="4"/><circle cx="96" cy="640" r="3"/></g>
+    </g>
+    <path d="M-44 1092 C 10 1066, 60 1080, 100 1070 C 150 1058, 180 1074, 210 1068 L 210 1132 L -44 1132 Z" fill="#fff"/>
+    <rect x="76" y="576" width="12" height="556" fill="#0b1220"/>
+    <rect x="-44" y="840" width="254" height="12" fill="#0b1220"/>
+  </g>
+  <rect x="-70" y="1142" width="310" height="24" rx="8" fill="#0b1220"/>
+  <!-- lamp glow -->
+  <circle cx="990" cy="1010" r="150" fill="#1c2b4d"/>
+  <!-- desk lamp, right -->
+  <path d="M1056 1300 L 1080 1110 L 1030 950" stroke="#0b1220" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(28 1010 940)"><path d="M950 970 h 120 l -26 -76 h -68 z" fill="#ffb84d"/><ellipse cx="1010" cy="972" rx="44" ry="10" fill="#fff3c4"/></g>
+  <ellipse cx="1056" cy="1302" rx="70" ry="16" fill="#0b1220"/>
+  <!-- mug of cocoa with marshmallows -->
+  <rect x="960" y="1208" width="84" height="96" rx="16" fill="#e85d75"/>
+  <path d="M1044 1228 c 34 0 34 52 0 52" stroke="#e85d75" stroke-width="13" fill="none"/>
+  <ellipse cx="1002" cy="1212" rx="40" ry="9" fill="#a26b47"/>
+  <rect x="980" y="1198" width="16" height="14" rx="4" fill="#fff"/><rect x="1004" y="1202" width="16" height="14" rx="4" fill="#fff"/>
+  <path d="M988 1180 c -12 -16 12 -26 0 -44 M1018 1180 c -12 -16 12 -26 0 -44" stroke="#fff" stroke-opacity=".4" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- wrapped present, left -->
+  <rect x="-10" y="1196" width="110" height="104" rx="8" fill="#2f9e6e"/>
+  <rect x="38" y="1196" width="16" height="104" fill="#ffd66b"/>
+  <rect x="-10" y="1238" width="110" height="16" fill="#ffd66b"/>
+  <path d="M46 1196 c -40 -40 -60 -6 0 0 c 40 -40 60 -6 0 0 z" fill="#ffd66b"/>
+  <!-- desk -->
+  <rect y="1300" width="1080" height="620" fill="#6e4129"/>
+  <rect y="1300" width="1080" height="32" fill="#8d5a3b"/>
+</svg>
