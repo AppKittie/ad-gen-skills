@@ -7,8 +7,14 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      # The skill and the ads folder both sit in folders with a space in their names, as home folders often do.
+      ENGINE: ${{ github.workspace }}/ad gen skills/skills/ad-gen/scripts
+      ADS: ${{ github.workspace }}/my ads
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: ad gen skills
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -16,21 +22,21 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter
       - name: Install the engine and Chromium
         run: |
-          npm install --prefix skills/ad-gen/scripts --no-fund --no-audit
-          node skills/ad-gen/scripts/node_modules/playwright-core/cli.js install --with-deps chromium
+          npm install --prefix "$ENGINE" --no-fund --no-audit
+          node "$ENGINE/node_modules/playwright-core/cli.js" install --with-deps chromium
       - name: Doctor
-        run: node skills/ad-gen/scripts/ad-gen.mjs doctor
+        run: node "$ENGINE/ad-gen.mjs" doctor
       - name: Render the example ads
         run: |
-          node skills/ad-gen/scripts/ad-gen.mjs new "$RUNNER_TEMP/ads" --example
-          cd "$RUNNER_TEMP/ads"
-          node "$GITHUB_WORKSPACE/skills/ad-gen/scripts/ad-gen.mjs" render
-          node "$GITHUB_WORKSPACE/skills/ad-gen/scripts/ad-gen.mjs" video --jobs 2
-          node "$GITHUB_WORKSPACE/skills/ad-gen/scripts/ad-gen.mjs" gallery
+          node "$ENGINE/ad-gen.mjs" new "$ADS" --example
+          cd "$ADS"
+          node "$ENGINE/ad-gen.mjs" render
+          node "$ENGINE/ad-gen.mjs" video --jobs 2
+          node "$ENGINE/ad-gen.mjs" gallery
       - name: Check the page's script parses
         run: |
-          node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' "$RUNNER_TEMP/ads/kit/index.html"
+          node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' "$ADS/kit/index.html"
       - uses: actions/upload-artifact@v7
         with:
           name: example-kit
-          path: ${{ runner.temp }}/ads/kit
+          path: ${{ github.workspace }}/my ads/kit

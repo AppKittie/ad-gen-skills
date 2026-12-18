@@ -5,11 +5,13 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, statSy
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { homedir } from 'node:os'
-import { join, extname, resolve } from 'node:path'
+import { join, extname, resolve, isAbsolute } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { layout } from './layouts.mjs'
 import { phone, hand, setBrand } from './parts.mjs'
 
-export const lib = new URL('.', import.meta.url).pathname
+// fileURLToPath, not URL.pathname, which turns a space in a folder's name into %20.
+export const lib = fileURLToPath(new URL('.', import.meta.url))
 export const skill = resolve(lib, '../..') + '/'
 export const project = process.cwd() + '/'
 export const kit = project + 'kit/'
@@ -25,7 +27,9 @@ export const SIZES = {
 
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' }
 export const dataUri = file => `data:${MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`
-export const inProject = p => (p.startsWith('/') ? p : project + p)
+export const inProject = p => (isAbsolute(p) ? p : project + p)
+// A path as a file:// URL for the browser. Folder names hold spaces, # and %, so a path is never pasted after "file://".
+export const fileUrl = path => pathToFileURL(path).href
 
 // brand.json: { name, domain, color, icon (path to the app icon or logo), iconShape: "app" | "round" }
 export const brand = (() => {
@@ -74,12 +78,13 @@ export const recordingFrames = (ad, fps = 30) => {
     mkdirSync(dir, { recursive: true })
     for (const f of readdirSync(dir)) if (f.endsWith('.jpg')) execFileSync('rm', [dir + f])
     const range = [...(s.from ? ['-ss', String(s.from)] : []), ...(s.to ? ['-to', String(s.to)] : [])]
-    execFileSync('ffmpeg', ['-v', 'error', '-y', ...range, '-i', src, '-vf', `fps=${fps},scale=884:-2`, '-q:v', '2', dir + '%05d.jpg'])
+    // run in the frames folder: in a full path, a % in a folder's name would be read as part of the frame pattern
+    execFileSync('ffmpeg', ['-v', 'error', '-y', ...range, '-i', src, '-vf', `fps=${fps},scale=884:-2`, '-q:v', '2', '%05d.jpg'], { cwd: dir })
     writeFileSync(stamp, key)
   }
   const count = readdirSync(dir).filter(f => f.endsWith('.jpg')).length
   if (!count) throw new Error(`${ad.id}: ffmpeg made no frames from ${s.src}`)
-  return { dir, count, fps }
+  return { url: fileUrl(dir), count, fps }
 }
 
 // `extra` goes at the end of the body: the video command adds its motion styles and runtime there.
@@ -91,7 +96,7 @@ export const pageHtml = (ad, sizeName, headline = ad.headline, extra = '') => {
   const top = ad.phoneTop?.[sizeName] ?? size.phoneTop
   // an image in the screen's HTML (an icon, a logo) is a path in the project, like assets/slack.png
   const screen = layout(ad, { svg, brand, asset: p => dataUri(inProject(p)), frames: ad.layout === 'recording' ? recordingFrames(ad) : null })
-    .replace(/\bsrc=(["'])(?!data:|https?:|file:|\/)([^"']+)\1/g, (_, q, p) => `src=${q}file://${project}${p}${q}`)
+    .replace(/\bsrc=(["'])(?!data:|https?:|file:|\/)([^"']+)\1/g, (_, q, p) => `src=${q}${fileUrl(project)}${p}${q}`)
   const handY = ad.handY?.[sizeName] ?? size.handY
   const [behind, front] = ad.hand === false ? ['', ''] : hand({ L: x, R: x + phoneW, y: handY, H: size.H, ...(ad.hand ?? {}) })
   const front2 = ad.front ? `<div class="props">${scene(ad.front)}</div>` : ''
@@ -116,7 +121,7 @@ export const openAd = async (page, ad, sizeName, headline, extra) => {
   const file = `${dir}${ad.id}-${sizeName}.html`
   writeFileSync(file, pageHtml(ad, sizeName, headline, extra))
   await page.setViewportSize({ width: 1080, height: SIZES[sizeName].H })
-  await page.goto('file://' + file, { waitUntil: 'load' })
+  await page.goto(fileUrl(file), { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   // A headline gets two lines. Longer ones (usually translations) step down in size until they fit.
   return page.evaluate(() => {
@@ -135,12 +140,12 @@ export const launch = async () => {
   let pw
   for (const base of from) {
     try {
-      pw = await import(createRequire(base).resolve('playwright-core'))
+      pw = createRequire(base)('playwright-core')
       break
     } catch {}
   }
   if (!pw) throw new Error('playwright-core is not installed: run `ad-gen doctor` (node <skill>/scripts/ad-gen.mjs doctor)')
-  const chromium = pw.chromium ?? pw.default.chromium
+  const { chromium } = pw
   try {
     return await chromium.launch()
   } catch {

@@ -1,7 +1,7 @@
 // Videos: the phone screen plays out beat by beat and the video ends on the still. 30 fps H.264 + AAC.
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { spawn } from 'node:child_process'
-import { SIZES, kit, out, project, lib, launch, openAd, loadSpecs, headlineFor, sceneMotion, ensure } from './page.mjs'
+import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, headlineFor, sceneMotion, ensure } from './page.mjs'
 import { DEFAULT_BEATS } from './choreo.mjs'
 import { writeSoundtrack } from './sound.mjs'
 
@@ -89,10 +89,10 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
         `${dir}sheet.html`,
         `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:14px;background:#f2f4f8;font:600 13px -apple-system,system-ui;display:grid;grid-template-columns:repeat(8,${W}px);gap:10px}
         figure{margin:0}img{width:${W}px;display:block;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2)}figcaption{margin-top:3px}</style>
-        ${times.map(t => `<figure><img src="${dir}${t.toFixed(2)}.png"><figcaption>${t.toFixed(2)} s</figcaption></figure>`).join('')}`,
+        ${times.map(t => `<figure><img src="${t.toFixed(2)}.png"><figcaption>${t.toFixed(2)} s</figcaption></figure>`).join('')}`,
       )
       const sp = await browser.newPage({ viewport: { width: 8 * W + 7 * 10 + 28, height: 400 } })
-      await sp.goto(`file://${dir}sheet.html`)
+      await sp.goto(fileUrl(`${dir}sheet.html`))
       await sp.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0))
       await sp.screenshot({ path: `${out}strip-${tag}.png`, fullPage: true })
       await sp.close()

@@ -2,7 +2,7 @@
 // research found, a launch plan and a results sheet. Built from the specs and handover.json, along with kit/copy.csv.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { kit, project, brand, loadSpecs, headlineFor, ensure } from './page.mjs'
+import { kit, project, brand, fileUrl, loadSpecs, headlineFor, ensure } from './page.mjs'
 import { mark } from './parts.mjs'
 
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -322,6 +322,6 @@ $('#export').addEventListener('click', () => {
 </script></body></html>`
   writeFileSync(kit + 'index.html', html)
   console.log(`${kit}index.html${rows.length ? ' and copy.csv' : ''} for ${ads.length} ad${ads.length === 1 ? '' : 's'}`)
-  if (open) console.log(show(kit + 'index.html') ? 'Opened it in your browser.' : `No browser to open here: open file://${kit}index.html yourself.`)
+  if (open) console.log(show(kit + 'index.html') ? 'Opened it in your browser.' : `No browser to open here: open ${fileUrl(kit + 'index.html')} yourself.`)
   return 0
 }

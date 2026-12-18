@@ -90,7 +90,7 @@ export const scaffold = (dir = 'ads', { example = false } = {}) => {
     writeFileSync(root + 'specs/A01.json', JSON.stringify(STARTER.spec, null, 2) + '\n')
     writeFileSync(root + 'handover.json', JSON.stringify(STARTER.handover, null, 2) + '\n')
   }
-  console.log(`Made ${root}. Next: cd ${root} && node "${scripts}ad-gen.mjs" render`)
+  console.log(`Made ${root}. Next: cd "${root}" && node "${scripts}ad-gen.mjs" render`)
   return 0
 }
 

@@ -1,6 +1,6 @@
 // Still images (4:5 feed, 9:16 story), contact sheets of them, and a sheet of the scene library.
 import { readdirSync, writeFileSync, existsSync } from 'node:fs'
-import { SIZES, kit, out, project, skill, launch, openAd, loadSpecs, headlineFor, ensure } from './page.mjs'
+import { SIZES, kit, out, project, skill, fileUrl, launch, openAd, loadSpecs, headlineFor, ensure } from './page.mjs'
 
 // Text on the screen that the thumb or a front prop paints over. Runs in the page: the hand's shapes are made
 // hit-testable, then each line of text is probed at its ends and middle.
@@ -60,12 +60,12 @@ export const stills = async (ids, { size, lang } = {}) => {
 const grid = async (file, items, W, H, cols = 6) => {
   const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#f2f4f8;font:600 14px -apple-system,system-ui;display:grid;grid-template-columns:repeat(${cols},${W}px);gap:18px}
     figure{margin:0}img{width:${W}px;height:${H}px;object-fit:cover;display:block;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}figcaption{margin-top:6px;overflow-wrap:anywhere}</style>
-    ${items.map(([src, cap]) => `<figure><img src="${src}"><figcaption>${cap}</figcaption></figure>`).join('')}`
+    ${items.map(([src, cap]) => `<figure><img src="${fileUrl(src)}"><figcaption>${cap}</figcaption></figure>`).join('')}`
   writeFileSync(file.replace(/\.png$/, '.html'), html)
   const browser = await launch()
   try {
     const page = await browser.newPage({ viewport: { width: cols * W + (cols - 1) * 18 + 40, height: 600 } })
-    await page.goto('file://' + file.replace(/\.png$/, '.html'))
+    await page.goto(fileUrl(file.replace(/\.png$/, '.html')))
     await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0))
     await page.screenshot({ path: file, fullPage: true })
   } finally {

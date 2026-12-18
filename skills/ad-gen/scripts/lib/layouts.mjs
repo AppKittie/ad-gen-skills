@@ -257,10 +257,10 @@ export const app = (s, ctx) => `
 // screen: { src (an .mp4/.mov in the project), from, to (the seconds of it to use), statusBar, hotspots }
 // The still shows its last frame; the video's "play" beat runs it frame by frame.
 export const recording = (s, ctx) => {
-  const { dir, count, fps } = ctx.frames
+  const { url, count, fps } = ctx.frames
   return `
 <div class="app rec">
-  <img class="frames" src="file://${dir}${String(count).padStart(5, '0')}.jpg" data-dir="file://${dir}" data-count="${count}" data-fps="${fps}" alt="">
+  <img class="frames" src="${url}${String(count).padStart(5, '0')}.jpg" data-dir="${url}" data-count="${count}" data-fps="${fps}" alt="">
   ${s.statusBar ? bar(s) : ''}${hotspots(s)}
 </div>`
 }
