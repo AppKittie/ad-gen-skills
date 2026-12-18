@@ -152,7 +152,7 @@ ad-gen scenes               # every scene and wallpaper, by name
 ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920
 ad-gen strip A01            # frames every 0.5 s, to review motion
 ad-gen video --jobs 4       # kit/video/{feed,story}/*.mp4, 30 fps H.264 + UI sounds
-ad-gen all --jobs 4 --open  # everything, every language, then the page, opened in your browser
+ad-gen all --jobs 4 --open  # everything, every language, then the page opens in your browser
 ```
 
 An ad is one JSON file. This is the first example ad, with its motion:
@@ -184,7 +184,7 @@ An ad is one JSON file. This is the first example ad, with its motion:
   "video": {
     "beats": [
       { "do": "show", "sel": ".stack .note", "nth": -1, "fx": "drop", "at": 0.2 },
-      { "do": "show", "sel": ".stack .note", "nth": 0, "fx": "drop", "push": true, "at": 2.0 },
+      { "do": "show", "sel": ".stack .note", "nth": 0, "fx": "drop", "push": true, "at": 2 },
       { "do": "pulse", "sel": ".stack .note", "nth": 0, "gap": 0.35, "amp": 0.035 }
     ],
     "hold": 3.6
