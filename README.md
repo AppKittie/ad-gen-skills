@@ -81,7 +81,8 @@ With the CLI or by hand, connect the AppKittie MCP yourself, using an API key fr
 [Settings → API Keys](https://www.appkittie.com/settings/api-keys):
 
 ```bash
-claude mcp add --transport http appkittie https://mcp.appkittie.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
+claude mcp add --transport http appkittie https://mcp.appkittie.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 You need **Node 18+**, **ffmpeg** (`brew install ffmpeg`) and **Google Chrome** (or let `ad-gen doctor --install`
@@ -104,7 +105,7 @@ Claude works through six steps and shows you its work as it goes:
 
 ```
 1 Brief      your product, offer, audience, brand (from the App Store via AppKittie)
-2 Research   competitors, their ads that ran 60+ days, frame-by-frame looks at their videos, organic hooks, review language
+2 Research   competitors' ads that ran 60+ days, their videos frame by frame, hooks, reviews
 3 Ideas      15+ drafts, critiqued, the 10 strongest kept: one idea each, real numbers only
 4 Stills     a spec per ad, rendered, looked at, fixed
 5 Videos     beats per ad, checked frame by frame, rendered with UI sounds
@@ -143,7 +144,8 @@ It's a plain HTML file next to your images and videos. No server, no account: zi
 Claude drives it, but it's a plain CLI you can run yourself from your ads folder:
 
 ```bash
-alias ad-gen="node ~/.claude/skills/ad-gen/scripts/ad-gen.mjs"   # wherever your agent installed the skill
+# point this at wherever your agent installed the skill
+alias ad-gen="node ~/.claude/skills/ad-gen/scripts/ad-gen.mjs"
 ad-gen doctor               # check Node, Playwright, a browser, ffmpeg
 ad-gen new ads --example    # a folder with a finished example to learn from
 ad-gen scenes               # every scene and wallpaper, by name
@@ -167,8 +169,16 @@ An ad is one JSON file. This is the first example ad, with its motion:
     "date": "Thursday, December 17",
     "time": "7:42",
     "notifications": [
-      { "title": "AppKittie", "text": "Imprint started <b>65 new Meta ads</b> in the last 7 days.", "when": "now" },
-      { "title": "AppKittie", "text": "Deepstash started <b>11 new Meta ads</b> in the last 7 days.", "when": "2m ago" }
+      {
+        "title": "AppKittie",
+        "text": "Imprint started <b>65 new Meta ads</b> in the last 7 days.",
+        "when": "now"
+      },
+      {
+        "title": "AppKittie",
+        "text": "Deepstash started <b>11 new Meta ads</b> in the last 7 days.",
+        "when": "2m ago"
+      }
     ]
   },
   "video": {
@@ -207,7 +217,8 @@ above used 132.
 **Does it work outside the App Store?** Yes. SaaS, e-commerce, anything with a phone moment. App makers get the most
 out of the AppKittie data.
 
-**Linux or Windows?** It works; screens use your system font (install Inter for the closest look to SF Pro).
+**Linux or Windows?** Linux works: every push here renders the example ads on Ubuntu. Screens use your system font
+there (install Inter for the closest look to SF Pro). Windows hasn't been tested yet.
 
 **Music?** It ships UI sounds only, which is what long-running screen ads use. Add music in Ads Manager if you
 want it.
