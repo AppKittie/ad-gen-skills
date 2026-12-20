@@ -33,7 +33,8 @@ window.Motion = (() => {
   let duration = 0
 
   const st = el => {
-    if (!states.has(el)) states.set(el, { o: 1, tx: 0, ty: 0, sc: 1 })
+    // base: a transform the element has of its own (a screenshot's offset), which motion adds to
+    if (!states.has(el)) states.set(el, { o: 1, tx: 0, ty: 0, sc: 1, base: el.style.transform })
     return states.get(el)
   }
   const pick = (beat, scope = root) => {
@@ -700,7 +701,8 @@ window.Motion = (() => {
     for (const [el, s] of states) {
       el.style.opacity = s.o >= 1 ? '' : String(s.o)
       el.style.visibility = s.o <= 0.001 ? 'hidden' : ''
-      el.style.transform = s.tx || s.ty || s.sc !== 1 ? `translate(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px) scale(${s.sc.toFixed(4)})` : ''
+      const moved = s.tx || s.ty || s.sc !== 1 ? `translate(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px) scale(${s.sc.toFixed(4)})` : ''
+      el.style.transform = s.base && moved ? `${s.base} ${moved}` : moved || s.base
     }
     // thumb: a quick press and release for every tap
     let press = 0

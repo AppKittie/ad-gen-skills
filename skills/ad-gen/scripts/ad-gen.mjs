@@ -14,7 +14,7 @@ Run from your ads folder:  node <skill>/scripts/ad-gen.mjs <command>
   compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows
   video [ids] [--size s] [--lang xx] [--jobs 4] [--mute]   MP4s: kit/video/<size>/<id>.mp4 (30 fps, H.264, AAC)
   strip <ids> [--size s] [--every 0.5]            frame sheets in out/strip-<id>-<size>.png, to review motion
-  still <id> <seconds> [--size story]             one full-size frame in out/
+  still <id> <seconds> [--size feed]              one full-size frame in out/ (9:16 unless --size feed)
   sheet [feed|story] [--lang xx]                  a contact sheet of the stills in out/
   scenes                             out/scenes.png: the scenes and wallpapers of the cartoon phone style
   gallery [--open]                   kit/index.html, the page to look at: every ad playing its video beside the ad it

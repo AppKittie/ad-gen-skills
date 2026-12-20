@@ -94,7 +94,7 @@ The file is a `<style>` and some markup. The engine puts it inside `<div class="
 | `<ad-phone src="assets/demo.mp4" bar="dark" bg="#fff">` | A video plays in the phone (in the browser too: `<ad-browser src="….mp4">`). `from="2" to="6"` trims it, `start="1"` starts it a second after its scene does; the still shows its last frame. `ad-gen record` makes one from a live site (motion.md, Video ads). `clock="9:41"` sets a drawn status bar's time. |
 | `<ad-clip src="assets/me.mp4" w="380" h="380" sound>` | A video of the user's own (them talking, their footage), cropped to fill the box; style and place it with a class (`.face { border-radius: 50% }`). `sound` mixes its audio into the video. |
 | `<ad-browser src="assets/site.png" w="920" url="habitly.app/pricing" h="520">` | A browser window around a screenshot of a site, `w` px wide. The page is shown from its top; `h` cuts it at 520 px of canvas (the 56 px bar comes on top). `offset="300"` scrolls the picture up 300 px; `zoom="1.4" left="260"` shows it 1.4 times bigger from 260 px in (to leave a sidebar out). Its colours are CSS variables on its class: `--bar`, `--dots`, `--url`, `--url-ink`, `--shadow` (`.shop { --bar: #eff4ff; --dots: #bfd1ff }`). |
-| `<ad-mark w="96">` | The brand's icon. |
+| `<ad-mark w="96">` | The brand's icon. On a background of the brand's own colour it disappears: give it a ring or a white tile in your CSS (`.name .mark { box-shadow: 0 0 0 6px #fff; border-radius: 50% }`). |
 
 An attribute ending in `-story` replaces its namesake in 9:16: `w="600" w-story="720"`. `class`, `id` and `data-*`
 on a tag carry over to what it becomes.
@@ -118,8 +118,8 @@ on a tag carry over to what it becomes.
 It warns when words run off the canvas or are cut off, come closer than 48 px to its sides or run into a phone or
 a browser, when text is under 24 px, when words sit in a 9:16 band the apps cover, when an image did not load, and
 when a translation is missing or names nothing; in a video ad it checks every scene. Fix every warning, or mark the
-text `data-fine`, `data-bleed` or `data-over` on purpose. It cannot see ugliness, or text that overflows its own
-card: open the PNGs.
+text `data-fine`, `data-bleed` or `data-over` on purpose. It cannot see ugliness, text that overflows its own card,
+or one of your blocks covering another: open the PNGs.
 
 ## Type and layout that survive a phone
 
@@ -190,8 +190,10 @@ The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas
 - **A product on the web.** `ad-gen shot https://habitly.app/pricing assets/pricing.png --scroll 300` takes the
   page as a phone shows it (add `--desk` for a browser-size picture, `--width 1440` for a wider one); `--scroll` is
   how far down, `--hide ".cookie-banner"` keeps something out. Show it in `<ad-phone bar="dark" bg="#fff">` or
-  `<ad-browser>`. Read every picture before using it: a page can say what the ad must not (a word the offer
-  rules out, a blurred figure).
+  `<ad-browser>`. A `#section` in the link is where the picture starts. Read every picture before using it: a
+  page can say what the ad must not (a word the offer rules out, a blurred figure). `shot` and `record` see the
+  site logged out; for the product behind a login, ask the user for screenshots or a screen recording (an iPhone
+  or QuickTime recording plays in `<ad-phone>` and `<ad-browser>` like any other).
 - **The product in motion.** A screen recording plays in `<ad-phone src="assets/demo.mov" from="2" to="9">` or
   `<ad-browser src="…">`; the image shows its last frame and the video plays it. For a product on the web,
   `ad-gen record <url> assets/demo.mp4 --steps "wait 1; scroll 600 2.4; wait 1.5"` records the live site

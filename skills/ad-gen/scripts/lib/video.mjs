@@ -75,8 +75,8 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
     const { lines } = await openAd(page, ad, sizeName, wordsFor(ad, lang), style + motionCss(ad), lang)
     if (lines > 2) console.warn(`${ad.id} ${sizeName}: headline runs to ${lines} lines`)
     await page.addScriptTag({ content: runtime })
-    // an ad written as HTML with no beats of its own is held until it is 7 s long
-    const plan = await page.evaluate(([beats, hold, min]) => Motion.prepare(beats, { hold, min }), [beatsFor(ad), ad.video?.hold ?? 3, isFree(ad) && !ad.video ? 7 : 0])
+    // an ad written as HTML is held until it is 7 s long
+    const plan = await page.evaluate(([beats, hold, min]) => Motion.prepare(beats, { hold, min }), [beatsFor(ad), ad.video?.hold ?? 3, isFree(ad) ? 7 : 0])
     // research: no long-running video ad we studied was under 7 s
     if (plan.duration < 7 || plan.duration > 15) console.warn(`${ad.id} ${sizeName}: ${plan.duration.toFixed(2)} s is outside 7-15 s`)
     const cdp = await page.context().newCDPSession(page)

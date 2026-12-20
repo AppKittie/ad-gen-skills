@@ -35,7 +35,8 @@ Dec 2026). Running long means the advertiser kept paying for it; it is not proof
 | End card | **none**: the still is the end card. No logo card, no fade to black, loops straight back | the longest runners (580, 346, 314 days) had none |
 | Sound | **UI sounds only**: one per arrival, quiet between, nothing in the hold | CompanyCam pings with no music (84 days); BrightHR silent under its card |
 
-Reach 7 s with read time and with beats the still already shows (rows arriving one by one, a count, a tick, a second
+Every ad written as HTML is held until it is 7 s long, with or without beats of its own. Reach 7 s with read time
+and with beats the still already shows (rows arriving one by one, a count, a tick, a second
 notification), never with dead air.
 
 ## With no extra work
@@ -132,6 +133,7 @@ stops the render with an error naming it. An `at` below 0 means the element is a
 | `move` | The element starts `x`/`y` points away and glides into place: a list scrolling, a screenshot panning. | `x`, `y`, `dur`, `ease`, `stagger` |
 | `play` | A video plays frame by frame, then rests on its last frame: the `recording` layout's, or one in a tag (`"scope": "page", "sel": "[data-clip=\"0\"]"`). | `at`, `speed` |
 | `scenes` | Shows the ad's `data-scene` sections one after another (Video ads). | `list` (beats per scene), `read`, `min` |
+| `arrive` | The default motion of an ad written as HTML: the matches arrive one after another, **the first one is already there**, and each `data-count` inside a block counts as it lands. | `fx`, `stagger`, `dur` |
 | `class` | A class the still has is absent until the beat (`before: false`), or one it lacks is present until then (`before: true`). | `name`, `before` (a mail arriving unread: `{"do": "class", "sel": ".m .ud", "nth": 0, "name": "read", "before": false}`) |
 | `swap` | Shows `html` until the beat starts, then the still's content. Swaps on one element stack (a counter can step 1, 2, 3). Rewrites the element's HTML, so never type or count inside it. Only for UI that is not data. | `html`, `fx: "fade"` |
 | `wake` | The screen lights up from black. Never at frame 0. | `dur` |

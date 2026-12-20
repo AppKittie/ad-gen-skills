@@ -145,7 +145,8 @@ export const shot = async (url, file, { desk = false, scroll = 0, width, hide } 
     const page = await webPage(browser, { desk, width })
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 })
     if (hide) await page.addStyleTag({ content: `${hide} { display: none !important }` })
-    await page.evaluate(y => window.scrollTo(0, y), scroll)
+    // left at 0, a link's #anchor decides where the page sits
+    if (scroll) await page.evaluate(y => window.scrollTo(0, y), scroll)
     await page.waitForTimeout(800)
     ensure(dirname(file))
     await page.screenshot({ path: file })
