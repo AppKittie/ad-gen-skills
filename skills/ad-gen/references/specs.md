@@ -1,22 +1,25 @@
-# Specs, scenes and layouts
+# How an ad is written
 
-An ad is one JSON file, `specs/<id>.json`, in your ads folder, plus the scene it names. `ad-gen render <id>`
+An ad is two files in your ads folder: `ads/<id>.html`, the picture, written by you as HTML and CSS, and
+`specs/<id>.json`, what the picture is for (the ad it follows, its copy, its translations). `ad-gen render <id>`
 writes `kit/feed/<id>.png` (1080×1350, 4:5) and `kit/story/<id>.png` (1080×1920, 9:16). Open both PNGs and look at
 them before calling an ad done.
+
+There are no templates. Each ad's layout comes from the long-running ad it follows (remakes.md), so two sets made
+with this skill never look alike.
 
 ## The ads folder
 
 ```
 ads/
-  brand.json        name, domain, colour, icon
-  specs/A01.json    one file per ad: picture, phone screen, motion, copy, translations
-  scenes/           your own scene SVGs (the library's 52 are used when a name is not here)
-  motion/A01.css    extra motion for one ad (optional)
-  assets/           app icon, screenshots, screen recordings
-  research/         BRIEF.md, facts.csv, the ads you studied
-  handover.json     what the page says besides the ads: research findings, what the user must check
-  kit/              what you hand over: index.html (the page the user opens), feed/, story/, video/, lang/, copy.csv
-  out/              review sheets and scratch
+  brand.json                name, domain, colour, icon
+  ads/A01.html              the picture: one file per ad
+  specs/A01.json            the ad it follows, its idea, copy, translations, motion
+  assets/                   app icon, screenshots, screen recordings, the user's own photos and fonts
+  research/                 BRIEF.md, facts.csv, references.json, ads/<id>/ (the ads you looked at)
+  handover.json             what the page says besides the ads: research findings, what the user must check
+  kit/                      what you hand over: index.html (the page the user opens), feed/, story/, video/, lang/, copy.csv
+  out/                      review sheets and scratch
 ```
 
 ## brand.json
@@ -32,127 +35,197 @@ ads/
 }
 ```
 
-`icon` is the app icon (a square PNG; AppKittie's `get_app_detail` returns its URL, download it into `assets/`). It
-shows wherever the product appears on the phone: notifications, the AI chat's tool chip, the search result, mail,
-widgets. `iconShape: "round"` for a round logo. Without an icon the mark is the name's first letter on `color`.
-`color` also colours the headline's `<em>` on light scenes, charts and widget deltas. `breakEven` (what a customer is
-worth to you) pre-fills the page's results sheet.
+`icon` is the app icon (a square PNG; AppKittie's `get_app_detail` returns its URL, download it into `assets/`).
+`iconShape: "round"` for a round logo. `color` reaches every ad as `var(--brand)`. `breakEven` (what a customer is
+worth to you) pre-fills the page's results sheet. Take the look from the product itself: its icon, its store
+screenshots, its site. An ad should look like it came from that company.
 
-## The picture, top to bottom
+## The picture: `ads/<id>.html`
 
-1. **Headline**: one or two lines, centred, SF Pro 800. It is the only text that changes when an ad is translated,
-   so it carries the message alone. `<em>` colours a phrase (brand colour on light scenes, yellow on dark). About 8
-   words. Longer headlines shrink until they fit two lines; the renderer warns at three.
-2. **Phone**: an iPhone at 2× iOS points (2.25× in 9:16), centred, its top at y 318 (feed) / 590 (story), running
-   off the bottom. Only the top ~490 pt of the screen shows in the feed, so everything that matters on screen sits
-   in the first 490 pt, status bar included.
-3. **Hand**: a cartoon right hand; the thumb over the right edge, fingertips behind the left.
-4. **Scene**: the cartoon room around it all.
+The file is a `<style>` and some markup. The engine puts it inside `<div class="ad" data-size="feed">` (or `story`):
 
-## Spec fields
+```html
+<style>
+  .ad { background: #06110d; color: #fff }
+  .col { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;
+         padding: calc(64px + var(--safe-top)) 72px 0 }
+  .name { display: flex; align-items: center; gap: 16px; font-size: 42px; font-weight: 600 }
+  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance }
+  h1 em { font-style: normal; color: #34d399 }
+  .sub { margin-top: 26px; max-width: 800px; font-size: 40px; color: #b5c5bd; text-wrap: balance }
+  .go { margin-top: 38px; padding: 22px 46px; border-radius: 999px; background: #10b981; color: #03120c; font-size: 36px; font-weight: 700 }
+  .stage { margin-top: auto }
+  [data-size=story] h1 { font-size: 112px }
+</style>
+<div class="col">
+  <div class="name"><ad-mark w="64"> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
+  <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
+  <div class="go" data-in data-t="cta">Look up any app</div>
+  <ad-phone class="stage" data-in src="assets/cal-ai.png" bar="light" bg="#030a07" w="600" show=".56" w-story="720" show-story=".66">
+</div>
+```
+
+### The canvas
+
+- 1080 px wide; `var(--h)` tall: 1350 in 4:5, 1920 in 9:16. Anything past the edge is cut.
+- CSS starts from nothing: every margin and padding is 0 and `box-sizing` is `border-box`. `.ad` sets the system
+  font (SF Pro on a Mac) at 36 px; set your own background and colour on `.ad`. `<b>`, `<em>` and headings keep
+  the browser's own weight, slant and size: set the ones you use.
+- **Write one layout that stretches.** A column of `height: 100%` with one part that takes the slack (`flex: 1`
+  or `margin-top: auto`, usually the product picture) fits both sizes. Tune 9:16 with `[data-size=story] …` rules.
+- **9:16 has two bands the apps cover**: `var(--safe-top)` (270 px: the profile row) and `var(--safe-bottom)`
+  (380 px: the reply box, Reels' caption and button). Both are 0 in 4:5. Pad the layout with them, as in the
+  example, and keep words, logos and the proof between them. A background or the lower part of a phone may run
+  into them.
+- **9:16 is taller but has no more room for words**: 1,270 px between the bands against 4:5's 1,350. The extra
+  height is for the picture and the background. Make the picture bigger there, not the type.
+- Class names are yours, except the ones the engine styles: `ad`, `canvas`, `phone`, `phone-box`, `phone-edge`,
+  `screen`, `screen-clip`, `island`, `statusbar`, `mark` and `browser`. In your CSS you may still address what a
+  tag becomes (`.phone-box`, `.browser`), to place it.
+- A path is a path in the ads folder: `<img src="assets/team.jpg">`, `url(assets/paper.png)`.
+
+### Tags for what is hard to draw
+
+| Tag | Draws |
+| --- | --- |
+| `<ad-phone src="assets/home.png" w="560">` | An iPhone showing a picture. `w` is its width in px; it is 2.1 times as tall. `show=".6"` cuts it off below 60% of its height, as when it rises from the bottom edge. The screen is 393×852 pt and the picture is shown 393 pt wide from its top; `offset="120"` scrolls it 120 pt. `bar="light"` (white icons) or `"dark"` with `bg="#000"` draws a status bar, filled with `bg`, above a picture that has none, such as a web page. `frame="#d9d9de"` changes the colour of the phone's thin inner rim. |
+| `<ad-phone screen="alert" w="560">` | An iPhone showing a native iOS screen drawn from data: `screens.alert` in the spec (see Native screens). |
+| `<ad-browser src="assets/site.png" w="920" url="habitly.app/pricing" h="520">` | A browser window around a screenshot of a site, `w` px wide. The page is shown from its top; `h` cuts it at 520 px of canvas (the 56 px bar comes on top). To show a lower part, take the screenshot with `ad-gen shot --desk --scroll`. |
+| `<ad-mark w="96">` | The brand's icon. |
+
+An attribute ending in `-story` replaces its namesake in 9:16: `w="600" w-story="720"`. `class`, `id` and `data-*`
+on a tag carry over to what it becomes.
+
+### Attributes the engine reads
+
+| Attribute | What it does |
+| --- | --- |
+| `data-t="headline"` | This text changes with the language. The spec's `translations.de.headline` replaces it in `--lang de`. Name the main words `headline`: the page and copy.csv show each language's `headline`. Give a name to every other piece of text a translator would change; names and figures that stay the same need none. A translation replaces everything inside the element, so repeat its `<b>`, `<em>` and `<br>` in each language and keep tags like `<ad-mark>` outside it. `render --lang` warns when a name has no translation. |
+| `data-fit="2"` | At most two lines. If the text runs longer (a translation usually does), the type steps down, 2 px at a time and to 60% at most, until it fits. It never goes under 24 px. It counts lines, so the element needs a width that makes it wrap (a `max-width`, or a column; `white-space: nowrap` never shrinks), one type size throughout, no padding of its own, and no rotation on it or around it (a turned box measures taller). `render` says when the text still does not fit. |
+| `data-in` | In the video this block arrives, in the order of the HTML (not of the layout). The first one is on screen from the first frame, and so is everything without the mark: leave the brand unmarked and make the headline the first. Keep it off an element with a CSS `transform` of its own (put it on a plain wrapper). |
+| `data-count` | In the video this number counts up to its value as the block it sits in arrives. |
+| `data-fine` | Small print: allowed under 24 px (a source line, a legal line). |
+| `data-bleed` | Text that runs off the canvas on purpose (a giant cropped numeral). |
+| `data-over` | Text that sits on top of a phone or a browser on purpose (a badge on the product). |
+
+### What `render` tells you
+
+It warns when words run off the canvas or are cut off, when they run into a phone or a browser, when text is
+under 24 px, when words sit in a 9:16 band the apps cover, when an image did not load, and when a translation is
+missing or names nothing. Fix every warning, or mark the text `data-fine`, `data-bleed` or `data-over` on purpose.
+It cannot see ugliness: open the PNGs.
+
+## Type and layout that survive a phone
+
+The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas is 10 pt in the feed.
+
+- **Headline** 84–140 px, weight 700–900, letter-spacing −0.03 to −0.05em, line-height 0.95–1.05, about 8 words.
+  A single figure that is the whole point (a price, a count) goes far bigger: 250–450 px.
+- **Supporting line** 38–48 px. **Button or label** 32–40 px. Nothing the reader needs under 28 px.
+- **About 20 words on the picture**, 30 at most, not counting what a product picture shows or the cells of a
+  grid, a list or a route, which are data. When the reference is itself a piece of writing (a letter, a column),
+  its own length is the limit. One thing is biggest.
+- **Margins** of 64 px or more. Two or three colours and neutrals: the brand's, one accent at most.
+- **The product picture**, when the ad has one, takes 35–60% of the canvas and shows the proof (less when a
+  figure in type is the picture; an ad that is only type has none). If the number that proves the claim is small
+  in the screenshot, crop the screenshot to it, show the phone wider, or say the number in type as well.
+- **Where a phone is cut off** (`show`, or the canvas edge) should fall in a gap between rows of the screenshot,
+  never through a line of text: nudge `show`, `offset` or the phone's width and look at the PNG.
+- **Words on a photo** need a solid or a gradient behind them.
+- **Fonts**: `.ad` starts in the system's own face (`system-ui`: SF Pro on a Mac). For a serif or a typewriter
+  face name real fonts with fallbacks, `Georgia, 'Times New Roman', serif` or `Menlo, Consolas, monospace`: the
+  `ui-serif`, `ui-monospace` and `ui-rounded` families do not render in Chrome. For any other face put its file in
+  `assets/fonts/` and declare `@font-face`; never count on a font that happens to be installed.
+- Flat colour and strong type beat effects: no glow, no glass blur, no dot grid, no gradient that is only
+  decoration. No arrows or circles pointing at things. No emoji unless the ads you follow use them.
+
+## `specs/<id>.json`
 
 ```json
 {
   "id": "A01",
-  "layout": "lock",
-  "scene": "night-desk",
-  "theme": "dark",
-  "headline": "Your rival just started <em>Meta ads</em>",
-  "hand": { "skin": "#8d5a3b", "shade": "#6e4129", "sleeve": "#2f9e6e" },
-  "screen": { "...": "the layout's fields, below" },
-  "video": { "beats": [], "hold": 3 },
-  "idea": "One sentence: the idea, so a reviewer can tell it from the others.",
+  "format": "Headline over a phone",
+  "reference": "R03",
+  "headline": "How much does that app make?",
+  "idea": "The question every founder asks about a hit app, answered on the real page.",
   "wave": 1,
-  "audience": "founders",
-  "facts": ["Rival app: 14 new Meta ads in 7 days (AppKittie, 16 Dec 2026)"],
+  "audience": "indie founders",
+  "facts": ["F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)"],
   "copy": {
     "primary_text": "…",
     "headline": "…",
     "description": "…",
     "cta": "LEARN_MORE",
-    "url": "https://yourapp.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=wave1&utm_content=a01"
+    "url": "https://habitly.app/?utm_source=meta&utm_medium=paid_social&utm_campaign=wave1&utm_content=a01"
   },
-  "translations": { "de": "Dein Konkurrent schaltet jetzt <em>Meta-Ads</em>" }
+  "translations": { "de": { "headline": "Wie viel verdient <em>diese App</em>?", "sub": "…", "cta": "…" } },
+  "screens": { "alert": { "layout": "lock", "…": "the screen's fields" } },
+  "video": { "beats": [], "hold": 3 }
 }
 ```
 
-- `theme`: `"light"` (morning, office, kitchen, outdoors: navy headline) or `"dark"` (night, evening: white).
-- `hand`: vary skin tones across ads. `"hand": false` hides it. The default puts the thumb at the bottom edge of
-  what each size shows; `render` warns when the hand or a front prop covers text on the screen.
-- Optional placement: `"phoneTop": {"feed": 330, "story": 600}`, `"phoneShift": {"feed": 70}` (sideways, under
-  ~110), `"headTop"`/`"headBottom"` (the headline band), `"headlineSize": {"all": 64}`, `"handY": {"feed": 1200}`
-  (the hand's reference line, default 80 px above the bottom; the thumb tip lands ~150 px above it and 65 px inside
-  the screen's right edge, so move it to keep it off text), `"front": "<scene>"` (a prop layer over the phone).
-- `video`: the motion (see motion.md). Without it the layout's default motion plays.
-- `idea`, `wave`, `audience`, `facts`, `copy`, `translations` feed the page (`kit/index.html`) and copy.csv.
-  `--lang de` renders with `translations.de` in place of the headline.
+- `format`: what kind of ad it is, in a few words of your own ("Offer poster", "Question on a photo").
+- `reference`: the id in `research/references.json` of the ad it follows. The page shows the two together.
+- `headline`: the main words on the picture, for the page and copy.csv.
+- `translations`: per language, a text for each `data-t` name. Only words change; never redesign for a language.
+- `screens`: native screens for `<ad-phone screen="…">`.
+- `video`: the motion (motion.md). Without it the blocks marked `data-in` arrive in order.
+- `idea`, `wave`, `audience`, `facts`, `copy` feed the page (`kit/index.html`) and copy.csv.
 
-## Layouts and their `screen` fields
+## Pictures of the product
 
-Text fields take inline `<b>`, `<em>` and `<mark>` (Notes highlighter). An image inside them is a path in the
-project: `<img src="assets/mail.png">`.
+- **Part of a picture.** To show one chart or one card out of a screenshot, put an `<img>` in a box with
+  `overflow: hidden` and place it with `object-fit: none` and `object-position`.
+- **An app's screens.** `get_app_detail` returns the store screenshots' URLs: download them into `assets/` and
+  open each. Many are marketing panels (a caption above a drawn phone), not screens. Use a panel whole as an
+  `<img>`, or cut the screen out of it (`ffmpeg -i panel.png -vf crop=w:h:x:y screen.png`) for `<ad-phone>`.
+  AppKittie's `search_onboarding_screens` holds real screens of many apps. Best of all, ask the user for raw
+  screenshots or a screen recording.
+- **A product on the web.** `ad-gen shot https://habitly.app/pricing assets/pricing.png --scroll 300` takes the
+  page as a phone shows it (add `--desk` for a browser-size picture); `--scroll` is how far down. Show it in
+  `<ad-phone bar="dark" bg="#fff">` or `<ad-browser>`.
+- **The app in motion.** A recording is a native screen: `"screens": {"demo": {"layout": "recording", "src":
+  "assets/demo.mov", "from": 2, "to": 9}}` and `<ad-phone screen="demo">`. The image shows its last frame; the
+  video plays it.
+- **Photos.** Only the user's own, from `assets/`. No stock people, no AI people.
+- **Never a competitor's picture**, logo, screenshot or character. A reference gives you a structure, nothing else.
+
+## Native screens
+
+Thirteen iOS screens the engine draws exactly from data. Use one when the ad you follow shows a notification, a
+message thread, a note or a search, or when no screenshot shows the proof. Put it in the spec's `screens` with its
+`layout`, and show it with `<ad-phone screen="name">`. Text fields take inline `<b>`, `<em>` and `<mark>`.
 
 Match the market on the phone: US ads read "Thursday, December 17" and a 12-hour clock (7:42, 3:12 PM); UK and most
 of Europe read "Thursday 17 December" and 24-hour time (19:42). Names, currencies and apps should be local too.
 
 | Layout | Use it for | Fields |
 | --- | --- | --- |
-| `lock` | news arriving: a sale, a rival's move, a result | `wallpaper` (a 393×852 scene), `date`, `time`, `top` (pt where the stack starts, default 250), `dark` (dark glass), `notifications: [{title, text, when, icon}]` (title is usually the brand name; text up to 3 lines; `icon` is HTML in place of the brand mark). A notification "from" the brand implies an iPhone app: for a web product show it the way it really arrives, as an email (Mail) or a Slack message |
+| `lock` | news arriving: a sale, a rival's move, a result | `wallpaper` (a name from `ad-gen scenes`), `date`, `time`, `top` (pt where the stack starts, default 250), `dark` (dark glass), `notifications: [{title, text, when, icon}]` (title is usually the brand name; text up to 3 lines; `icon` is HTML in place of the brand mark). A notification "from" the brand implies an iPhone app: for a web product show it the way it really arrives, as an email (Mail) or a Slack message |
 | `messages` | a social moment: someone asks, the phone answers | `contact`, `initials`, `avColor`, `day`, `stamp`, `clock`, `messages: [{from: "in"\|"out", text, gap} \| {from, card: {source, value, label, foot}}]`, `delivered` |
 | `notes` | a plan, a list, a shortlist with numbers | `title`, `stamp`, `clock`, `accent`, `blocks: [{h2} \| {p} \| {rule: true} \| {kind: "check"\|"bullet", items: [{t, v, done}]}]` (`v` is a right-aligned figure; `done` items turn grey, so use bullets when every line matters) |
-| `chat` | ask an AI, get the answer (great for MCP/AI products) | `title`, `messages: [{role: "user", text} \| {role: "ai", tool, text, rows: [[label, value]], after}]`, `input` (typed text with caret), `inputTop` (default 452), `suggestions`. A user bubble wraps at ~33 characters |
-| `search` | the question people type | `query`, `suggestions: ["how much does x <b>make</b>"]`, `card: {source, path: [], title, text, figs: [[label, value]]}` (source defaults to the brand's domain; a title fits ~30 characters on a line), `cardTop`, `keyboard: false`, `kbSuggestions`. Three suggestions plus the default `cardTop` push the card's figures to y ≈ 1600 in 9:16, under Reels' caption: use one or two suggestions or a smaller `cardTop` |
+| `chat` | ask an AI, get the answer (for MCP and AI products) | `title`, `messages: [{role: "user", text} \| {role: "ai", tool, text, rows: [[label, value]], after}]`, `input` (typed text with caret), `inputTop` (default 452), `suggestions`. A user bubble wraps at ~33 characters |
+| `search` | the question people type | `query`, `suggestions: ["how much does x <b>make</b>"]`, `card: {source, path: [], title, text, figs: [[label, value]]}` (source defaults to the brand's domain; a title fits ~30 characters on a line), `cardTop`, `keyboard: false`, `kbSuggestions` |
 | `mail` | inbox proof | `box`, `clock`, `mails: [{from, time, sub, pre, read, mark: false}]` |
 | `reminders` | habits, to-dos, things not to forget | `list`, `accent`, `clock`, `items: [{t, s, on}]` |
 | `calculator` | math that persuades | `expr`, `res`, `active` ("×" lights the key), `dispTop`, `padTop` |
 | `stocks` | a ranking or comparison (a dark watchlist) | `title`, `date`, `list`, `rows: [{sym, co, spark: [numbers], p, chg, down}]` |
 | `widgets` | a number someone checks every day | `wallpaper`, `widgets: [{top, title, value, label, delta, spark: [numbers], rows: [[a, b]]}]`, `icons: [{bg, label, glyph}]`, `iconsTop` |
 | `settings` | choices and features as switches | `title`, `back`, `clock`, `groups: [{header, footer, rows: [{label, value, on, icon: {bg, glyph}}]}]` (`on` true/false draws a switch, else `value` with a chevron) |
-| `app` | your app's real screen | `image` (a screenshot in `assets/`, shown 393 pt wide), `offset` (pt scrolled down), `statusBar` (`"dark"`, `"light"` or `false` when the screenshot has its own), `bg`, `hotspots: [{x, y, w, h, r}]` (spots the thumb taps in the video) |
-| `recording` | your app in motion | `src` (an .mp4/.mov in `assets/`, ideally an iPhone recording, 393×852 pt), `from`, `to` (the seconds to use), `statusBar`, `hotspots`. The still is its last frame; the video plays it (frames via ffmpeg) |
+| `app` | a screenshot with taps in the video | `image` (a screenshot in `assets/`, shown 393 pt wide), `offset` (pt scrolled down), `statusBar` (`"dark"`, `"light"` or `false` when the screenshot has its own), `bg`, `hotspots: [{x, y, w, h, r}]` (spots that are tapped in the video) |
+| `recording` | the app in motion | `src` (an .mp4/.mov in `assets/`, ideally an iPhone recording, 393×852 pt), `from`, `to` (the seconds to use), `statusBar`, `hotspots`. The still is its last frame; the video plays it (frames via ffmpeg) |
 
-For `app` and `recording`, crop out anything that is not the app (Control Center bars, a recording dot) and keep
-the moment that proves the claim in the top 490 pt.
-
-## Scenes
-
-`ad-gen scenes` writes `out/scenes.png`: the 52 library scenes (cosy desks at night, kitchens in the morning,
-offices, a train, a garden at dawn, a Christmas dinner…) and wallpapers, by name. "· moves" means the scene has its
-own motion (a cat's tail, steam, a lamp's glow) that plays in videos. Use a name in `scene` (or a wallpaper in
-`screen.wallpaper`). Rule 2 says each ad gets its own picture, so give every ad its own scene; draw new ones when you
-run out.
-
-### Drawing a scene (`scenes/<name>.svg`)
-
-Flat cartoon, hand-written SVG, `viewBox="0 0 1080 1920"`. The feed centre-crops it (scene y 285–1635 becomes canvas
-y 0–1350).
-
-| Band (scene coordinates) | Feed | Story | Use it for |
-| --- | --- | --- | --- |
-| y 0–285 | hidden | above the headline | ceiling, sky, hanging lamps, bunting |
-| y 330–580 | under the headline | under the headline | **calm**: plain wall, sky, gradient. Nothing crossing x 140–940 |
-| y 560–640, x < 200 or > 880 | peeks round the phone's top corners | same | the best spot for a detail: cat ears, plant tips, steam, a moon, a rocket |
-| x < 125 or > 955, y 600–1640 | beside the phone | x < 73 or > 1007 | props: window edge, plant, lamp, mug, shelf |
-| x 125–955, y > 600 | behind the phone | behind the phone | nothing worth drawing |
-
-- Flat shapes, no outlines, no gradients except a soft sky. One light source at most (a couple of translucent
-  circles). 6–9 colours.
-- Palette: navy `#0b1220 #16223e #1c2b4d #2a3f78`, blue `#2554e8 #4d7dff #7aa2ff #dbe6ff #eef3ff`, warm
-  `#ffd66b #ffb84d #f59323 #e07a5f #e85d75`, green `#2f9e6e #3fb57f #a8e6c1`, paper `#fff #f4f1ea #fbf6ec`, wood
-  `#a26b47 #b97d55`.
-- People stay simple: round heads, no detailed faces, from behind or in profile, at the sides.
-- **No text, logos or numbers in scenes. No arrows, circles or labels pointing at anything.**
-- Under ~15 KB. Name it after what it shows: `train-window.svg`.
-- Wallpapers (lock, widgets) are scenes at `viewBox="0 0 393 852"`: subject in y 0–250 (the clock covers 70–200),
-  y 240–500 quiet and darkish so notifications read.
-- Scene motion: give an element a class (`class="m-steam"`) and put CSS keyframes in `scenes/<name>.css` (travels
-  with the scene) or `motion/<id>.css` (one ad). See motion.md.
+For `app` and `recording`, crop out anything that is not the app (Control Center bars, a recording dot).
 
 ## Rules every ad keeps
 
-- Every figure on the phone comes from `research/facts.csv` with its date and source. Estimates say "est." on the
-  screen or in the primary text. No invented customers, quotes, results or testimonials; a chat partner or a note
-  is the viewer's own world, never a named real person.
-- Prices and offers exactly as the store or checkout charges them.
-- Plain words. No puns, no "not X but Y", no "unlock", "supercharge", "game-changer", no emoji in the picture.
+- Every figure comes from `research/facts.csv` with its date and source. Estimates say "est." on the picture or in
+  the primary text. No invented customers, quotes, results or testimonials; a chat partner or a note is the
+  viewer's own world, never a named real person.
+- Prices and offers exactly as the store or checkout charges them. A deadline only when there is one.
+- Plain words. No puns, no "not X but Y", no "unlock", "supercharge", "game-changer".
 - One idea per ad. Two ads that share a picture and differ only in text are one idea.
+- Nothing of a competitor's: not their picture, their words, their logo or their look.
+
+The older cartoon style, a hand holding a phone in a drawn room, still renders from a spec alone: scenes.md.

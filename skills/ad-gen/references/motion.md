@@ -1,9 +1,11 @@
 # Motion: turning a still into a video
 
-`ad-gen video <id>` turns the same spec into `kit/video/feed/<id>.mp4` and `kit/video/story/<id>.mp4` (30 fps,
-H.264, AAC, UI sounds). The phone screen plays out and **the last frame is the still**: every beat starts from the
-finished ad and works out what was not there yet, so a video can only reveal what the still shows. The headline and
-scene are on screen from the first frame.
+`ad-gen video <id>` turns the same ad into `kit/video/feed/<id>.mp4` and `kit/video/story/<id>.mp4` (30 fps,
+H.264, AAC, UI sounds). The ad builds up and **the last frame is the still**: every beat starts from the finished
+ad and works out what was not there yet, so a video can only reveal what the still shows.
+
+These videos are the image ads in motion. They do not replace the filmed ads that last in most markets (a person
+talking, a screen demo with a face): research.md says what to do about those.
 
 Look before calling it done: `ad-gen strip <id>` writes `out/strip-<id>-<size>.png`, a sheet of frames every
 0.5 s (`--every 0.25` for detail), and `ad-gen still <id> 2.4` writes one full-size frame at 2.4 s. You cannot
@@ -32,15 +34,31 @@ Dec 2026). Running long means the advertiser kept paying for it; it is not proof
 Reach 7 s with read time and with beats the still already shows (rows arriving one by one, a count, a tick, a second
 notification), never with dead air.
 
+## With no extra work
+
+An ad written as HTML moves by itself from three marks in its markup:
+
+- `data-in` on a block: the blocks arrive one after another, 0.45 s apart, in page order. The first is on screen
+  from the first frame, and so is everything unmarked, so frame 0 is never empty: leave the brand unmarked and
+  make the headline the first block.
+- `data-count` on a number: it counts up as the block it sits in arrives, so it is never readable at 0. (A number
+  in the first block is there from the first frame and does not count.)
+- A native screen in `<ad-phone screen="…">` then plays its own default motion (notifications land, a message
+  thread fills, a search is typed).
+
+The video is held until it is 7 s long. Keep `data-in` off anything with a CSS `transform` of its own (a rotated
+badge): put it on a plain wrapper, because motion drives the element's transform while it arrives.
+
 ## Beats (`"video": {"beats": [...], "hold": 3}` in the spec)
 
-Without `video.beats` the layout's default plays (see `scripts/lib/choreo.mjs`). Your list replaces it entirely.
-`hold` is how long the finished still stays on screen at the end (default 3 s). The renderer warns outside 7–15 s.
+Write beats when an ad deserves more than that. Your list replaces the default entirely. `hold` is how long the
+finished still stays on screen at the end (default 3 s). The renderer warns outside 7–15 s.
 
 Timing, on every beat: `at` (seconds from the start), or `gap` (seconds after the previous beat ends; default 0.2;
 negative overlaps), or `with: true` (starts with the previous beat). `stagger` spaces several matched elements.
-`sel` is a CSS selector inside the phone screen (`"scope": "page"` for the whole ad); `nth` picks one match
-(negative counts from the end); `order: "reverse"` runs the matches last to first. A selector that matches nothing
+`sel` is a CSS selector inside the phone screen; add `"scope": "page"` to reach the ad's own blocks (`.go`, `h1`,
+`[data-in]`). `nth` picks one match (negative counts from the end), `skip: 1` leaves the first match out, and
+`order: "reverse"` runs the matches last to first. A selector that matches nothing
 stops the render with an error naming it. An `at` below 0 means the element is already there at frame 0.
 
 | `do` | What it does | Options |
@@ -90,7 +108,7 @@ key, tap, check and switch.
 }
 ```
 
-## Scene motion
+## Scene motion (the cartoon phone style)
 
 A little life in the room: steam from a mug, a cat's tail, snow, a blinking star, a leaf, a lamp's glow. Give the SVG
 element a class in the scene (only add `class="m-steam"`; changing a shape changes the still) and write CSS keyframe
@@ -106,7 +124,7 @@ lengths that divide the video length loop cleanly on Reels. Never animate anythi
 
 ## Review checklist (strip both sizes, open them)
 
-1. Frame 0 reads as the ad, lit phone, first item there; something changes by 0.3 s.
+1. Frame 0 reads as the ad, with its first block there; something changes by 0.3 s.
 2. The headline's claim is settled by 3 s (4.5 s if typed first) and gets ~1 s alone.
 3. 7–15 s; reached with read time and real beats, no dead air.
 4. Typing ~15 cps, ≤ 40 characters; bubbles ~1 s apart; notifications 0.7 s apart after the first's 2 s.
@@ -114,7 +132,7 @@ lengths that divide the video length loop cleanly on Reels. Never animate anythi
    on-screen figure.
 6. One sound per arrival, none in the hold.
 7. Nothing overlaps or jumps between frames; half-typed text never reads as another word; no key pop-ups at the edge.
-8. Feed: the action happens in the top ~490 pt. Story: the key number lands above y 1500 (Reels' caption and button
-   cover the bottom ~400 px; TikTok's also cover the right edge).
+8. Story: the key number lands above y 1500 (Reels' caption and button cover the bottom ~400 px; TikTok's also
+   cover the right edge).
 9. Scene motion is subtle and never behind the headline.
 10. The last frame is the still (scene motion aside: a snowflake may be elsewhere).

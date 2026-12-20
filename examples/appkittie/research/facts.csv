@@ -1,25 +1,30 @@
 id,statement,value,source,as_of
-F01,Imprint: Visual Micro Learning: Meta ads that started 11-17 Dec 2026 (ads in AppKittie's index),65,"AppKittie search_ads (appSlug app-imprint-visual-micro-learning-id1482780647, adSource meta, startedAfter 2026-12-11) pagination.totalCount",2026-12-17
-F02,Deepstash: Smarter Every Day!: Meta ads that started 11-17 Dec 2026 (ads in AppKittie's index),11,"AppKittie search_ads (appSlug app-deepstash-smarter-every-day-id1445023295, adSource meta, startedAfter 2026-12-11) pagination.totalCount",2026-12-17
-F03,Imprint est. Meta ad spend in the last 7 days,$32.9K (32913.72) est.,AppKittie search_apps meta_ads_estimated_spend_7d_usd,2026-12-17
-F04,Cal AI - Calorie Tracker: est. monthly revenue on the App Store (30 days),$2M (2000000) est.,"AppKittie get_app_detail 6480417616 (record updated 2026-12-15)",2026-12-17
-F05,Cal AI - Calorie Tracker: est. monthly downloads on the App Store (30 days),310K (310000) est.,"AppKittie get_app_detail 6480417616 (record updated 2026-12-15)",2026-12-17
-F06,"appkittie.com/apps/cal-ai exists with title ""Cal AI Revenue and Downloads (2026)"" and h1 ""How much does Cal AI make?"", showing Revenue / month (est.) and Downloads / month (est.) per store",page,"https://www.appkittie.com/apps/cal-ai (read 17 Dec 2026)",2026-12-17
-F07,Stella - Manifest Anything: released on the App Store,28 Jan 2026,AppKittie search_apps app_released_date_timestamp 1769587200,2026-12-17
-F08,Stella - Manifest Anything: est. monthly revenue on the App Store,$300K (300000) est.,"AppKittie search_apps (categories Health & Fitness, releasedAfter 2026-01-01, sortBy revenue): rank 1",2026-12-17
-F09,Tipple: Alcohol Moderation Pet: est. monthly revenue on the App Store (released 15 May 2026),$240K (240000) est.,AppKittie search_apps (same query): rank 2,2026-12-17
-F10,MacroFactor Workouts: Tracker: est. monthly revenue on the App Store (released 12 Jan 2026),$180K (180000) est.,AppKittie search_apps (same query): rank 3,2026-12-17
-F11,Formo - Calorie Counter: est. monthly revenue on the App Store (released 20 Jan 2026),$130K (130000) est.,AppKittie search_apps (same query): rank 4,2026-12-17
-F12,PictureThis - Plant Identifier: Meta video ad meta_ad_1117176943488119 running days (started 25 Jan 2025; last seen delivering 15 Dec 2026),691,AppKittie get_ad_detail running_days,2026-12-17
-F13,PictureThis - Plant Identifier: est. monthly revenue on the App Store,$5.0M (5006530.43) est.,AppKittie get_ad_detail app_revenue,2026-12-17
-F14,NeatEat Recipes & Meal Planner: est. monthly downloads on the App Store,200K (200000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
-F15,NeatEat Recipes & Meal Planner: change in est. monthly downloads over 30 days,+1822% (1822.34) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +29.4% in 30 days, +167.5% in 90 days)",2026-12-17
-F16,ReelyGo - Stream Short Dramas: est. monthly downloads on the App Store,370K (370000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
-F17,ReelyGo - Stream Short Dramas: change in est. monthly downloads over 30 days,+1819% (1818.69) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +93.9% in 30 days)",2026-12-17
-F18,Tipple: Alcohol Moderation Pet: est. monthly downloads on the App Store,50K (50000) est.,AppKittie search_apps downloads + get_app_historicals (90d),2026-12-17
-F19,Tipple: Alcohol Moderation Pet: change in est. monthly downloads over 30 days,+315% (314.87) est.,"AppKittie search_apps historical_counts.downloads_growth_30d (corroborated: ratings +24.1% in 30 days, +127.2% in 60 days)",2026-12-17
-F20,"Sparklines for F14-F19: est. monthly downloads, 19 Sep-16 Dec 2026, every 3 days (last known value)",series,AppKittie get_app_historicals downloads 90d (values in specs/A05.json),2026-12-17
-F21,"Keyword ""habit tracker"", US App Store: popularity / difficulty (0-100)",86 / 34,AppKittie batch_keyword_difficulty,2026-12-17
-F22,"Keyword ""habit builder"", US App Store: popularity / difficulty (0-100)",57 / 21,AppKittie batch_keyword_difficulty,2026-12-17
-F23,"Keyword ""routine planner"", US App Store: popularity / difficulty (0-100)",41 / 18,AppKittie batch_keyword_difficulty,2026-12-17
-F24,Apps covered by AppKittie (App Store and Google Play),2M+,AppKittie MCP README (mcp/README.md),2026-12-17
+F01,Cal AI: estimated App Store revenue a month,$2.0M,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F02,Cal AI: estimated App Store downloads a month,310.0K,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F03,Cal AI: App Store rating,4.8 (379.8K ratings),https://www.appkittie.com/apps/cal-ai,2026-12-18
+F04,"Cal AI: Meta ads tracked, App Store listing (971 on a later load the same day)",974,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F05,"Cal AI: creator videos tracked, App Store listing",112,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F06,Cal AI: rank in the US App Store Top Grossing Health & Fitness chart,#10,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F07,Cal AI: annual plans listed on its App Store page,$19.99 and $29.99,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F08,Duolingo: estimated App Store revenue a month,$48.0M,https://www.appkittie.com/apps/duolingo,2026-12-18
+F09,Hinge: estimated App Store revenue a month,$24.0M,https://www.appkittie.com/apps/hinge,2026-12-18
+F10,Strava: estimated App Store revenue a month,$13.0M,https://www.appkittie.com/apps/strava,2026-12-18
+F11,MyFitnessPal: estimated App Store revenue a month,$10.0M,https://www.appkittie.com/apps/myfitnesspal,2026-12-18
+F12,Quizlet: estimated App Store revenue a month,$4.0M,https://www.appkittie.com/apps/quizlet,2026-12-18
+F13,Calm: estimated App Store revenue a month,$3.0M,https://www.appkittie.com/apps/calm,2026-12-17
+F14,Headspace: estimated App Store revenue a month,$2.0M,https://www.appkittie.com/apps/headspace,2026-12-18
+F15,Speechify: estimated App Store revenue a month,$2.0M,https://www.appkittie.com/apps/speechify,2026-12-17
+F16,Noom: estimated App Store revenue a month,$620.0K,https://www.appkittie.com/apps/noom,2026-12-18
+F17,Character AI: estimated App Store revenue a month,$570.0K,https://www.appkittie.com/apps/character-ai,2026-12-18
+F18,AppKittie covers this many iOS and Android apps,4.5M+,https://www.appkittie.com/pricing,2026-12-18
+F19,AppKittie monthly plan,$79 per month billed monthly,https://www.appkittie.com/pricing,2026-12-18
+F20,AppKittie yearly plan,"$49 per month billed yearly, 38% less than monthly",https://www.appkittie.com/pricing,2026-12-18
+F21,"AppKittie's plan includes revenue and download estimates, Meta and TikTok ads, ad spend estimates, creator videos, onboarding flows, paywall screens, keyword tracking and review tracking",one plan,https://www.appkittie.com/pricing,2026-12-18
+F22,"Meta image ads from non-game apps that started 90+ days earlier and were still being delivered",60970,AppKittie search_ads count,2026-12-18
+F23,"Meta video ads from non-game apps that started 90+ days earlier and were still being delivered",63437,AppKittie search_ads count,2026-12-18
+F24,Cal AI: estimated Google Play revenue a month (on the page pictured in A01 and A07),$110.0K,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F25,Cal AI: estimated Google Play downloads a month (on the page pictured in A01 and A07),40.0K,https://www.appkittie.com/apps/cal-ai,2026-12-18
+F26,Cal AI: Google Play rating (on the page pictured in A07),4.6 (21.2K ratings),https://www.appkittie.com/apps/cal-ai,2026-12-18
+F27,"Customer quote on appkittie.com: Mau Baron, Founder of Prayer Lock","Insane database of millions of apps, winning ads and viral content",https://www.appkittie.com/,2026-12-18
+F28,"The same customer's second sentence on appkittie.com","Appkittie has been helping us a lot by making it easy to discover fast growing apps in our niche and see how they're winning",https://www.appkittie.com/,2026-12-18
+F29,"Cal AI: Top Grossing Health & Fitness rank by country, as the page pictured in A12 lists it (BN #3, HR #6, BG #8 … United States #10)",table,https://www.appkittie.com/apps/cal-ai,2026-12-18

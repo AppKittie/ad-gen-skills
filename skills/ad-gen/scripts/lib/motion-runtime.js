@@ -1,10 +1,11 @@
 // Runs inside the ad page. video.mjs calls Motion.prepare(beats) once, then Motion.seek(t) for every frame.
 // Every beat starts from the finished static ad and works out the "before" state, so the last frame is the still.
-// Beat fields: do, sel, nth, order ('reverse'), at (absolute s) | gap (s after the previous beat ends) | with (true:
+// Beat fields: do, sel, nth, skip (leave the first n out), order ('reverse'), at (absolute s) | gap (s after the previous beat ends) | with (true:
 // start with the previous beat), stagger, dur, fx, origin, sound, plus the per-kind options documented in AUTHORING.md.
 window.Motion = (() => {
-  const root = document.querySelector('.screen')
   const canvas = document.querySelector('.canvas')
+  // the phone's screen; an ad with no phone is its own stage
+  const root = document.querySelector('.screen') ?? canvas
   const S = () => root.getBoundingClientRect().width / 393
   const clamp = p => (p < 0 ? 0 : p > 1 ? 1 : p)
   const ease = {
@@ -34,8 +35,10 @@ window.Motion = (() => {
     return states.get(el)
   }
   const pick = (beat, scope = root) => {
+    if (beat.els) return beat.els
     let els = [...(beat.scope === 'page' ? canvas : scope).querySelectorAll(beat.sel)].filter(el => !el.closest('.m-compose, .m-before, .m-typing, .m-pop, .m-wake'))
     if (beat.nth !== undefined) els = [els.at(beat.nth)].filter(Boolean)
+    if (beat.skip) els = els.slice(beat.skip)
     if (beat.order === 'reverse') els.reverse()
     if (!els.length) throw new Error(`beat "${beat.do}": nothing matches ${beat.sel}${beat.nth !== undefined ? ` (nth ${beat.nth})` : ''}`)
     return els
@@ -320,7 +323,7 @@ window.Motion = (() => {
         const re = /(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g
         const found = textNodes(el).flatMap(node => [...node.data.matchAll(re)].map(m => ({ node, m })))
         const hit = found.at(beat.which ?? 0)
-        if (!hit) throw new Error(`count: no number${beat.which ? ` #${beat.which}` : ''} in ${beat.sel}`)
+        if (!hit) throw new Error(`count: no number${beat.which ? ` #${beat.which}` : ''} in ${beat.sel ?? 'an element marked data-count'}`)
         const { node, m } = hit
         const orig = node.data
         const commas = m[1].includes(',')
@@ -369,6 +372,18 @@ window.Motion = (() => {
             el.style.fontFeatureSettings = on ? '"tnum" 1' : ''
           }
         })
+      })
+      return end
+    },
+
+    // An ad's own blocks arrive in page order, the first one already there. A number marked data-count in a
+    // block that arrives counts up as the block lands, so it is never readable at 0.
+    arrive(beat, start) {
+      const stagger = beat.stagger ?? 0.45
+      let end = kinds.show({ ...beat, skip: 1, stagger }, start)
+      pick(beat).slice(1).forEach((el, i) => {
+        const numbers = el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]
+        if (numbers.length) end = Math.max(end, kinds.count({ els: numbers, dur: 1 }, start + i * stagger))
       })
       return end
     },
@@ -578,7 +593,7 @@ window.Motion = (() => {
     },
   }
 
-  const prepare = (beats, { hold = 3 } = {}) => {
+  const prepare = (beats, { hold = 3, min = 0 } = {}) => {
     let prevStart = 0
     let prevEnd = 0
     let last = 0
@@ -622,7 +637,7 @@ window.Motion = (() => {
         c.el.style.opacity = busy || Math.floor((duration - t) / 0.53) % 2 === 0 ? '' : '0'
       }
     })
-    duration = last + hold
+    duration = Math.max(last + hold, min)
     // Scene and wallpaper motion from motion/<id>.css: paused here, moved by seek().
     const ambient = document.getAnimations()
     ambient.forEach(a => a.pause())
@@ -652,7 +667,7 @@ window.Motion = (() => {
     const anims = document.getAnimations()
     for (const a of anims) a.currentTime = t * 1000
     // A frame that looks like the last one can reuse its picture.
-    const sig = anims.length ? String(t) : root.innerHTML + '|' + [...states.values()].map(s => `${s.o},${s.tx},${s.ty},${s.sc}`).join(';') + '|' + press
+    const sig = anims.length ? String(t) : canvas.innerHTML + '|' + [...states.values()].map(s => `${s.o},${s.tx},${s.ty},${s.sc}`).join(';') + '|' + press
     const same = sig === lastSig
     lastSig = sig
     return same

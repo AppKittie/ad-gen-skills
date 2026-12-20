@@ -1,13 +1,12 @@
 <p align="center">
-  <img src="docs/media/hero.gif" alt="Six generated video ads playing: a lock screen notification, a search, an AI chat, an iMessage thread, a watchlist and a note, each in a cartoon scene" width="100%">
+  <img src="docs/media/hero.gif" alt="Twelve generated video ads playing in a grid, each a different kind: a headline over a phone, a big number, a grid of apps with what they earn, a typed question and its answer, a route with seven stops, a question on green, a price poster, a letter, a newspaper column, a customer's quote, three question cards and a headline over two screens" width="100%">
 </p>
 
 <h1 align="center">Ad Gen Skills</h1>
 
 <p align="center">
-  <b>Claude Code makes your next 50 ads.</b><br>
-  Real market data in. Scroll-stopping phone-screen ads out: images <i>and</i> videos with motion and sound,<br>
-  ready for Meta, Instagram and TikTok.
+  <b>Claude Code finds the ads that keep running in your market, and remakes them for your app.</b><br>
+  Real ads in, your own ads out: images <i>and</i> videos, ready for Meta, Instagram and TikTok.
 </p>
 
 <p align="center">
@@ -19,39 +18,40 @@
 
 ---
 
-Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill researches what already wins in your niche
-with the [AppKittie MCP](https://www.appkittie.com), writes ten genuinely different ideas, and renders each one as a
-cartoon scene around a phone showing a screen people read every day: a notification landing, a friend's iMessage, a
-search being typed, an answer from an AI, your own app. Every ad comes as a **4:5 image**, a **9:16 image** and a
-**7–15 second video** where the screen plays out and lands on the number that matters, with UI sounds, translations,
-copy and a launch plan. When it's done, Claude opens one page in your browser with all of it.
+Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill looks up your rivals with the
+[AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, works out how
+each one is built, and rebuilds that structure with your own product, words, numbers and look. Every ad comes as a
+**4:5 image**, a **9:16 image** and a **7–15 second video** that builds up to it, with copy, translations and a
+launch plan. When it's done, Claude opens one page in your browser with all of it, each ad beside the ad it follows.
 
-No stock footage, no AI faces, no templates you've seen a thousand times. Every pixel is rendered locally from a
-small JSON spec, so it's exact, repeatable and yours.
+There are no templates. Every run starts from the ads that are running in your market that week, so two people
+using this skill don't end up with the same ad.
 
 <p align="center">
-  <img src="docs/media/stills.png" alt="The six example ads as 4:5 stills" width="100%">
+  <img src="docs/media/wall.png" alt="The twelve example ads as 4:5 stills, in three rows of four" width="100%">
 </p>
 
-<p align="center"><sub>Six ads Claude made with this skill for AppKittie itself, from live AppKittie data (17 Dec 2026, 132
-credits). Specs, research and every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
+<p align="center"><sub>Twelve ads Claude made with this skill for AppKittie itself (18 Dec 2026, 76 credits). Each
+follows an image ad another app has kept running for three to five months: Cronometer's, Pocket's, Sewpal's, Google
+Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
+every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
 
 ## Why it works
 
-The format follows ten rules from an operator who ran **589 Meta ads in 4 weeks**, and research on hundreds of
-long-running ads:
+An advertiser who keeps an ad running for months has tested it with their own money. Those ads are the best
+brief you can get, and they look different in every market. On 18 Dec 2026, AppKittie's index held Meta ads from
+non-game apps that had started 90 or more days earlier and were still being delivered:
 
-| Rule | What it means here |
+| What we saw | What ad-gen does with it |
 | --- | --- |
-| **Test ideas, not variations** | Same picture, new words is the same ad to Meta. Every ad here is its own idea with its own scene. |
-| **Show it, don't label it** | Arrows explaining a product took ROAS from 4.53 to 0.96. The phone shows the product doing its job instead. |
-| **Cartoon beats photoreal** | Illustrated ads scored 4.62 against 1.23 for photoreal AI people. 52 hand-drawn scenes are included. |
-| **Wrap it in a phone screen** | Lock screens, notes and input fields are things people already read. In 47 SaaS image ads studied, nobody used iMessage, Notes, a calculator or a search bar. |
-| **Translate, don't redesign** | Winners ran in 16 languages with only the headline changed. `--lang de` does exactly that. |
+| **60,970 image ads and 63,437 video ads** had lasted that long | It makes image ads first, and each one also plays as a video |
+| In **54 image ads from 26 apps**: price posters, a headline over a phone, a big number, a grid, a route, a letter, a newspaper column, question cards, a customer's quote | It reads how each one is built and follows that, instead of drawing one format for everyone |
+| **36 of the 54** were type, graphics and a picture of the product | Those it can rebuild exactly, with your screenshots and your numbers |
+| The other 18 were built on a photo of people or places | It uses your own photo if you have one, moves the structure onto type, or leaves it out and says so |
+| **19 of 20 video ads** showed a person on camera or filmed footage | It doesn't pretend to film: you get the image ads in motion, and a script for what is worth shooting |
 
-And for video: of **48 long-running video ads** studied frame by frame, none ran under 7 seconds, the good ones change
-something on screen within half a second and land their number by second three, and the longest runners had no end
-card. The motion engine bakes those timings in.
+Running long shows an ad was kept, not that it made a profit. So the skill ends with a test plan, built on ten
+rules from an operator who ran **589 Meta ads in 4 weeks**: one ad set per idea, seven days each, count your own sales.
 
 ## Install
 
@@ -86,30 +86,28 @@ claude mcp add --transport http appkittie https://mcp.appkittie.com/mcp \
 ```
 
 You need **Node 18+**, **ffmpeg** (`brew install ffmpeg`) and **Google Chrome** (or let `ad-gen doctor --install`
-download Chromium). macOS gives you SF Pro, the real iPhone font. Claude runs `ad-gen doctor` on first use and fixes
-what it can.
+download Chromium). Claude runs `ad-gen doctor` on first use and fixes what it can.
 
 ## Use it
 
 Type `/ad-gen` (`/ad-gen:ad-gen` when installed as a plugin) or just ask:
 
-> Make 10 Meta ads for https://apps.apple.com/app/id1234567890
+> Make 8 Meta ads for https://apps.apple.com/app/id1234567890
 
-> Turn assets/onboarding.mov into a Reels ad that says "Set up in 30 seconds"
+> Make ads like the ones my competitors keep running. My app is habitly.app, theirs are Streaks and Productive.
 
-> A03 is getting tired. Same idea, new scene.
+> Remake this ad for my product: https://www.facebook.com/ads/library/?id=1702584877552021
 
 > Translate wave 1 into German and Spanish.
 
-Claude works through six steps and shows you its work as it goes:
+Claude works through five steps and shows you its work as it goes:
 
 ```
-1 Brief      your product, offer, audience, brand (from the App Store via AppKittie)
-2 Research   competitors' ads that ran 60+ days, their videos frame by frame, hooks, reviews
-3 Ideas      15+ drafts, critiqued, the 10 strongest kept: one idea each, real numbers only
-4 Stills     a spec per ad, rendered, looked at, fixed
-5 Videos     beats per ad, checked frame by frame, rendered with UI sounds
-6 Show       one page, opened in your browser, with everything on it
+1 Brief        your product, offer, audience, brand, and pictures of the product
+2 References   your rivals' image ads that have run for months, downloaded and looked at
+3 Ads          how each reference is built, then your ad on that structure, compared with it
+4 Videos       each ad in motion, checked frame by frame, rendered with UI sounds
+5 Show         one page, opened in your browser, with everything on it
 ```
 
 ## The page you get
@@ -117,11 +115,12 @@ Claude works through six steps and shows you its work as it goes:
 Every job ends the same way: Claude builds `kit/index.html` and opens it.
 
 <p align="center">
-  <img src="docs/media/gallery.png" alt="The page the skill opens at the end: three ad cards, each a cartoon scene around a phone, with filters above and a link to the pre-launch checklist" width="100%">
+  <img src="docs/media/gallery.png" alt="The page the skill opens at the end: three ad cards, each with the long-running ad it follows named under it, filters above and a link to the pre-launch checklist" width="100%">
 </p>
 
 - **Every ad plays.** Its video runs once as you scroll to it. Click for a full-size viewer with sound, in 9:16 or
   4:5, video or image, with arrow keys to step through the set.
+- **Each ad names the ad it follows**: whose it is, how long it has run, how it is built, and a link to see it.
 - **Everything to launch.** The primary text, headline and URL to copy, every file a click away, and each
   translation behind a language chip.
 - **Why these ads.** What the research found, and a checklist of what only you can confirm before spending.
@@ -129,106 +128,98 @@ Every job ends the same way: Claude builds `kit/index.html` and opens it.
 
 It's a plain HTML file next to your images and videos. No server, no account: zip the `kit/` folder and send it.
 
-## 13 phone screens
+## What it takes from an ad, and what it never takes
 
-| | | |
-| --- | --- | --- |
-| **Lock screen**: news lands (a sale, a rival's move) | **iMessage**: someone asks, the phone answers | **Notes**: a plan, a shortlist with numbers |
-| **AI chat**: a prompt typed, an answer streamed | **Search**: the question people type, the answer card | **Mail**: inbox proof |
-| **Reminders**: habits, to-dos, things to stop doing | **Calculator**: math that persuades | **Watchlist**: a ranking, a comparison |
-| **Widgets**: the number you check every day | **Settings**: features as switches | **Your app**: a real screenshot, scrolling |
-| **Screen recording**: your app in motion, inside the cartoon phone | | |
+| It takes | It never takes |
+| --- | --- |
+| The skeleton: what sits where, and what is biggest | The picture, screenshot, photo or illustration |
+| What the headline does: asks, counts, offers, lists | The words |
+| What carries the proof: a screen, a number, a list | The logo, the colours, the style |
+
+Side by side, yours reads as the same kind of ad and as another company's. `ad-gen compare` puts them side by
+side so Claude checks exactly that.
 
 ## The engine
 
-Claude drives it, but it's a plain CLI you can run yourself from your ads folder:
+Claude writes each ad as a small HTML file, and a plain CLI renders it. You can run it yourself from your ads folder:
 
 ```bash
 # point this at wherever your agent installed the skill
 alias ad-gen="node ~/.claude/skills/ad-gen/scripts/ad-gen.mjs"
 ad-gen doctor               # check Node, Playwright, a browser, ffmpeg
 ad-gen new ads --example    # a folder with a finished example to learn from
-ad-gen scenes               # every scene and wallpaper, by name
+ad-gen shot <url> <file>    # a picture of a web page as a phone shows it
+ad-gen refs                 # the long-running ads you are following, on one sheet
 ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920
+ad-gen compare              # each ad beside the ad it follows
 ad-gen strip A01            # frames every 0.5 s, to review motion
 ad-gen video --jobs 4       # kit/video/{feed,story}/*.mp4, 30 fps H.264 + UI sounds
 ad-gen all --jobs 4 --open  # everything, every language, then the page opens in your browser
 ```
 
-An ad is one JSON file. This is the first example ad, with its motion:
+An ad is its own HTML. This is the first example ad, trimmed:
 
-```json
-{
-  "id": "A01",
-  "layout": "lock",
-  "scene": "kitchen-steam",
-  "theme": "light",
-  "headline": "Your rival just launched <em>65 new ads</em>",
-  "screen": {
-    "wallpaper": "wall-sunrise-sea",
-    "date": "Thursday, December 17",
-    "time": "7:42",
-    "notifications": [
-      {
-        "title": "AppKittie",
-        "text": "Imprint started <b>65 new Meta ads</b> in the last 7 days.",
-        "when": "now"
-      },
-      {
-        "title": "AppKittie",
-        "text": "Deepstash started <b>11 new Meta ads</b> in the last 7 days.",
-        "when": "2m ago"
-      }
-    ]
-  },
-  "video": {
-    "beats": [
-      { "do": "show", "sel": ".stack .note", "nth": -1, "fx": "drop", "at": 0.2 },
-      { "do": "show", "sel": ".stack .note", "nth": 0, "fx": "drop", "push": true, "at": 2 },
-      { "do": "pulse", "sel": ".stack .note", "nth": 0, "gap": 0.35, "amp": 0.035 }
-    ],
-    "hold": 3.6
-  }
-}
+```html
+<style>
+  .ad { background: #020908; color: #fff }
+  .col { height: 100%; display: flex; flex-direction: column; align-items: center;
+         text-align: center; padding: calc(64px + var(--safe-top)) 72px 0 }
+  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; font-weight: 800 }
+  h1 em { font-style: normal; color: #0dc784 }
+  .stage { margin-top: auto }
+</style>
+<div class="col">
+  <div class="name"><ad-mark w="64"> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
+  <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
+  <div class="go" data-in data-t="cta">Look up any app</div>
+  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light"
+            w="600" show=".56">
+</div>
 ```
 
-The video always ends on the still: every beat starts from the finished picture and works out what wasn't there yet,
-so motion can only reveal what the still shows. Beats include `type` (with real key presses and pop-up letters),
-`compose`, `show` (drop, pop, rise, push), `count` (units and all: 122K → 587K → 1.32M), `tap`, `check`, `toggle`,
-`draw`, `pulse`, `move` and `play` (for screen recordings). Sounds are synthesised from the beats, so there's nothing
-to license. Details in [motion.md](skills/ad-gen/references/motion.md).
+The engine adds what is hard to draw by hand: `<ad-phone>` (an iPhone around your screenshot, or one of thirteen
+native iOS screens drawn from data: a lock screen, iMessage, Notes, an AI chat, a search…), `<ad-browser>`,
+`<ad-mark>`. `data-t` marks the words a translation replaces, `data-fit` refits a longer translation, and `data-in`
+is the order things arrive in the video. `render` warns when words run off the canvas, are too small to read on a
+phone, or sit where Stories and Reels put their buttons. Details in
+[specs.md](skills/ad-gen/references/specs.md) and [motion.md](skills/ad-gen/references/motion.md).
 
 ## Honest by design
 
-- Every number on a screen comes from a dated, sourced facts file. Estimates say "est."
-- No invented users, reviews, quotes, results or testimonials.
-- Prices exactly as the store charges them.
+- Every number on an ad comes from a dated, sourced facts file. Estimates say "est."
+- No invented users, reviews, quotes, results or testimonials. No stock people, no AI people.
+- Prices exactly as the store charges them, and a deadline only when there is one.
+- Nothing of another advertiser's: the ads you follow are looked at, never copied, and never shipped with yours.
 - Running long shows an ad was kept, not that it was profitable. Count your own purchases; the page's results
   sheet tells you what to scale and what to kill.
 
 ## FAQ
 
-**Do I need AppKittie?** For the research step, yes: it's where the competitor ads, estimates and hooks come from.
-The engine itself runs without it if you bring your own numbers.
+**Do I need AppKittie?** For the reference step, yes: it's where your rivals' long-running ads, the estimates and
+the hooks come from. Without it you can still hand Claude ads you found yourself.
 
 **What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the example
-above used 132.
+above used 76.
 
-**Does it work outside the App Store?** Yes. SaaS, e-commerce, anything with a phone moment. App makers get the most
-out of the AppKittie data.
+**Isn't this copying?** It copies how an ad is built, the way a marketer studies what works: a headline over a
+phone, a big number beside the product. It never copies the ad: your picture, words, numbers and look are your own.
+
+**Does it make video ads with people?** No. Most long-running video ads are filmed, and a render can't replace a
+person talking. You get your image ads in motion, and a note on what is worth shooting.
+
+**Does it work outside the App Store?** Yes. For a product on the web, `ad-gen shot` takes its pictures. App makers
+get the most out of the AppKittie data.
 
 **Linux or Windows?** Linux works: every push here renders the example ads on Ubuntu. Screens use your system font
 there (install Inter for the closest look to SF Pro). Windows hasn't been tested yet.
 
-**Music?** It ships UI sounds only, which is what long-running screen ads use. Add music in Ads Manager if you
-want it.
-
-**Can I draw my own scenes?** Yes: flat SVG, one file, rules in [specs.md](skills/ad-gen/references/specs.md).
+**Music?** It ships UI sounds only. Add music in Ads Manager if you want it.
 
 ## Credits
 
-The ten rules come from joshiii999's post "How I run Meta ads: 589 ads in 4 weeks. The rules that survived". Built by
-[AppKittie](https://www.appkittie.com), the app intelligence platform for founders and growth teams.
+The testing rules come from joshiii999's post "How I run Meta ads: 589 ads in 4 weeks. The rules that survived".
+Built by [AppKittie](https://www.appkittie.com), the app intelligence platform for founders and growth teams.
 
 ## License
 

@@ -1,0 +1,32 @@
+<style>
+  .ad { background: #032a1f; color: #fff }
+  .col { height: 100%; display: flex; flex-direction: column; padding: calc(72px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  h1 { margin-left: -4px; font-size: 122px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
+  /* Three cards of one size, dealt in a loose pile: each lies a little over the one before it. The turns alternate
+     so that each overlap falls on a corner of the card below that has no words in it. */
+  .deck { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 44px 0 40px }
+  .slot { width: 760px; height: 278px; margin-left: var(--x) }
+  .slot + .slot { margin-top: -22px }
+  /* The turn is on the card, not on the slot that arrives in the video. Keep it at 3° or less: data-fit counts
+     lines from the turned box, and a steeper turn makes two lines count as three. */
+  .q { height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 44px 12px; border-radius: 36px; background: #0dc784; color: #03120c; box-shadow: 0 0 0 10px #032a1f; transform: rotate(var(--turn)) }
+  .q p { width: 100%; text-align: center; font-size: 78px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 800; text-wrap: balance }
+  /* The word each question turns on, cut out of the card. Its box is no taller than the line it sits in. */
+  .q b { display: inline-block; margin: 0 -2px -10px; padding: 0 18px 10px; border-radius: 18px; background: #032a1f; color: #0dc784; font-weight: inherit; line-height: .92 }
+  .foot { display: flex; align-items: center; justify-content: space-between }
+  .go { padding: 24px 54px; border-radius: 999px; background: #fff; color: #032a1f; font-size: 40px; font-weight: 700; letter-spacing: -0.01em }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 42px; font-weight: 600; letter-spacing: -0.02em }
+  [data-size=story] .col { padding-top: calc(28px + var(--safe-top)); padding-bottom: calc(28px + var(--safe-bottom)) }
+</style>
+<div class="col">
+  <h1 data-in data-t="headline" data-fit="2">How well do you<br>know your rival?</h1>
+  <div class="deck">
+    <div class="slot" data-in style="--x:0px;--turn:3deg"><div class="q"><p data-t="q1" data-fit="2">What does it <b>earn</b> in a month?</p></div></div>
+    <div class="slot" data-in style="--x:192px;--turn:-2.2deg"><div class="q"><p data-t="q2" data-fit="2">Which <b>ads</b> has it kept running?</p></div></div>
+    <div class="slot" data-in style="--x:72px;--turn:1.4deg"><div class="q"><p data-t="q3" data-fit="2">What does it <b>charge</b>?</p></div></div>
+  </div>
+  <div class="foot">
+    <div class="go" data-in data-t="cta">See the answers</div>
+    <div class="name"><ad-mark w="56"> appkittie</div>
+  </div>
+</div>

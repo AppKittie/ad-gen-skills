@@ -1,0 +1,31 @@
+{
+  "id": "A09",
+  "format": "Newspaper column",
+  "reference": "R09",
+  "headline": "Do not look up your rival's revenue before a meeting.",
+  "idea": "A warning that sells: one app page answers so much that it is hard to stop at one.",
+  "wave": 2,
+  "audience": "founders and growth marketers",
+  "facts": [
+    "F21 one page per app: revenue and download estimates, ads, creator videos, prices and chart ranks (appkittie.com/apps/cal-ai, 18 Dec 2026)"
+  ],
+  "copy": {
+    "primary_text": "One page per app: estimated revenue and downloads, the ads it runs, the creators posting about it, its prices and its chart ranks. Look up the app you compete with.",
+    "headline": "Look up your rival's numbers",
+    "description": "One page per app",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a09"
+  },
+  "translations": {
+    "de": {
+      "headline": "Schlag den Umsatz deiner Konkurrenz nicht vor einem Meeting nach.",
+      "column": "Du öffnest die Seite einer App, nur für eine Minute. Sie zeigt, was die App im Monat verdient, wie viele Leute sie herunterladen, welche Anzeigen sie schaltet und was sie kostet. Dann öffnest du die nächste.",
+      "cta": "App nachschlagen"
+    },
+    "es": {
+      "headline": "No busques los ingresos de tu rival antes de una reunión.",
+      "column": "Abrirás la página de una app solo un minuto. Muestra lo que gana la app al mes, cuánta gente la descarga, los anuncios que publica y lo que cobra. Luego abrirás otra.",
+      "cta": "Busca una"
+    }
+  }
+}

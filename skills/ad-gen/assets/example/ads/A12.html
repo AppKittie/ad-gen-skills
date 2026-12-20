@@ -1,0 +1,27 @@
+<style>
+  .ad { background: #fff; color: #06110d }
+  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px 0 }
+  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
+  h1 { margin: 36px 0 0 -5px; font-size: 140px; line-height: .95; letter-spacing: -0.05em; font-weight: 800 }
+  h1 em { font-style: normal; color: #069461 }
+  .sub { margin-top: 26px; max-width: 900px; font-size: 44px; line-height: 1.22; font-weight: 500; color: #4b5a54; text-wrap: balance }
+  .sub b { font-weight: 700; color: #06110d }
+  /* The two screens: the app's page in a browser that runs off the right edge, and its chart ranks on a phone in
+     front of it. At 1262 px wide the page's "Log in" stays whole at the canvas edge and everything the phone
+     covers ends behind it. The phone hangs from the bottom edge, so it is cut between two rows whatever the
+     words above it measure: under the United States row in 4:5, under the chart's first line in 9:16. */
+  .stage { position: relative; flex: 1; align-self: stretch; margin-top: 46px }
+  .stage .desktop { position: absolute; left: 0; top: 0 }
+  .stage .mobile { position: absolute; right: -24px; bottom: -458px }
+  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)) }
+  [data-size=story] .stage .mobile { bottom: -61px }
+</style>
+<div class="col">
+  <div class="name"><ad-mark w="64"> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="2">Every app.<br><em>One page.</em></h1>
+  <p class="sub" data-in data-t="sub" data-fit="2">Revenue, downloads, ranks, ads and prices for <b>4.5M+ apps</b>.</p>
+  <div class="stage">
+    <ad-browser class="desktop" data-in src="assets/cal-ai-desk.png" url="appkittie.com/apps/cal-ai" w="1262" h-story="700">
+    <ad-phone class="mobile" data-in src="assets/cal-ai-ranks.png" bar="light" bg="#020908" offset="80" frame="#d9d9de" w="460" w-story="440">
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<style>
+  .ad { background: #f8f8f8; color: #06110d }
+  /* The page stretches by its two gaps, 48 px each at least: one share of the spare room goes under the headline
+     and two go above the signature. */
+  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: calc(80px + var(--safe-top)) 72px calc(84px + var(--safe-bottom)) }
+  h1 { margin-left: -.04em; font-size: 236px; line-height: .9; font-weight: 900; letter-spacing: -0.04em; word-spacing: .08em }
+  /* Chrome does not know ui-monospace: Menlo, which every Mac has, is what it draws. */
+  .letter, .sign p { font-family: ui-monospace, Menlo, monospace }
+  /* A typewriter's letters are all one width: 35 of them fill a line at this size. */
+  .letter { margin: auto 0; font-size: 44px; line-height: 1.48; text-wrap: balance }
+  .letter p + p { margin-top: 1.05em }
+  .letter b { font-weight: 700; color: #069461 }
+  .sign { margin-top: auto }
+  .sign p { font-size: 36px; color: #4b5a54 }
+  .name { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
+</style>
+<div class="col">
+  <h1 data-in data-t="headline" data-fit="1">Our bad.</h1>
+  <div class="letter">
+    <p data-in data-t="p1">We thought you knew. You don't have to guess what an app makes.</p>
+    <p data-in data-t="p2"><b>appkittie</b> shows estimated revenue and downloads for 4.5M+&nbsp;apps, the ads they run and what they charge.</p>
+    <p data-in data-t="p3">Look one up before you build yours.</p>
+  </div>
+  <div class="sign">
+    <p data-in data-t="sign">The appkittie team</p>
+    <div class="name"><ad-mark w="64"> appkittie</div>
+  </div>
+</div>

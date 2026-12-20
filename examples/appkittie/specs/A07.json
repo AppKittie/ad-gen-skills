@@ -1,0 +1,37 @@
+{
+  "id": "A07",
+  "format": "Price poster",
+  "reference": "R07",
+  "headline": "$49 a month",
+  "idea": "One plan with everything in it, at its real yearly price. No deadline, because there is none.",
+  "wave": 1,
+  "audience": "people who already know appkittie (retargeting)",
+  "facts": [
+    "F20 $49 per month billed yearly, 38% less than monthly (appkittie.com/pricing, 18 Dec 2026)",
+    "F19 $79 per month billed monthly",
+    "F21 one plan, every feature"
+  ],
+  "copy": {
+    "primary_text": "One plan, every feature: revenue and download estimates, the ads apps run, creator videos, onboarding flows, keywords. $49 a month billed yearly, or $79 month to month.",
+    "headline": "$49 a month, billed yearly",
+    "description": "One plan, every feature",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a07"
+  },
+  "translations": {
+    "de": {
+      "plan": "Ein Tarif.",
+      "headline": "<b>$49</b> im Monat",
+      "save": "38 % günstiger<br>als monatlich",
+      "terms": "Jährlich abgerechnet.<br>Sonst $79 im Monat.",
+      "cta": "Tarif ansehen"
+    },
+    "es": {
+      "plan": "Un solo plan.",
+      "headline": "<b>$49</b> al mes",
+      "save": "38% menos que<br>el plan mensual",
+      "terms": "Facturación anual.<br>$79 mes a mes.",
+      "cta": "Ver el plan"
+    }
+  }
+}

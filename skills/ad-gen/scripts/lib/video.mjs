@@ -1,8 +1,8 @@
 // Videos: the phone screen plays out beat by beat and the video ends on the still. 30 fps H.264 + AAC.
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { spawn } from 'node:child_process'
-import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, headlineFor, sceneMotion, ensure } from './page.mjs'
-import { DEFAULT_BEATS } from './choreo.mjs'
+import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, wordsFor, isFree, adFile, sceneMotion, ensure } from './page.mjs'
+import { DEFAULT_BEATS, freeBeats } from './choreo.mjs'
 import { writeSoundtrack } from './sound.mjs'
 
 const FPS = 30
@@ -20,7 +20,7 @@ const STYLE = `<style>
 tr[style*="visibility: hidden"] > td { border-color: transparent }
 </style>`
 
-export const beatsFor = ad => ad.video?.beats ?? DEFAULT_BEATS[ad.layout](ad.screen)
+export const beatsFor = ad => ad.video?.beats ?? (isFree(ad) ? freeBeats(ad, readFileSync(adFile(ad), 'utf8')) : DEFAULT_BEATS[ad.layout](ad.screen))
 
 // Scene and wallpaper motion from the library or scenes/, then the ad's own motion/<id>.css.
 const motionCss = ad => {
@@ -54,10 +54,13 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
   const size = SIZES[sizeName]
   const page = await browser.newPage({ viewport: { width: 1080, height: size.H }, deviceScaleFactor: 1 })
   try {
-    const { lines } = await openAd(page, ad, sizeName, headlineFor(ad, lang), STYLE + motionCss(ad))
+    // in an ad written as HTML the phone-screen styles live under .screen, and so do these
+    const style = isFree(ad) ? STYLE.replace('<style>', '<style>.screen{').replace('</style>', '}</style>') : STYLE
+    const { lines } = await openAd(page, ad, sizeName, wordsFor(ad, lang), style + motionCss(ad), lang)
     if (lines > 2) console.warn(`${ad.id} ${sizeName}: headline runs to ${lines} lines`)
     await page.addScriptTag({ content: runtime })
-    const plan = await page.evaluate(([beats, hold]) => Motion.prepare(beats, { hold }), [beatsFor(ad), ad.video?.hold ?? 3])
+    // an ad written as HTML with no beats of its own is held until it is 7 s long
+    const plan = await page.evaluate(([beats, hold, min]) => Motion.prepare(beats, { hold, min }), [beatsFor(ad), ad.video?.hold ?? 3, isFree(ad) && !ad.video ? 7 : 0])
     // research: no long-running video ad we studied was under 7 s
     if (plan.duration < 7 || plan.duration > 15) console.warn(`${ad.id} ${sizeName}: ${plan.duration.toFixed(2)} s is outside 7-15 s`)
     const cdp = await page.context().newCDPSession(page)
@@ -131,7 +134,7 @@ export const videos = async (ids, { size, lang, jobs = 1, mute, mode } = {}) => 
     const worker = async () => {
       while (next < tasks.length) {
         const { ad, sizeName } = tasks[next++]
-        if (lang && !headlineFor(ad, lang)) { console.warn(`${ad.id}: no ${lang} headline in translations`); continue }
+        if (lang && !wordsFor(ad, lang)) { console.warn(`${ad.id}: no ${lang} in translations`); continue }
         try {
           console.log(`${ad.id} ${sizeName} ✓ ${await renderOne(browser, ad, sizeName, { lang, mute, mode })}`)
         } catch (e) {

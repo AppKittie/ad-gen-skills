@@ -1,18 +1,18 @@
 # Contributing
 
-Scenes, phone screens, motion beats and fixes are all welcome. Open an issue first for anything big.
+Tags, phone screens, motion beats and fixes are all welcome. Open an issue first for anything big.
 
 ## Layout of the repo
 
 ```
 skills/ad-gen/SKILL.md              the skill: what Claude reads first
-skills/ad-gen/references/           loaded on demand: playbook, research, concepts, specs, motion, launch
+skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch
 skills/ad-gen/scripts/ad-gen.mjs    the CLI
-skills/ad-gen/scripts/lib/          page.mjs (the ad page), layouts.mjs (phone screens), parts.mjs (phone, hand),
+skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts.mjs (phone screens), parts.mjs (phone, hand),
                                     kit.css, motion-runtime.js (beats, in the page), choreo.mjs (default motion),
                                     sound.mjs (synthesised UI sounds), video.mjs, stills.mjs, setup.mjs,
                                     gallery.mjs (kit/index.html, the page the user opens at the end)
-skills/ad-gen/assets/scenes/        the scene library (SVG + optional motion CSS), wallpapers/
+skills/ad-gen/assets/scenes/        the cartoon phone style's scenes (SVG + optional motion CSS), wallpapers/
 skills/ad-gen/assets/example/       what `ad-gen new --example` copies
 examples/appkittie/                 the example project behind the README
 .claude-plugin/, .mcp.json          the Claude Code plugin and its MCP server
@@ -28,17 +28,24 @@ cd /tmp/ads && node ~/path/to/ad-gen-skills/skills/ad-gen/scripts/ad-gen.mjs all
 
 Look at the page it opens, the PNGs and the strips (`ad-gen strip <id>`), not just the exit code.
 
+## Add a tag
+
+A tag (`<ad-phone>`, `<ad-browser>`, `<ad-mark>`) stands for something that is hard to draw by hand in an ad's HTML.
+Add its markup in `page.mjs` (`freeHtml` swaps tags for markup), its styles in the shared part of `kit.css`, and a
+row in the tags table of [specs.md](skills/ad-gen/references/specs.md). Keep the list short: an ad's layout is its
+author's, and a tag that lays things out becomes a template.
+
 ## Add a scene
 
-A flat cartoon SVG, `viewBox="0 0 1080 1920"`, following the bands and palette in
-[specs.md](skills/ad-gen/references/specs.md): calm behind the headline (y 330–580), details at the phone's corners,
-no text, logos or arrows, under ~15 KB. Name it after what it shows. Motion goes in a `.css` file with the same name,
-on classes you add in the SVG (`m-steam`). Check it with `ad-gen scenes` and in an ad.
+A flat cartoon SVG for the cartoon phone style, `viewBox="0 0 1080 1920"`, following the bands in
+[scenes.md](skills/ad-gen/references/scenes.md): calm behind the headline (y 330–580), details at the phone's
+corners, no text, logos or arrows, under ~15 KB. Name it after what it shows. Motion goes in a `.css` file with the
+same name, on classes you add in the SVG (`m-steam`). Check it with `ad-gen scenes` and in an ad.
 
 ## Add a phone screen
 
-1. A function in `layouts.mjs` that takes the spec's `screen` and returns 393×852 pt HTML, plus its styles in
-   `kit.css`. Copy the real iOS screen: spacing, type sizes, colours.
+1. A function in `layouts.mjs` that takes the screen's fields and returns 393×852 pt HTML, plus its styles in the
+   last part of `kit.css` (inside the phone screen). Copy the real iOS screen: spacing, type sizes, colours.
 2. A default motion in `choreo.mjs`.
 3. Its fields in the layouts table of `specs.md` and its selectors in `motion.md`.
 
@@ -52,4 +59,5 @@ is always the still. Document it in the beats table in `motion.md`.
 
 - CI renders the example on a clean Ubuntu runner (stills, videos, gallery).
 - `claude plugin validate .` passes.
-- No invented numbers in examples: every figure on a screen has a source and date.
+- No invented numbers in examples: every figure on an ad has a source and date.
+- Nothing of another advertiser's in the repo: reference pictures stay in `research/ads/`, which git ignores.

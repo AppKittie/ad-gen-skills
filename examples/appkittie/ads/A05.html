@@ -1,0 +1,42 @@
+<style>
+  .ad { background: #f8f8f8; color: #06110d }
+  .col { height: 100%; display: flex; flex-direction: column; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  h1 { font-size: 100px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
+  .sub { margin-top: 16px; font-size: 38px; line-height: 1.25; font-weight: 500; color: #4b5a54 }
+  .sub b { font-weight: 700; color: #06110d }
+  .route { position: relative; flex: 1; margin-top: 24px }
+  .route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+  .route path { fill: none; stroke: #069461; stroke-width: 16; stroke-linecap: round; vector-effect: non-scaling-stroke }
+  .stop { position: absolute; left: var(--x); top: calc(var(--y) - 50px); height: 100px; display: flex; align-items: center; gap: 44px }
+  .stop::before { content: ''; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 8px solid #069461; background: #fff }
+  .k { font-size: 32px; line-height: 1.2; font-weight: 600; color: #4b5a54 }
+  .v { margin-top: 4px; font-size: 32px; line-height: 1; font-weight: 500; white-space: nowrap }
+  .v b { margin-right: 4px; font-size: 56px; font-weight: 800; letter-spacing: -0.035em }
+  .v b ~ b { margin-left: 4px }
+  .note { position: absolute; left: 0; top: calc(var(--y) - 50px); width: 252px; height: 100px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 30px; line-height: 1.2; font-weight: 600; color: #069461 }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 32px }
+  .go { position: relative; z-index: 1; min-width: 0; height: 100px; display: flex; align-items: center; padding: 0 48px; border-radius: 999px; background: #069461; color: #fff; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em }
+  .go span { display: block }
+  .name { flex: none; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
+  [data-size=story] .col { padding-top: calc(20px + var(--safe-top)); padding-bottom: calc(20px + var(--safe-bottom)) }
+</style>
+<div class="col">
+  <h1 data-in data-t="headline" data-fit="2">One app.<br>Seven answers.</h1>
+  <p class="sub" data-in data-t="sub">What appkittie shows for <b>Cal AI</b></p>
+  <div class="route">
+    <svg viewBox="0 0 952 840" preserveAspectRatio="none" aria-hidden="true"><path d="M336 48C336 131.1 186 83.6 186 166.7S336 202.3 336 285.3S186 320.9 186 404S336 439.6 336 522.7S186 558.3 186 641.3S336 676.9 336 760S186 795.6 186 878.7"/></svg>
+    <p class="note" data-in style="--y:5.714%"><span data-t="note1">On the App Store,<br>18 Dec 2026</span></p>
+    <div class="stop" data-in style="--x:318px;--y:5.714%"><div><p class="k" data-t="k1">Revenue</p><p class="v" data-t="v1"><b>$2.0M</b> a month (est.)</p></div></div>
+    <div class="stop" data-in style="--x:168px;--y:19.841%"><div><p class="k" data-t="k2">Downloads</p><p class="v" data-t="v2"><b>310.0K</b> a month (est.)</p></div></div>
+    <div class="stop" data-in style="--x:318px;--y:33.968%"><div><p class="k" data-t="k3">Rating</p><p class="v" data-t="v3"><b>4.8</b> from 379.8K ratings</p></div></div>
+    <div class="stop" data-in style="--x:168px;--y:48.095%"><div><p class="k" data-t="k4">Chart rank</p><p class="v" data-t="v4"><b>#10</b> in US Health &amp; Fitness, top grossing</p></div></div>
+    <div class="stop" data-in style="--x:318px;--y:62.222%"><div><p class="k" data-t="k5">Meta ads</p><p class="v" data-t="v5"><b>974</b> tracked</p></div></div>
+    <p class="note" data-in style="--y:62.222%"><span data-t="note2">All on<br>one page</span></p>
+    <div class="stop" data-in style="--x:168px;--y:76.349%"><div><p class="k" data-t="k6">Creator videos</p><p class="v" data-t="v6"><b>112</b> tracked</p></div></div>
+    <div class="stop" data-in style="--x:318px;--y:90.476%"><div><p class="k" data-t="k7">Yearly plans</p><p class="v" data-t="v7"><b>$19.99</b> and <b>$29.99</b></p></div></div>
+  </div>
+  <div class="foot">
+    <div class="go" data-in><span data-t="cta" data-fit="1">Now look up your rival</span></div>
+    <div class="name" data-in><ad-mark w="52"> appkittie</div>
+  </div>
+</div>

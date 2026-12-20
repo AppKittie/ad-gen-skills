@@ -2,6 +2,20 @@
 // Each returns the beats for motion-runtime.js; the selectors are the layout's own classes (layouts.mjs).
 const nth = i => `:nth-child(${i + 1})`
 
+// Default motion for an ad written as HTML: the first block is there from the first frame, the others arrive one
+// after another (those marked data-in, else the canvas's own children), a number marked data-count counts up as
+// its block lands, then the first native screen plays its own motion.
+export const freeBeats = (ad, html) => {
+  const blocks = (html.match(/\bdata-in\b/g) ?? []).length
+  const arrived = 0.3 + Math.max(blocks - 1, 2) * 0.45
+  const key = html.match(/<ad-phone\b[^>]*\bscreen=["']([^"']+)/)?.[1]
+  const native = key ? ad.screens?.[key] : null
+  return [
+    { do: 'arrive', scope: 'page', sel: blocks ? '[data-in]' : '.ad > *', fx: 'rise', at: 0.3, stagger: 0.45, dur: 0.45 },
+    ...(native ? DEFAULT_BEATS[native.layout](native).map(b => (b.at === undefined ? b : { ...b, at: b.at + arrived })) : []),
+  ]
+}
+
 export const DEFAULT_BEATS = {
   // Notifications land newest on top, pushing the older ones down: the first alone until ~2 s, then 0.7 s apart.
   lock: s => [

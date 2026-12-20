@@ -1,0 +1,31 @@
+<style>
+  .ad { background: #020908; color: #fff }
+  .col { height: 100%; display: flex; flex-direction: column; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  .bubble { position: relative; z-index: 1; align-self: flex-end; max-width: 860px; padding: 34px 46px 40px; border-radius: 52px 52px 14px 52px; background: #0dc784; color: #03120c }
+  .bubble p { font-size: 76px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700 }
+  .card { flex: 1; display: flex; flex-direction: column; margin: -40px 72px 0 0; padding: 84px 44px 28px; border: 2px solid #1f2b27; border-radius: 44px; background: #101716 }
+  .label { font-size: 32px; font-weight: 500; color: #9fb3aa }
+  .rows { flex: 1; display: flex; flex-direction: column; margin-top: 12px }
+  .row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 2px solid #1f2b27 }
+  .row span { font-size: 56px; font-weight: 600; letter-spacing: -0.025em }
+  .row b { font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.045em }
+  .src { margin-top: 20px; font-size: 26px; color: #9fb3aa }
+  h1 { margin-top: 44px; font-size: 120px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
+  h1 em { font-style: normal; color: #0dc784 }
+  .name { align-self: flex-end; margin-top: 40px; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
+  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom)) }
+</style>
+<div class="col">
+  <div class="bubble" data-in><p data-t="question" data-fit="2">How much do the big<br>calorie apps make?</p></div>
+  <div class="card">
+    <p class="label" data-in data-t="label">Estimated App Store revenue a month</p>
+    <div class="rows">
+      <div class="row" data-in><span data-t="app1">MyFitnessPal</span><b data-count data-t="rev1">$10.0M</b></div>
+      <div class="row" data-in><span data-t="app2">Cal AI</span><b data-count data-t="rev2">$2.0M</b></div>
+      <div class="row" data-in><span data-t="app3">Noom</span><b data-count data-t="rev3">$620.0K</b></div>
+    </div>
+    <p class="src" data-in data-fine data-t="source">appkittie, 18 Dec 2026</p>
+  </div>
+  <h1 data-in data-t="headline" data-fit="2">Ask <em>your AI</em><br>about any app</h1>
+  <div class="name" data-in><ad-mark w="52"> appkittie</div>
+</div>

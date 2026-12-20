@@ -1,52 +1,33 @@
 {
   "id": "A01",
-  "layout": "lock",
-  "scene": "kitchen-steam",
-  "theme": "light",
-  "headline": "Your rival just launched <em>65 new ads</em>",
-  "handY": {"feed": 1390},
-  "hand": {"skin": "#f6cfae", "shade": "#dba383", "sleeve": "#2f9e6e"},
-  "screen": {
-    "wallpaper": "wall-sunrise-sea",
-    "date": "Thursday, December 17",
-    "time": "7:42",
-    "notifications": [
-      {
-        "title": "AppKittie",
-        "when": "now",
-        "text": "Imprint started <b>65 new Meta ads</b> in the last 7 days.",
-        "icon": "<span class='mark img' style='width:38px;height:38px;border-radius:9px;position:relative;overflow:visible'><img src='assets/icon.png' alt='' style='border-radius:9px'><i style='position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:5px;background:linear-gradient(#45a8ff,#1271f0);box-shadow:0 0 0 1.5px #f4f4f6;display:grid;place-items:center'><svg viewBox='0 0 14 10' style='width:11px;height:8px'><rect x='.6' y='.6' width='12.8' height='8.8' rx='1.4' fill='#fff'/><path d='M1 1.2 7 5.6l6-4.4' stroke='#1271f0' stroke-width='1.2' fill='none' stroke-linejoin='round'/></svg></i></span>"
-      },
-      {
-        "title": "AppKittie",
-        "when": "2m ago",
-        "text": "Deepstash started <b>11 new Meta ads</b> in the last 7 days.",
-        "icon": "<span class='mark img' style='width:38px;height:38px;border-radius:9px;position:relative;overflow:visible'><img src='assets/icon.png' alt='' style='border-radius:9px'><i style='position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:5px;background:linear-gradient(#45a8ff,#1271f0);box-shadow:0 0 0 1.5px #f4f4f6;display:grid;place-items:center'><svg viewBox='0 0 14 10' style='width:11px;height:8px'><rect x='.6' y='.6' width='12.8' height='8.8' rx='1.4' fill='#fff'/><path d='M1 1.2 7 5.6l6-4.4' stroke='#1271f0' stroke-width='1.2' fill='none' stroke-linejoin='round'/></svg></i></span>"
-      }
-    ],
-    "top": 236
-  },
-  "video": {
-    "beats": [
-      {"do": "show", "sel": ".stack .note", "nth": -1, "fx": "drop", "at": 0.2},
-      {"do": "show", "sel": ".stack .note", "nth": 0, "fx": "drop", "push": true, "at": 2.0},
-      {"do": "pulse", "sel": ".stack .note", "nth": 0, "gap": 0.35, "amp": 0.035}
-    ],
-    "hold": 3.6
-  },
-  "idea": "A rival's move lands on your lock screen: AppKittie emails you when a competitor starts new ads.",
+  "format": "Headline over a phone",
+  "reference": "R01",
+  "headline": "How much does that app make?",
+  "idea": "The question every founder asks about a hit app, answered on the real page for it.",
   "wave": 1,
-  "audience": "founders tracking rivals",
+  "audience": "indie founders",
   "facts": [
-    "Imprint: 65 Meta ads started 11-17 Dec 2026 (AppKittie ad index, 17 Dec 2026)",
-    "Deepstash: 11 Meta ads started 11-17 Dec 2026 (AppKittie ad index, 17 Dec 2026)"
+    "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)",
+    "F02 Cal AI: est. 310.0K App Store downloads a month (18 Dec 2026)",
+    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "Imprint started 65 new Meta ads in the 7 days to 17 Dec 2026. Deepstash started 11 (AppKittie ad index). Add your competitors to AppKittie and get an email when they launch ads, change prices or ship an update.",
-    "headline": "Know when rivals launch new ads",
-    "description": "Meta, TikTok and Google ads",
+    "primary_text": "Cal AI makes an estimated $2.0M a month on the App Store (appkittie estimate, 30 days to 18 Dec 2026). Look up the app you are up against: revenue and download estimates for 4.5M+ iOS and Android apps.",
+    "headline": "How much does that app make?",
+    "description": "Estimates for 4.5M+ apps",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a01"
   },
-  "translations": {"de": "Dein Konkurrent startete gerade <em>65 neue Anzeigen</em>", "es": "Tu competidor acaba de lanzar <em>65 anuncios nuevos</em>"}
+  "translations": {
+    "de": {
+      "headline": "Wie viel verdient <em>diese App</em>?",
+      "sub": "Umsatz- und Download-Schätzungen für über 4,5 Mio. Apps.",
+      "cta": "App nachschlagen"
+    },
+    "es": {
+      "headline": "¿Cuánto gana <em>esa app</em>?",
+      "sub": "Estimaciones de ingresos y descargas de más de 4,5 millones de apps.",
+      "cta": "Busca cualquier app"
+    }
+  }
 }
