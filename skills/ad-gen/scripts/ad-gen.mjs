@@ -5,7 +5,10 @@ Run from your ads folder:  node <skill>/scripts/ad-gen.mjs <command>
 
   doctor [--install]                 check Node, Playwright, a browser and ffmpeg; installs what it safely can
   new [dir] [--example]              start an ads folder (default ./ads); --example copies a finished example
-  shot <url> <file> [--desk] [--scroll 300]       a screenshot of a web page as a phone (or a desktop) shows it
+  shot <url> <file> [--desk] [--scroll 300] [--width 1440] [--hide ".cookie-banner"]
+                                     a screenshot of a web page as a phone (or a desktop) shows it
+  record <url> <file.mp4> [--desk] [--steps "scroll 900 2; click \"text=Pricing\"; wait 1"] [--width] [--hide]
+                                     a smooth screen recording of a live web page, to play in a video ad
   refs                               out/references.png: the long-running ads in research/references.json
   render [ids] [--size feed|story] [--lang xx]       stills: kit/feed/<id>.png (1080x1350), kit/story/<id>.png (1080x1920)
   compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows
@@ -55,9 +58,22 @@ switch (cmd) {
     const { shot } = await import('./lib/stills.mjs')
     const scroll = +(flag('--scroll') ?? 0)
     const desk = !!flag('--desk', false)
+    const width = flag('--width')
+    const hide = flag('--hide')
     const [url, file] = ids()
     if (!url || !file) throw new Error('shot needs a link and a file, e.g. ad-gen shot https://yoursite.com assets/home.png')
-    console.log(await shot(url, file, { desk, scroll }))
+    console.log(await shot(url, file, { desk, scroll, width: width && +width, hide }))
+    break
+  }
+  case 'record': {
+    const { record } = await import('./lib/video.mjs')
+    const desk = !!flag('--desk', false)
+    const steps = flag('--steps') ?? 'wait 1; scroll 900 2.5; wait 1'
+    const width = flag('--width')
+    const hide = flag('--hide')
+    const [url, file] = ids()
+    if (!url || !file?.endsWith('.mp4')) throw new Error('record needs a link and an .mp4 file, e.g. ad-gen record https://yoursite.com assets/demo.mp4')
+    console.log(await record(url, file, { desk, steps, width: width && +width, hide }))
     break
   }
   case 'refs': {

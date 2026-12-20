@@ -84,10 +84,14 @@ curl -sL "<src>" -o research/ads/<ad_doc_id>/media.mp4
 ffmpeg -v error -y -i research/ads/<ad_doc_id>/media.mp4 -vf "fps=2,scale=200:-2,tile=8x2" -frames:v 1 research/ads/<ad_doc_id>/first-8s.png
 ```
 
-Most of them are filmed: a person talking to the camera, footage, or a screen demo with a face in the corner. You
-cannot film. Take from them the opening words, what is on screen at frame 0 and by 3 seconds, and the length. When
-a filmed format is clearly what lasts in the niche, write the user a short shooting script in `handover.json`
-instead of pretending a render can replace it.
+Many of them are filmed: a person talking to the camera, footage, or a screen demo with a face in the corner. You
+cannot film. Take from every one the opening words, what is on screen at frame 0 and by 3 seconds, the cuts and the
+length. The ones that are not filmed (familiar screens cut together, a list that builds and then cuts to the
+product, screen recordings under subtitles, an animated still) you can follow as video ads: keep them in
+`references.json` like the images (`media` and `file` point at the .mp4; `refs`, `compare` and the page show a sheet
+of its frames). For a screen demo with a face, the user can film the face and the ad puts it in (`<ad-clip sound>`);
+when a filmed format is clearly what lasts and the user will not film, write them a short shooting script in
+`handover.json` instead of pretending a render can replace it.
 
 ## 4. Hooks people already watch
 

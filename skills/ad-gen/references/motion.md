@@ -1,11 +1,15 @@
-# Motion: turning a still into a video
+# Motion: videos
 
-`ad-gen video <id>` turns the same ad into `kit/video/feed/<id>.mp4` and `kit/video/story/<id>.mp4` (30 fps,
-H.264, AAC, UI sounds). The ad builds up and **the last frame is the still**: every beat starts from the finished
-ad and works out what was not there yet, so a video can only reveal what the still shows.
+`ad-gen video <id>` turns an ad into `kit/video/feed/<id>.mp4` and `kit/video/story/<id>.mp4` (30 fps, H.264,
+AAC, UI sounds). Two kinds:
 
-These videos are the image ads in motion. They do not replace the filmed ads that last in most markets (a person
-talking, a screen demo with a face): research.md says what to do about those.
+- **An image ad in motion** (most ads): the ad builds up and **the last frame is the still**. Every beat starts
+  from the finished ad and works out what was not there yet, so the video can only reveal what the still shows.
+- **A video ad** (Video ads, below): several scenes cut one after another, real screen recordings of the product,
+  the user's own clip with its sound. The still is one of its scenes.
+
+Neither replaces a person talking to the camera. When that is what lasts in the market, the user films it and the
+ad puts the clip in (`<ad-clip>`), or research.md's shooting script goes in the handover.
 
 Look before calling it done: `ad-gen strip <id>` writes `out/strip-<id>-<size>.png`, a sheet of frames every
 0.5 s (`--every 0.25` for detail), and `ad-gen still <id> 2.4` writes one full-size frame at 2.4 s. You cannot
@@ -49,6 +53,58 @@ An ad written as HTML moves by itself from three marks in its markup:
 The video is held until it is 7 s long. Keep `data-in` off anything with a CSS `transform` of its own (a rotated
 badge): put it on a plain wrapper, because motion drives the element's transform while it arrives.
 
+## Video ads
+
+Not every video ad that lasts is filmed. In SaaS video ads still running after 90+ days on Meta (20 Dec 2026):
+Semrush (123 days) cuts through familiar screens a second each (a search, a DM, an AI chat answering, the product,
+an end card); ClickUp (94 days) builds a crossed-out list, then cuts to the product; monday.com (221 days) runs
+screen recordings of the product under subtitles; Ramp (302 days) is an image ad in motion. Each of those
+structures can be made without a camera.
+
+**Scenes.** Children of the ad marked `data-scene` fill the canvas one at a time, in order, with a hard cut:
+
+```html
+<section data-scene="2.6"> … a phone typing a search … </section>
+<section data-scene="4.2" data-still> … the answer … </section>
+<section data-scene> … the end card … </section>
+```
+
+`data-scene="2.6"` is the scene's length in seconds; left empty, it lasts until its motion ends plus 1.2 s. The last
+scene runs until its motion ends, then the hold. Each scene moves by itself (its `data-in` blocks arrive from its
+cut, its native screens play, its videos play from the cut, `start="0.5"` later). The still (the PNGs, and the
+image ad) is the scene marked `data-still`, else the last; `render` checks every scene. Keep a scene to one thing
+and 1–5 s; reach the product by about 7 s; 10–15 s in all.
+
+**Real screen recordings.** `ad-gen record <url> assets/demo.mp4 --steps "wait 1; scroll 600 2.4; wait 1.5"`
+records the live site frame by frame, so it is smooth: as a phone shows it, or `--desk` as a laptop browser does.
+Steps, separated by `;`: `wait 1.5`, `scroll 900 2` (points over seconds), `type "#search" "tally"`,
+`press Enter`, `click "text=Pricing"`, `goto <url>`. Then use the file as any picture: `<ad-phone
+src="assets/demo.mp4" bar="dark" bg="#fff">`, `<ad-browser src="assets/demo-desk.mp4">`, or full-bleed
+`<ad-clip src="assets/demo.mp4" w="1080" h="1350" h-story="1920">`. `from="2" to="6"` trims it; the still shows
+its last frame, so end the recording on the proof. Record only the user's own product, and open a frame sheet of
+it (`ffmpeg -i assets/demo.mp4 -vf "fps=2,scale=160:-2,tile=12x1" sheet.png`) before using it.
+
+**The user's own clip.** `<ad-clip src="assets/me.mp4" w="380" h="380" sound class="face">` crops a clip the
+user filmed (themselves talking, their team, their footage) into its box; style the box (`.face { border-radius:
+50% }`) and place it over the product, as the screen demos with a face in the corner do. `sound` mixes its audio
+into the video where it plays. Never a person the user did not film.
+
+**Subtitles.** One element whose text changes: write the last line in the HTML (the still shows it) and the
+earlier ones as `swap` beats, which show their text until their time:
+
+```json
+"video": { "beats": [
+  { "do": "play", "scope": "page", "sel": "[data-clip=\"0\"]", "at": 0 },
+  { "do": "swap", "scope": "page", "sel": ".sub p", "html": "Open any product's page", "at": 1.6 },
+  { "do": "swap", "scope": "page", "sel": ".sub p", "html": "Its visits, last month", "at": 3.6 }
+], "hold": 2.5 }
+```
+
+**Writing the beats of a scene ad yourself.** `{"do": "scenes", "at": 0, "list": [[…], […]]}` holds one list of
+beats per scene, each timed from its cut. A beat inside a native screen names it: `"screen": "ask"` for
+`<ad-phone screen="ask">`. A video plays with `{"do": "play", "scope": "page", "sel": "[data-clip=\"0\"]"}`
+(videos are numbered from 0 in page order). A scene's own blocks are `[data-sn="1"] [data-in]` (scenes from 0).
+
 ## Beats (`"video": {"beats": [...], "hold": 3}` in the spec)
 
 Write beats when an ad deserves more than that. Your list replaces the default entirely. `hold` is how long the
@@ -58,7 +114,8 @@ Timing, on every beat: `at` (seconds from the start), or `gap` (seconds after th
 negative overlaps), or `with: true` (starts with the previous beat). `stagger` spaces several matched elements.
 `sel` is a CSS selector inside the phone screen; add `"scope": "page"` to reach the ad's own blocks (`.go`, `h1`,
 `[data-in]`). `nth` picks one match (negative counts from the end), `skip: 1` leaves the first match out, and
-`order: "reverse"` runs the matches last to first. A selector that matches nothing
+`order: "reverse"` runs the matches last to first. `screen: "ask"` works inside `<ad-phone screen="ask">` when the ad
+has more than one phone. A selector that matches nothing
 stops the render with an error naming it. An `at` below 0 means the element is already there at frame 0.
 
 | `do` | What it does | Options |
@@ -73,7 +130,8 @@ stops the render with an error naming it. An `at` below 0 means the element is a
 | `draw` | A chart draws left to right. | `dur`, `ease` |
 | `pulse` | The element swells once to pull the eye; works on inline text (`<b>`, `<mark>`), which swells into the spaces beside it, so keep it small there. | `amp` (0.08, inline 0.04), `origin`, `stagger` |
 | `move` | The element starts `x`/`y` points away and glides into place: a list scrolling, a screenshot panning. | `x`, `y`, `dur`, `ease`, `stagger` |
-| `play` | The `recording` layout's video plays frame by frame, then rests on its last frame. | `at`, `speed` |
+| `play` | A video plays frame by frame, then rests on its last frame: the `recording` layout's, or one in a tag (`"scope": "page", "sel": "[data-clip=\"0\"]"`). | `at`, `speed` |
+| `scenes` | Shows the ad's `data-scene` sections one after another (Video ads). | `list` (beats per scene), `read`, `min` |
 | `class` | A class the still has is absent until the beat (`before: false`), or one it lacks is present until then (`before: true`). | `name`, `before` (a mail arriving unread: `{"do": "class", "sel": ".m .ud", "nth": 0, "name": "read", "before": false}`) |
 | `swap` | Shows `html` until the beat starts, then the still's content. Swaps on one element stack (a counter can step 1, 2, 3). Rewrites the element's HTML, so never type or count inside it. Only for UI that is not data. | `html`, `fx: "fade"` |
 | `wake` | The screen lights up from black. Never at frame 0. | `dur` |
@@ -135,4 +193,7 @@ lengths that divide the video length loop cleanly on Reels. Never animate anythi
 8. Story: the key number lands above y 1500 (Reels' caption and button cover the bottom ~400 px; TikTok's also
    cover the right edge).
 9. Scene motion is subtle and never behind the headline.
-10. The last frame is the still (scene motion aside: a snowflake may be elsewhere).
+10. The last frame is the still (scene motion aside: a snowflake may be elsewhere), except in a video ad, whose
+    still is its `data-still` scene.
+11. A video ad: something readable from frame 0, a cut no later than every 5 s, the product on screen by ~7 s, every
+    scene's words read before the cut (strip it with `--every 0.25` around the cuts).

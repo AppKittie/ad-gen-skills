@@ -1,6 +1,6 @@
 # From a long-running ad to yours
 
-An ad that an app has kept paying for over months has already been tested with real money. A remake keeps what
+An ad that an advertiser has kept paying for over months has already been tested with real money. A remake keeps what
 that test found, the structure, and replaces everything else with the user's own product, words, numbers and look.
 
 ## What you take, and what you never take
@@ -24,7 +24,7 @@ two sentences of your own:
 - **The canvas**: dark or light, flat colour, photo or illustration.
 - **The blocks** in order, and roughly how much height each takes.
 - **The headline's job**: a question, a number, an offer, a claim, a list, a story in the first person.
-- **The proof**: an app screen, a number, a review, a list, a before and after, a photo of a person.
+- **The proof**: a product screen, a number, a review, a list, a before and after, a photo of a person.
 - **The ask**: a button, a line of text, nothing.
 - **How much is said**: count the words. Yours says no more (specs.md has the limits).
 - **Its shape does not matter.** A reference may be square or 9:16: take the order and the share of each part,
@@ -41,7 +41,8 @@ can rebuild honestly:
 
 | The reference is built on | Rebuild it with |
 | --- | --- |
-| An app screen in a phone | The user's own screen in `<ad-phone>` |
+| A product screen in a phone, a browser or a laptop | The user's own screen (store screenshots, `ad-gen shot`) in `<ad-phone>` or `<ad-browser>` |
+| A video: screens cut together, a screen demo, subtitles over the product | Scenes and the user's own recordings (`ad-gen record`); motion.md, Video ads |
 | A number | A real number from `facts.csv`, with its date |
 | An offer (60% off, last chance) | The user's real offer, and a deadline only if there is one. No offer: skip it |
 | A review or testimonial | A real review the user is allowed to quote. Ask first. None: skip it |

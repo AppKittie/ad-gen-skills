@@ -4,7 +4,7 @@
 import { writeFileSync, readFileSync, existsSync, copyFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { extname } from 'node:path'
-import { kit, project, brand, fileUrl, loadSpecs, headlineFor, references, ensure } from './page.mjs'
+import { kit, project, brand, fileUrl, loadSpecs, headlineFor, references, refStill, isVideo, ensure } from './page.mjs'
 import { mark } from './parts.mjs'
 
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -58,9 +58,12 @@ export const gallery = ({ open = false } = {}) => {
   const follows = a => {
     const r = refs[a.reference]
     if (!r) return null
-    const local = r.file && existsSync(project + r.file) ? `refs/${r.id}${extname(r.file)}` : ''
-    if (local) copyFileSync(project + r.file, ensure(kit + 'refs/') + `${r.id}${extname(r.file)}`)
-    return { ...r, picture: local || r.media || '' }
+    // a video reference shows as a sheet of its frames
+    const still = refStill(r)
+    const local = still ? `refs/${r.id}${extname(still)}` : ''
+    if (local) copyFileSync(still, ensure(kit + 'refs/') + `${r.id}${extname(still)}`)
+    const media = isVideo(r.media) ? '' : r.media
+    return { ...r, media, picture: local || media || '' }
   }
   const rows = ads.map(a => ({
     id: a.id, wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? `${refs[a.reference].app}, ${refs[a.reference].running_days} days` : '', image_headline: plain(a.headline),
@@ -170,7 +173,7 @@ input[type=number]{width:88px;border:1px solid var(--line);border-radius:8px;pad
 <nav><strong>${mark(32)}${e(brand.name)} ads</strong><a href="#ads">Ads</a>${found.length ? '<a href="#research">Research</a>' : ''}<a href="#plan">Launch plan</a><a href="#results">Results</a>${rows.length ? '<a href="copy.csv" download target="_blank">copy.csv ↓</a>' : ''}</nav>
 <main>
 <header><h1>${ads.length === 1 ? '1 ad' : `${ads.length} ads, <em>each a different idea</em>`}</h1>
-<p>${Object.keys(refs).length ? `${ads.length === 1 ? 'It follows an ad' : 'Each one follows an ad'} that has kept running in this market, rebuilt with your own product, words and numbers. ` : ''}${ads.length === 1 ? 'It' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video that builds up to the image. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}</p>
+<p>${Object.keys(refs).length ? `${ads.length === 1 ? 'It follows an ad' : 'Each one follows an ad'} that has kept running in this market, rebuilt with your own product, words and numbers. ` : ''}${ads.length === 1 ? 'It' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}</p>
 <p class="made">${[count(images, 'image'), ...(videos ? [count(videos, 'video')] : []), ...(rendered.length > 1 ? [`${rendered.length} languages (${rendered.map(l => l.toUpperCase()).join(', ')})`] : [])].map(t => `<b>${t}</b>`).join(' · ')}. The files are next to this page, in ${folders.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
 </header>
 

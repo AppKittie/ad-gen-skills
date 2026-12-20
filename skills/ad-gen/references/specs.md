@@ -15,7 +15,7 @@ ads/
   brand.json                name, domain, colour, icon
   ads/A01.html              the picture: one file per ad
   specs/A01.json            the ad it follows, its idea, copy, translations, motion
-  assets/                   app icon, screenshots, screen recordings, the user's own photos and fonts
+  assets/                   icon or logo, screenshots, screen recordings, the user's own photos and fonts
   research/                 BRIEF.md, facts.csv, references.json, ads/<id>/ (the ads you looked at)
   handover.json             what the page says besides the ads: research findings, what the user must check
   kit/                      what you hand over: index.html (the page the user opens), feed/, story/, video/, lang/, copy.csv
@@ -35,8 +35,8 @@ ads/
 }
 ```
 
-`icon` is the app icon (a square PNG; AppKittie's `get_app_detail` returns its URL, download it into `assets/`).
-`iconShape: "round"` for a round logo. `color` reaches every ad as `var(--brand)`. `breakEven` (what a customer is
+`icon` is the app icon or the site's logo mark (a square PNG: `get_app_detail` returns an app's icon URL; for a site,
+its `icon-512.png` or `apple-touch-icon.png`). `iconShape: "round"` for a round logo. `color` reaches every ad as `var(--brand)`. `breakEven` (what a customer is
 worth to you) pre-fills the page's results sheet. Take the look from the product itself: its icon, its store
 screenshots, its site. An ad should look like it came from that company.
 
@@ -81,8 +81,8 @@ The file is a `<style>` and some markup. The engine puts it inside `<div class="
 - **9:16 is taller but has no more room for words**: 1,270 px between the bands against 4:5's 1,350. The extra
   height is for the picture and the background. Make the picture bigger there, not the type.
 - Class names are yours, except the ones the engine styles: `ad`, `canvas`, `phone`, `phone-box`, `phone-edge`,
-  `screen`, `screen-clip`, `island`, `statusbar`, `mark` and `browser`. In your CSS you may still address what a
-  tag becomes (`.phone-box`, `.browser`), to place it.
+  `screen`, `screen-clip`, `island`, `statusbar`, `mark`, `browser` and `clip`. In your CSS you may still address
+  what a tag becomes (`.phone-box`, `.browser`, `.clip`), to place it.
 - A path is a path in the ads folder: `<img src="assets/team.jpg">`, `url(assets/paper.png)`.
 
 ### Tags for what is hard to draw
@@ -91,7 +91,9 @@ The file is a `<style>` and some markup. The engine puts it inside `<div class="
 | --- | --- |
 | `<ad-phone src="assets/home.png" w="560">` | An iPhone showing a picture. `w` is its width in px; it is 2.1 times as tall. `show=".6"` cuts it off below 60% of its height, as when it rises from the bottom edge. The screen is 393×852 pt and the picture is shown 393 pt wide from its top; `offset="120"` scrolls it 120 pt. `bar="light"` (white icons) or `"dark"` with `bg="#000"` draws a status bar, filled with `bg`, above a picture that has none, such as a web page. `frame="#d9d9de"` changes the colour of the phone's thin inner rim. |
 | `<ad-phone screen="alert" w="560">` | An iPhone showing a native iOS screen drawn from data: `screens.alert` in the spec (see Native screens). |
-| `<ad-browser src="assets/site.png" w="920" url="habitly.app/pricing" h="520">` | A browser window around a screenshot of a site, `w` px wide. The page is shown from its top; `h` cuts it at 520 px of canvas (the 56 px bar comes on top). To show a lower part, take the screenshot with `ad-gen shot --desk --scroll`. |
+| `<ad-phone src="assets/demo.mp4" bar="dark" bg="#fff">` | A video plays in the phone (in the browser too: `<ad-browser src="….mp4">`). `from="2" to="6"` trims it, `start="1"` starts it a second after its scene does; the still shows its last frame. `ad-gen record` makes one from a live site (motion.md, Video ads). `clock="9:41"` sets a drawn status bar's time. |
+| `<ad-clip src="assets/me.mp4" w="380" h="380" sound>` | A video of the user's own (them talking, their footage), cropped to fill the box; style and place it with a class (`.face { border-radius: 50% }`). `sound` mixes its audio into the video. |
+| `<ad-browser src="assets/site.png" w="920" url="habitly.app/pricing" h="520">` | A browser window around a screenshot of a site, `w` px wide. The page is shown from its top; `h` cuts it at 520 px of canvas (the 56 px bar comes on top). `offset="300"` scrolls the picture up 300 px; `zoom="1.4" left="260"` shows it 1.4 times bigger from 260 px in (to leave a sidebar out). Its colours are CSS variables on its class: `--bar`, `--dots`, `--url`, `--url-ink`, `--shadow` (`.shop { --bar: #eff4ff; --dots: #bfd1ff }`). |
 | `<ad-mark w="96">` | The brand's icon. |
 
 An attribute ending in `-story` replaces its namesake in 9:16: `w="600" w-story="720"`. `class`, `id` and `data-*`
@@ -103,18 +105,21 @@ on a tag carry over to what it becomes.
 | --- | --- |
 | `data-t="headline"` | This text changes with the language. The spec's `translations.de.headline` replaces it in `--lang de`. Name the main words `headline`: the page and copy.csv show each language's `headline`. Give a name to every other piece of text a translator would change; names and figures that stay the same need none. A translation replaces everything inside the element, so repeat its `<b>`, `<em>` and `<br>` in each language and keep tags like `<ad-mark>` outside it. `render --lang` warns when a name has no translation. |
 | `data-fit="2"` | At most two lines. If the text runs longer (a translation usually does), the type steps down, 2 px at a time and to 60% at most, until it fits. It never goes under 24 px. It counts lines, so the element needs a width that makes it wrap (a `max-width`, or a column; `white-space: nowrap` never shrinks), one type size throughout, no padding of its own, and no rotation on it or around it (a turned box measures taller). `render` says when the text still does not fit. |
-| `data-in` | In the video this block arrives, in the order of the HTML (not of the layout). The first one is on screen from the first frame, and so is everything without the mark: leave the brand unmarked and make the headline the first. Keep it off an element with a CSS `transform` of its own (put it on a plain wrapper). |
+| `data-in` | In the video this block arrives, in the order of the HTML (not of the layout). The first one is on screen from the first frame, and so is everything without the mark: leave the brand unmarked and make the headline the first. Put it on the card, not on the card's rows: an unmarked card stays on screen, empty, while its rows arrive. Keep it off an element with a CSS `transform` of its own (put it on a plain wrapper). |
 | `data-count` | In the video this number counts up to its value as the block it sits in arrives. |
 | `data-fine` | Small print: allowed under 24 px (a source line, a legal line). |
 | `data-bleed` | Text that runs off the canvas on purpose (a giant cropped numeral). |
 | `data-over` | Text that sits on top of a phone or a browser on purpose (a badge on the product). |
+| `data-scene="3"` | On a child of the ad: a scene of a video ad. Scenes fill the canvas one at a time and cut after their seconds (motion.md, Video ads). |
+| `data-still` | On a scene: the one the still shows (else the last). |
 
 ### What `render` tells you
 
-It warns when words run off the canvas or are cut off, when they run into a phone or a browser, when text is
-under 24 px, when words sit in a 9:16 band the apps cover, when an image did not load, and when a translation is
-missing or names nothing. Fix every warning, or mark the text `data-fine`, `data-bleed` or `data-over` on purpose.
-It cannot see ugliness: open the PNGs.
+It warns when words run off the canvas or are cut off, come closer than 48 px to its sides or run into a phone or
+a browser, when text is under 24 px, when words sit in a 9:16 band the apps cover, when an image did not load, and
+when a translation is missing or names nothing; in a video ad it checks every scene. Fix every warning, or mark the
+text `data-fine`, `data-bleed` or `data-over` on purpose. It cannot see ugliness, or text that overflows its own
+card: open the PNGs.
 
 ## Type and layout that survive a phone
 
@@ -183,11 +188,14 @@ The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas
   AppKittie's `search_onboarding_screens` holds real screens of many apps. Best of all, ask the user for raw
   screenshots or a screen recording.
 - **A product on the web.** `ad-gen shot https://habitly.app/pricing assets/pricing.png --scroll 300` takes the
-  page as a phone shows it (add `--desk` for a browser-size picture); `--scroll` is how far down. Show it in
-  `<ad-phone bar="dark" bg="#fff">` or `<ad-browser>`.
-- **The app in motion.** A recording is a native screen: `"screens": {"demo": {"layout": "recording", "src":
-  "assets/demo.mov", "from": 2, "to": 9}}` and `<ad-phone screen="demo">`. The image shows its last frame; the
-  video plays it.
+  page as a phone shows it (add `--desk` for a browser-size picture, `--width 1440` for a wider one); `--scroll` is
+  how far down, `--hide ".cookie-banner"` keeps something out. Show it in `<ad-phone bar="dark" bg="#fff">` or
+  `<ad-browser>`. Read every picture before using it: a page can say what the ad must not (a word the offer
+  rules out, a blurred figure).
+- **The product in motion.** A screen recording plays in `<ad-phone src="assets/demo.mov" from="2" to="9">` or
+  `<ad-browser src="…">`; the image shows its last frame and the video plays it. For a product on the web,
+  `ad-gen record <url> assets/demo.mp4 --steps "wait 1; scroll 600 2.4; wait 1.5"` records the live site
+  smoothly (`--desk` for a browser).
 - **Photos.** Only the user's own, from `assets/`. No stock people, no AI people.
 - **Never a competitor's picture**, logo, screenshot or character. A reference gives you a structure, nothing else.
 

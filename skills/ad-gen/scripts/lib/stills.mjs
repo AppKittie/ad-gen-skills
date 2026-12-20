@@ -1,7 +1,7 @@
 // Still images (4:5 feed, 9:16 story), the sheets to review them by, and screenshots of a web product.
 import { readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { SIZES, kit, out, project, skill, fileUrl, launch, openAd, loadSpecs, wordsFor, references, ensure } from './page.mjs'
+import { SIZES, kit, out, project, skill, fileUrl, launch, openAd, loadSpecs, wordsFor, references, refStill, ensure } from './page.mjs'
 
 // Text on the screen that the thumb or a front prop paints over. Runs in the page: the hand's shapes are made
 // hit-testable, then each line of text is probed at its ends and middle.
@@ -32,6 +32,7 @@ const report = (where, warn) => {
   for (const s of warn.words) console.warn(`${where}: translation: ${s}`)
   for (const s of warn.fit) console.warn(`${where}: "${s.replace(/ \((\d+ lines at \d+ px)\)$/, '" still does not fit: $1')}, the smallest data-fit goes (shorten it or give it more room)`)
   for (const s of warn.off) console.warn(`${where}: "${s}" runs off the canvas or is cut off`)
+  for (const s of warn.edge ?? []) console.warn(`${where}: "${s}" is closer than 48 px to the canvas's side (keep 64 px, or mark it data-bleed)`)
   for (const s of warn.over) console.warn(`${where}: "${s}" runs into a phone or a browser (move it, or mark it data-over)`)
   for (const s of warn.small) console.warn(`${where}: "${s}" is too small to read on a phone (24 px at least, or mark it data-fine)`)
   for (const s of warn.zone) console.warn(`${where}: "${s}" sits where Stories and Reels put their buttons (pad with --safe-top and --safe-bottom)`)
@@ -100,8 +101,8 @@ const grid = (file, items, W, H, cols = 6, fit = 'cover') =>
     ${items.map(([src, cap]) => `<figure><img src="${address(src)}"><figcaption>${cap}</figcaption></figure>`).join('')}`,
   )
 
-// A reference's picture: the copy saved in the project, else where AppKittie hosts it.
-export const refPicture = r => (r.file && existsSync(project + r.file) ? project + r.file : r.media)
+// A reference's picture: the copy saved in the project (a video as a sheet of its frames), else where AppKittie hosts it.
+export const refPicture = r => refStill(r) ?? r.media
 
 // The long-running ads this set follows, each with its id, to choose from and to look back at.
 export const refs = async () => {
@@ -127,18 +128,23 @@ export const compare = async ids => {
   )
 }
 
-// A screenshot of a web page as a phone shows it (393x852 pt) or a desktop browser (1280x800), for the ads of a
-// product that lives on the web. scroll: the points scrolled down before the picture is taken.
-export const shot = async (url, file, { desk = false, scroll = 0 } = {}) => {
+// A screenshot of a web page as a phone shows it (393x852 pt) or a desktop browser (1280x800, or `width` wide), for
+// the ads of a product that lives on the web. scroll: the points scrolled down first; hide: a CSS selector for what
+// stays out of the picture (a cookie banner, a sidebar).
+export const webPage = async (browser, { desk = false, scale, width = 1280 } = {}) => {
+  const context = await browser.newContext(
+    desk
+      ? { viewport: { width, height: Math.round(width * 0.625) }, deviceScaleFactor: scale ?? 2 }
+      : { viewport: { width: 393, height: 852 }, deviceScaleFactor: scale ?? 3, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' },
+  )
+  return context.newPage()
+}
+export const shot = async (url, file, { desk = false, scroll = 0, width, hide } = {}) => {
   const browser = await launch()
   try {
-    const context = await browser.newContext(
-      desk
-        ? { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }
-        : { viewport: { width: 393, height: 852 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' },
-    )
-    const page = await context.newPage()
+    const page = await webPage(browser, { desk, width })
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 })
+    if (hide) await page.addStyleTag({ content: `${hide} { display: none !important }` })
     await page.evaluate(y => window.scrollTo(0, y), scroll)
     await page.waitForTimeout(800)
     ensure(dirname(file))

@@ -1,7 +1,9 @@
 // Videos: the phone screen plays out beat by beat and the video ends on the still. 30 fps H.264 + AAC.
-import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
-import { spawn } from 'node:child_process'
-import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, wordsFor, isFree, adFile, sceneMotion, ensure } from './page.mjs'
+import { readFileSync, writeFileSync, existsSync, rmSync, renameSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { spawn, execFileSync } from 'node:child_process'
+import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, wordsFor, isFree, adFile, sceneMotion, ensure, inProject } from './page.mjs'
+import { webPage } from './stills.mjs'
 import { DEFAULT_BEATS, freeBeats } from './choreo.mjs'
 import { writeSoundtrack } from './sound.mjs'
 
@@ -34,7 +36,8 @@ const encoder = (file, audio) => {
     '-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
     ...(audio ? ['-i', audio] : []),
     '-map', '0:v', ...(audio ? ['-map', '1:a'] : []),
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    // H.264 wants even sides; a recorded page can come out odd
+    '-vf', 'crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-profile:v', 'high', '-level:v', '4.1', '-g', String(FPS * 2),
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     ...(audio ? ['-c:a', 'aac', '-b:a', '128k'] : []),
@@ -48,6 +51,19 @@ const encoder = (file, audio) => {
   return { stdin: p.stdin, done }
 }
 const write = (stream, buf) => new Promise(res => (stream.write(buf) ? res() : stream.once('drain', res)))
+
+// The sound of every video marked sound (your voice in <ad-clip sound>), laid over the UI sounds where it plays.
+const mixClips = (wav, clips) => {
+  const heard = clips.filter(c => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', inProject(c.src)]).toString().trim())
+  for (const c of clips) if (!heard.includes(c)) console.warn(`${c.src} has no sound to mix`)
+  if (!heard.length) return
+  const inputs = heard.flatMap(c => ['-ss', String(c.from), '-t', String(c.seconds), '-i', inProject(c.src)])
+  const lay = heard.map((c, i) => `[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=mono,adelay=${Math.round(c.t * 1000)}:all=1[c${i}]`)
+  const graph = `${lay.join(';')};[0:a]${heard.map((_, i) => `[c${i}]`).join('')}amix=inputs=${heard.length + 1}:duration=first:normalize=0[a]`
+  const mixed = wav.replace(/\.wav$/, '-mixed.wav')
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, ...inputs, '-filter_complex', graph, '-map', '[a]', '-ar', '48000', '-ac', '1', mixed])
+  renameSync(mixed, wav)
+}
 
 // mode: 'mp4' (default) | { strip: every } | { still: t }
 const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) => {
@@ -99,12 +115,15 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
       await sp.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0))
       await sp.screenshot({ path: `${out}strip-${tag}.png`, fullPage: true })
       await sp.close()
-      return `${out}strip-${tag}.png  (${plan.duration.toFixed(2)} s, ${plan.events.length} sounds)`
+      return `${out}strip-${tag}.png  (${plan.duration.toFixed(2)} s, ${plan.events.filter(e => e.kind !== 'clip').length} sounds)`
     }
 
     const dir = ensure(lang ? `${kit}lang/${lang}/video/${sizeName}/` : `${kit}video/${sizeName}/`)
     const wav = mute ? null : `${out}${tag}.wav`
-    if (wav) writeSoundtrack(wav, plan.events, plan.duration)
+    if (wav) {
+      writeSoundtrack(wav, plan.events.filter(e => e.kind !== 'clip'), plan.duration)
+      mixClips(wav, plan.events.filter(e => e.kind === 'clip'))
+    }
     const enc = encoder(`${dir}${ad.id}.mp4`, wav)
     const frames = Math.round(plan.duration * FPS)
     let last = null
@@ -117,7 +136,7 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
     enc.stdin.end()
     await enc.done
     if (wav) rmSync(wav)
-    return `${dir}${ad.id}.mp4  ${plan.duration.toFixed(2)} s, ${drawn}/${frames} frames drawn, ${plan.events.length} sounds`
+    return `${dir}${ad.id}.mp4  ${plan.duration.toFixed(2)} s, ${drawn}/${frames} frames drawn, ${plan.events.filter(e => e.kind !== 'clip').length} sounds`
   } finally {
     await page.close()
   }
@@ -148,4 +167,89 @@ export const videos = async (ids, { size, lang, jobs = 1, mute, mode } = {}) => 
     await browser.close()
   }
   return failed
+}
+
+// A screen recording of a live web page for a video ad, made frame by frame, so it plays smoothly whatever the
+// machine: the page as a phone shows it (or a desktop browser with desk), driven by steps separated by ";":
+//   wait 1.5                 hold for 1.5 s
+//   scroll 900 2             scroll down 900 points over 2 s (negative: up)
+//   type "#search" "tally"   tap the field and type, 13 characters a second
+//   press Enter              press a key
+//   click "text=Tally Forms" tap or click, then wait for the page to settle
+//   goto https://…           open another page
+export const record = async (url, file, { desk = false, steps = '', width, hide } = {}) => {
+  const plan = steps.split(';').map(s => s.trim()).filter(Boolean).map(s => (s.match(/"[^"]*"|\S+/g) ?? []).map(w => w.replace(/^"|"$/g, '')))
+  const browser = await launch()
+  // sharp enough for a phone or a browser filling the ad's width
+  const page = await webPage(browser, { desk, width, scale: desk ? 1.5 : 3 })
+  ensure(dirname(inProject(file)))
+  const enc = encoder(inProject(file), null)
+  let frames = 0
+  let last = null
+  const shot = async () => (last = await page.screenshot({ type: 'png' }))
+  const hold = async seconds => {
+    for (let i = 0; i < Math.round(seconds * FPS); i++, frames++) await write(enc.stdin, last ?? (await shot()))
+  }
+  const settled = () => page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+  try {
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 })
+    const keepOut = () => hide && page.addStyleTag({ content: `${hide} { display: none !important }` })
+    await keepOut()
+    await page.evaluate(() => (document.documentElement.style.scrollBehavior = 'auto'))
+    await page.waitForTimeout(600)
+    await shot()
+    for (const [verb, a, b] of plan) {
+      if (verb === 'wait') {
+        await shot()
+        await hold(+a || 1)
+      } else if (verb === 'scroll') {
+        const from = await page.evaluate(() => scrollY)
+        const n = Math.max(1, Math.round((+b || 1.5) * FPS))
+        for (let i = 1; i <= n; i++, frames++) {
+          const p = i / n
+          const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2
+          await page.evaluate(y => scrollTo(0, y), from + (+a || 0) * e)
+          await write(enc.stdin, await shot())
+        }
+      } else if (verb === 'type') {
+        await page.click(a)
+        await shot()
+        await hold(0.3)
+        let owed = 0
+        for (const ch of b ?? '') {
+          await page.keyboard.type(ch)
+          await shot()
+          owed += FPS / 13
+          await hold(Math.floor(owed) / FPS)
+          owed -= Math.floor(owed)
+        }
+      } else if (verb === 'press') {
+        await page.keyboard.press(a)
+        await settled()
+        await page.waitForTimeout(300)
+        await shot()
+        await hold(0.3)
+      } else if (verb === 'click') {
+        await page.click(a)
+        await settled()
+        await keepOut()
+        await page.waitForTimeout(400)
+        await page.evaluate(() => (document.documentElement.style.scrollBehavior = 'auto'))
+        await shot()
+        await hold(0.3)
+      } else if (verb === 'goto') {
+        await page.goto(a, { waitUntil: 'networkidle', timeout: 60000 })
+        await keepOut()
+        await page.waitForTimeout(400)
+        await shot()
+        await hold(0.3)
+      } else throw new Error(`record: unknown step "${verb}" (wait, scroll, type, press, click, goto)`)
+    }
+    await hold(0.5)
+  } finally {
+    enc.stdin.end()
+    await enc.done.catch(() => {})
+    await browser.close()
+  }
+  return `${file}  ${(frames / FPS).toFixed(1)} s`
 }

@@ -22,7 +22,9 @@ Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill 
 [AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, works out how
 each one is built, and rebuilds that structure with your own product, words, numbers and look. Every ad comes as a
 **4:5 image**, a **9:16 image** and a **7–15 second video** that builds up to it, with copy, translations and a
-launch plan. When it's done, Claude opens one page in your browser with all of it, each ad beside the ad it follows.
+launch plan. Where the long-running videos in your market aren't filmed, it also makes **video ads**: familiar
+screens cut together, a recording of your live product under subtitles, a clip you filmed yourself with its sound.
+When it's done, Claude opens one page in your browser with all of it, each ad beside the ad it follows.
 
 There are no templates. Every run starts from the ads that are running in your market that week, so two people
 using this skill don't end up with the same ad.
@@ -48,7 +50,7 @@ non-game apps that had started 90 or more days earlier and were still being deli
 | In **54 image ads from 26 apps**: price posters, a headline over a phone, a big number, a grid, a route, a letter, a newspaper column, question cards, a customer's quote | It reads how each one is built and follows that, instead of drawing one format for everyone |
 | **36 of the 54** were type, graphics and a picture of the product | Those it can rebuild exactly, with your screenshots and your numbers |
 | The other 18 were built on a photo of people or places | It uses your own photo if you have one, moves the structure onto type, or leaves it out and says so |
-| **19 of 20 video ads** showed a person on camera or filmed footage | It doesn't pretend to film: you get the image ads in motion, and a script for what is worth shooting |
+| **19 of 20 video ads** showed a person on camera or filmed footage | It doesn't pretend to film: you get the image ads in motion, video ads made of your real screens and recordings, a slot for a clip you film, and a script for what is worth shooting |
 
 Running long shows an ad was kept, not that it made a profit. So the skill ends with a test plan, built on ten
 rules from an operator who ran **589 Meta ads in 4 weeks**: one ad set per idea, seven days each, count your own sales.
@@ -149,6 +151,7 @@ alias ad-gen="node ~/.claude/skills/ad-gen/scripts/ad-gen.mjs"
 ad-gen doctor               # check Node, Playwright, a browser, ffmpeg
 ad-gen new ads --example    # a folder with a finished example to learn from
 ad-gen shot <url> <file>    # a picture of a web page as a phone shows it
+ad-gen record <url> <f.mp4> # a smooth recording of your live site, for video ads
 ad-gen refs                 # the long-running ads you are following, on one sheet
 ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920
 ad-gen compare              # each ad beside the ad it follows
@@ -178,10 +181,11 @@ An ad is its own HTML. This is the first example ad, trimmed:
 </div>
 ```
 
-The engine adds what is hard to draw by hand: `<ad-phone>` (an iPhone around your screenshot, or one of thirteen
-native iOS screens drawn from data: a lock screen, iMessage, Notes, an AI chat, a search…), `<ad-browser>`,
-`<ad-mark>`. `data-t` marks the words a translation replaces, `data-fit` refits a longer translation, and `data-in`
-is the order things arrive in the video. `render` warns when words run off the canvas, are too small to read on a
+The engine adds what is hard to draw by hand: `<ad-phone>` (an iPhone around your screenshot or recording, or one
+of thirteen native iOS screens drawn from data: a lock screen, iMessage, Notes, an AI chat, a search…),
+`<ad-browser>`, `<ad-clip>` (a video you filmed, with its sound) and `<ad-mark>`. `data-t` marks the words a
+translation replaces, `data-fit` refits a longer translation, `data-in` is the order things arrive in the video, and
+`<section data-scene>` turns an ad into a video ad of several scenes. `render` warns when words run off the canvas, are too small to read on a
 phone, or sit where Stories and Reels put their buttons. Details in
 [specs.md](skills/ad-gen/references/specs.md) and [motion.md](skills/ad-gen/references/motion.md).
 

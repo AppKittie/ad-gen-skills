@@ -34,7 +34,8 @@ Below, `ad-gen <command>` is short for that.
 ```bash
 ad-gen doctor               # checks Node, Playwright, a browser, ffmpeg; installs playwright-core into the skill once
 ad-gen new ads              # starts the folder (add --example for a finished example to learn from)
-ad-gen shot <url> <file>    # a picture of a web page as a phone shows it (--desk, --scroll 300)
+ad-gen shot <url> <file>    # a picture of a web page as a phone shows it (--desk, --scroll 300, --hide ".x")
+ad-gen record <url> <f.mp4> # a smooth recording of the live site for a video ad (--desk, --steps "scroll 600 2")
 ad-gen refs                 # out/references.png: the long-running ads you are following
 ad-gen render [ids]         # kit/feed/<id>.png 1080×1350, kit/story/<id>.png 1080×1920, with warnings
 ad-gen compare [ids]        # out/compare.png: each ad beside the ad it follows
@@ -59,7 +60,7 @@ Get, from the user or the AppKittie MCP (`get_app_detail` takes an App Store/Pla
 - countries and language; budget if they know it;
 - the brand: name, domain, colour, icon;
 - pictures of the product: the store screenshots, raw screenshots or a screen recording if the user has them, their
-  own photos. For a product on the web, `ad-gen shot` takes them.
+  own photos. For a product on the web, `ad-gen shot` takes them and `ad-gen record` records it in use.
 
 Run `ad-gen new ads` (or work in their existing folder), write `brand.json`, fill `assets/`. Ask only for what
 blocks you.
@@ -88,8 +89,15 @@ pass a picky designer.
 
 Each image also plays as a video: its blocks arrive one after another, numbers count up, a native screen plays out.
 That works with no extra code (`data-in` and `data-count` in the HTML); write `"video": {"beats": [...]}` when an
-ad deserves more. Check with `ad-gen strip <id>` (open both sizes): something on screen at frame 0, the claim
-settled by 3 s, 7–15 s long. Then `ad-gen video --jobs 4`.
+ad deserves more.
+
+Add two or three **video ads** when the long-running videos you looked at are not all filmed: a run of familiar
+screens cut together, a list that builds and then cuts to the product, the product's screen recording under
+subtitles. Write them as scenes (`<section data-scene>`), with recordings of the real product (`ad-gen record`)
+and, if the user films themselves, their clip with its sound (`<ad-clip sound>`). motion.md, Video ads, has how.
+
+Check with `ad-gen strip <id>` (open both sizes): something on screen at frame 0, the claim settled by 3 s, 7–15 s
+long, every scene read before its cut. Then `ad-gen video --jobs 4`.
 
 ### 5. Package and show (references/launch.md)
 

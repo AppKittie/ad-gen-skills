@@ -73,7 +73,7 @@ const STARTER = {
   <ad-mark w="96">
   <h1 data-in data-t="headline" data-fit="3">Replace this with one idea</h1>
   <p class="sub" data-in data-t="sub">One line of proof, with a real number.</p>
-  <div class="go" data-in data-t="cta">Get the app</div>
+  <div class="go" data-in data-t="cta">See how it works</div>
 </div>
 `,
   spec: {
