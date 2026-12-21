@@ -6,17 +6,50 @@
 
 <p align="center">
   <b>Claude Code finds the ads that keep running in your market, and remakes them for your app.</b><br>
-  Real ads in, your own ads out: images <i>and</i> videos, in the languages you sell in, ready for Meta, Instagram and TikTok.
+  Real ads in, your own ads out: images <i>and</i> videos for Meta, Instagram and TikTok, App Store screenshot sets
+  for <a href="#apple-search-ads">Apple Search Ads</a>, in the languages you sell in.
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/appkittie-ad-gen"><img src="https://img.shields.io/npm/v/appkittie-ad-gen?color=069461&label=npx%20appkittie-ad-gen" alt="npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-069461" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Claude%20Code-skill-d97757" alt="Claude Code skill">
-  <img src="https://img.shields.io/badge/Agent%20Skills-compatible-0b1220" alt="Agent Skills compatible">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/Agent%20Skills-Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20Copilot-0b1220" alt="Works with Agent Skills agents">
   <a href="https://www.appkittie.com"><img src="https://img.shields.io/badge/data-AppKittie%20MCP-069461" alt="AppKittie MCP"></a>
 </p>
 
+<p align="center">
+  <a href="#meta-instagram-and-tiktok-ads">Meta ads</a> ·
+  <a href="#apple-search-ads">Apple Search Ads</a> ·
+  <a href="#your-ads-in-other-languages">Languages</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#the-engine">Engine</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+
 ---
+
+```bash
+npx appkittie-ad-gen
+```
+
+One line installs the skill for Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode and Windsurf, gets its
+engine ready and connects the [AppKittie MCP](https://www.appkittie.com) to Claude Code. In Claude Code you can add it
+as a plugin instead:
+
+```
+/plugin marketplace add AppKittie/ad-gen-skills
+/plugin install ad-gen@ad-gen-skills
+```
+
+Then ask:
+
+> Make 8 Meta ads for https://apps.apple.com/app/id1234567890
+
+> Make Apple Search Ads for https://apps.apple.com/app/id1234567890
+
+## Meta, Instagram and TikTok ads
 
 Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill looks up your rivals with the
 [AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, works out how
@@ -39,6 +72,35 @@ follows an image ad another app has kept running for three to five months: Crono
 Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
 every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
 
+## Apple Search Ads
+
+<p align="center">
+  <img src="docs/media/apple.gif" alt="An App Store search typed five times: video editor, jump cut, ai video editor, talking head video, ugc video editor. Each time the ad under it shows a different set of three screenshots, and a line names the set it follows and how long that set ran" width="720">
+</p>
+
+On the App Store, an Apple ad is your app's row in the search results with the first three screenshots of a product
+page under it. So the ad *is* the screenshots, and with custom product pages each search can get its own. Ask:
+
+> Make Apple Search Ads for https://apps.apple.com/app/id6775648274
+
+- **Real sets in.** AppKittie records the screenshot sets apps run as Apple ads, with the days each one ran. Claude
+  keeps the long runners whose structures differ, and rebuilds each with your screens, words and numbers.
+- **One set per search.** Each set's first screen answers its search in the searcher's words, so "jump cut" and "ugc
+  video editor" get different screenshots.
+- **App Store size.** Every screen is 1290×2796, ready to upload. A search result shows a screenshot at a quarter of
+  that, so `ad-gen render` warns when the words get too small, and `ad-gen serp` draws each set inside a search
+  result at phone size.
+- **Ready to launch.** The page lists the steps: a custom product page per set in App Store Connect, an ad group per
+  search in Apple Ads, and the ad that shows the page.
+
+<p align="center">
+  <img src="docs/media/apple-sets.png" alt="Five App Store search results for CutAI side by side, one per search, each with a different set of three screenshots" width="100%">
+</p>
+
+<p align="center"><sub>Five sets Claude made for CutAI, an AI video editor that isn't ours (21 Dec 2026, 66 credits).
+Each follows a set another app ran: Splice's (382 days), TV Remote's (377), Captions' (352), Facetune's (254) and AI
+Cleaner's (124). Specs and research are in <a href="examples/cutai-apple-ads">examples/cutai-apple-ads</a>.</sub></p>
+
 ## Your ads in other languages
 
 Ask for the languages you sell in, while the ads are being made or any time after:
@@ -52,7 +114,7 @@ Ask for the languages you sell in, while the ads are being made or any time afte
 <p align="center"><sub>A11 from the example, in English, German and Spanish.</sub></p>
 
 - **Every word in the ad is translated**, and each language gets its own 4:5 image, 9:16 image and video in
-  `kit/lang/<language>/`.
+  `kit/lang/<language>/` (an Apple set: its screens, for that localization of the product page).
 - **The design stays the same.** Only the words change. A highlight moves to the translated word, and a line that
   runs longer shrinks until it fits. `ad-gen render` warns when a translation is missing or still doesn't fit.
 - **On the page**, each ad gets a button per language, and `copy.csv` gets a headline column per language.
@@ -71,44 +133,42 @@ non-game apps that had started 90 or more days earlier and were still being deli
 | **36 of the 54** were type, graphics and a picture of the product | Those it can rebuild exactly, with your screenshots and your numbers |
 | The other 18 were built on a photo of people or places | It uses your own photo if you have one, moves the structure onto type, or leaves it out and says so |
 | **19 of 20 video ads** showed a person on camera or filmed footage | It doesn't pretend to film: you get the image ads in motion, video ads made of your real screens and recordings, a slot for a clip you film, and a script for what is worth shooting |
+| On 21 Dec 2026, **45,813** live non-game iOS apps had Apple ads, and the screenshot sets we looked at ran for up to **382 days** | It follows those sets for your App Store searches, one set per search |
 
 Running long shows an ad was kept, not that it made a profit. So the skill ends with a test plan, built on ten
 rules from an operator who ran **589 Meta ads in 4 weeks**: one ad set per idea, seven days each, count your own sales.
 
 ## Install
 
-**Claude Code plugin** (brings the AppKittie MCP with it):
+Pick one way per machine. Claude Code shows a plugin and a copied skill side by side.
 
-```
-/plugin marketplace add AppKittie/ad-gen-skills
-/plugin install ad-gen@ad-gen-skills
-```
+| | Install | Update |
+| --- | --- | --- |
+| **npx** (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode, Windsurf) | `npx appkittie-ad-gen` | `npx appkittie-ad-gen@latest` |
+| **Claude Code plugin** (brings the MCP with it) | `/plugin marketplace add AppKittie/ad-gen-skills`, then `/plugin install ad-gen@ad-gen-skills` | `/plugin marketplace update ad-gen-skills` |
+| **skills CLI** | `npx skills add AppKittie/ad-gen-skills -g` | run it again |
+| **By hand** | `git clone https://github.com/AppKittie/ad-gen-skills.git` and copy `skills/ad-gen` into `~/.claude/skills/` | `git pull`, copy again |
 
-Then open `/mcp`, pick **appkittie** and sign in once.
+`npx appkittie-ad-gen`:
 
-**Agent Skills CLI** (Claude Code, Cursor, Codex and other skills-aware agents):
+1. copies the skill to `~/.agents/skills/ad-gen`, where Codex, Cursor, Gemini CLI, Copilot, OpenCode and Windsurf
+   read skills, and links `~/.claude/skills/ad-gen` to it for Claude Code. `--project` puts both in the current
+   folder instead, for a team to commit;
+2. runs `ad-gen doctor`, which installs playwright-core into the skill and checks for a browser and ffmpeg;
+3. adds the AppKittie MCP to Claude Code (`--no-mcp` leaves it alone). Open `/mcp`, pick **appkittie** and sign in
+   once.
 
-```bash
-npx skills add AppKittie/ad-gen-skills
-```
-
-**By hand:**
-
-```bash
-git clone https://github.com/AppKittie/ad-gen-skills.git
-cp -r ad-gen-skills/skills/ad-gen ~/.claude/skills/
-```
-
-With the CLI or by hand, connect the AppKittie MCP yourself, using an API key from
-[Settings → API Keys](https://www.appkittie.com/settings/api-keys):
+For any other agent, or to use an API key from
+[Settings → API Keys](https://www.appkittie.com/settings/api-keys) instead of signing in, add the MCP yourself:
+`https://mcp.appkittie.com/mcp`, HTTP, header `Authorization: Bearer YOUR_API_KEY`. In Claude Code:
 
 ```bash
 claude mcp add --transport http appkittie https://mcp.appkittie.com/mcp \
   --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
-You need **Node 18+**, **ffmpeg** (`brew install ffmpeg`) and **Google Chrome** (or let `ad-gen doctor --install`
-download Chromium). Claude runs `ad-gen doctor` on first use and fixes what it can.
+You need **Node 18+** and **Google Chrome** (or let `ad-gen doctor --install` download Chromium). Videos need
+**ffmpeg** (`brew install ffmpeg`); Apple sets and stills don't.
 
 ## Use it
 
@@ -118,6 +178,8 @@ Type `/ad-gen` (`/ad-gen:ad-gen` when installed as a plugin) or just ask:
 
 > Make ads like the ones my competitors keep running. My app is habitly.app, theirs are Streaks and Productive.
 
+> Make Apple Search Ads for my app, one set each for "habit tracker" and "daily planner".
+
 > Remake this ad for my product: https://appkittie.com/dashboard/ads/meta_ad_1702584877552021
 
 > Translate wave 1 into German and Spanish.
@@ -126,9 +188,9 @@ Claude works through five steps and shows you its work as it goes:
 
 ```
 1 Brief        your product, offer, audience, brand, and pictures of the product
-2 References   your rivals' image ads that have run for months, downloaded and looked at
+2 References   your rivals' ads (or App Store sets) that have run for months, looked at
 3 Ads          how each reference is built, then your ad on that structure, compared with it
-4 Videos       each ad in motion, checked frame by frame, rendered with UI sounds
+4 Videos       each Meta ad in motion, checked frame by frame, rendered with UI sounds
 5 Show         one page, opened in your browser, with everything on it
 ```
 
@@ -141,12 +203,14 @@ Every job ends the same way: Claude builds `kit/index.html` and opens it.
 </p>
 
 - **Every ad plays.** Its video runs once as you scroll to it. Click for a full-size viewer with sound, in 9:16 or
-  4:5, video or image, with arrow keys to step through the set.
+  4:5, video or image, with arrow keys to step through the set. An Apple set shows its screens in a row, and the
+  viewer steps through them.
 - **Each ad names the ad it follows**: whose it is, how long it has run, how it is built, and a link to see it.
 - **Everything to launch.** The primary text, headline and URL to copy, every file a click away, and each
   translation behind a language chip.
 - **Why these ads.** What the research found, and a checklist of what only you can confirm before spending.
-- **What to do next.** A launch plan, and a results sheet that tells you what to scale and what to kill.
+- **What to do next.** A launch plan for Meta, Apple or both, and a results sheet that tells you what to scale and
+  what to kill.
 
 It's a plain HTML file next to your images and videos. No server, no account: zip the `kit/` folder and send it.
 
@@ -173,7 +237,9 @@ ad-gen new ads --example    # a folder with a finished example to learn from
 ad-gen shot <url> <file>    # a picture of a web page as a phone shows it
 ad-gen record <url> <f.mp4> # a smooth recording of your live site, for video ads
 ad-gen refs                 # the long-running ads you are following, on one sheet
-ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920
+ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920,
+                            # kit/appstore/<set>-1.png … 1290×2796 for an Apple set
+ad-gen serp                 # each Apple set inside an App Store search result
 ad-gen compare              # each ad beside the ad it follows
 ad-gen strip A01            # frames every 0.5 s, to review motion
 ad-gen video --jobs 4       # kit/video/{feed,story}/*.mp4, 30 fps H.264 + UI sounds
@@ -201,6 +267,9 @@ An ad is its own HTML. This is the first example ad, trimmed:
 </div>
 ```
 
+An Apple set is the same kind of file with one `<section data-shot>` per screenshot and `"channel": "apple"` in its
+spec ([apple-ads.md](skills/ad-gen/references/apple-ads.md)).
+
 The engine adds what is hard to draw by hand: `<ad-phone>` (an iPhone around your screenshot or recording, or one
 of thirteen native iOS screens drawn from data: a lock screen, iMessage, Notes, an AI chat, a search…),
 `<ad-browser>`, `<ad-clip>` (a video you filmed, with its sound) and `<ad-mark>`. `data-t` marks the words a
@@ -222,11 +291,14 @@ phone, or sit where Stories and Reels put their buttons. Details in
 
 **Do I need AppKittie?** Yes: it's where your rivals' long-running ads, the estimates and the hooks come from.
 
-**What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the example
-above used 76.
+**What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the Meta
+example above used 76, the Apple one 66.
 
 **Isn't this copying?** It copies how an ad is built, the way a marketer studies what works: a headline over a
 phone, a big number beside the product. It never copies the ad: your picture, words, numbers and look are your own.
+
+**Which countries does the Apple data cover?** AppKittie sees Apple's ads where Apple publishes them, in the EU. The
+sets you make work in every App Store country.
 
 **Does it make video ads with people?** No. Most long-running video ads are filmed, and a render can't replace a
 person talking. You get your image ads in motion, and a note on what is worth shooting.
@@ -234,8 +306,9 @@ person talking. You get your image ads in motion, and a note on what is worth sh
 **Does it work outside the App Store?** Yes. For a product on the web, `ad-gen shot` takes its pictures. App makers
 get the most out of the AppKittie data.
 
-**Linux or Windows?** Linux works: every push here renders the example ads on Ubuntu. Screens use your system font
-there (install Inter for the closest look to SF Pro). Windows hasn't been tested yet.
+**Linux or Windows?** Linux works: every push here renders the example ads on Ubuntu and installs the package with
+npx. Screens use your system font there (install Inter for the closest look to SF Pro). Windows hasn't been tested
+yet.
 
 **Music?** It ships UI sounds only. Add music in Ads Manager if you want it.
 
