@@ -21,9 +21,10 @@
 Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill looks up your rivals with the
 [AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, works out how
 each one is built, and rebuilds that structure with your own product, words, numbers and look. Every ad comes as a
-**4:5 image**, a **9:16 image** and a **7–15 second video** that builds up to it, with copy, translations and a
-launch plan. Where the long-running videos in your market aren't filmed, it also makes **video ads**: familiar
-screens cut together, a recording of your live product under subtitles, a clip you filmed yourself with its sound.
+**4:5 image**, a **9:16 image** and a **7–15 second video** that builds up to it, with copy,
+[translations](#your-ads-in-other-languages) and a launch plan. Where the long-running videos in your market aren't
+filmed, it also makes **video ads**: familiar screens cut together, a recording of your live product under
+subtitles, a clip you filmed yourself with its sound.
 When it's done, Claude opens one page in your browser with all of it, each ad beside the ad it follows.
 
 There are no templates. Every run starts from the ads that are running in your market that week, so two people
@@ -37,13 +38,6 @@ using this skill don't end up with the same ad.
 follows an image ad another app has kept running for three to five months: Cronometer's, Pocket's, Sewpal's, Google
 Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
 every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
-
-<p align="center">
-  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: three tilted question cards, the highlight on the translated word in each" width="100%">
-</p>
-
-<p align="center"><sub>A11 in English, German and Spanish. Ask for more languages and Claude translates the words
-in each ad itself, so the highlight lands on the right word and longer lines refit.</sub></p>
 
 ## Why it works
 
@@ -136,6 +130,25 @@ Every job ends the same way: Claude builds `kit/index.html` and opens it.
 - **What to do next.** A launch plan, and a results sheet that tells you what to scale and what to kill.
 
 It's a plain HTML file next to your images and videos. No server, no account: zip the `kit/` folder and send it.
+
+## Your ads in other languages
+
+Ask for the languages you sell in, while the ads are being made or any time after:
+
+> Make these in French and Portuguese too.
+
+<p align="center">
+  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: three tilted question cards, the highlight on the translated word in each" width="100%">
+</p>
+
+<p align="center"><sub>A11 from the example, in English, German and Spanish.</sub></p>
+
+- **Every word in the ad is translated**, and each language gets its own 4:5 image, 9:16 image and video in
+  `kit/lang/<language>/`.
+- **The design stays the same.** Only the words change. A highlight moves to the translated word, and a line that
+  runs longer shrinks until it fits. `ad-gen render` warns when a translation is missing or still doesn't fit.
+- **On the page**, each ad gets a button per language, and `copy.csv` gets a headline column per language.
+- Pictures of your product stay as they are.
 
 ## What it takes from an ad, and what it never takes
 
