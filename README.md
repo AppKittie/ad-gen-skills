@@ -98,7 +98,7 @@ Type `/ad-gen` (`/ad-gen:ad-gen` when installed as a plugin) or just ask:
 
 > Make ads like the ones my competitors keep running. My app is habitly.app, theirs are Streaks and Productive.
 
-> Remake this ad for my product: https://www.facebook.com/ads/library/?id=1702584877552021
+> Remake this ad for my product: https://appkittie.com/dashboard/ads/meta_ad_1702584877552021
 
 > Translate wave 1 into German and Spanish.
 
@@ -200,8 +200,7 @@ phone, or sit where Stories and Reels put their buttons. Details in
 
 ## FAQ
 
-**Do I need AppKittie?** For the reference step, yes: it's where your rivals' long-running ads, the estimates and
-the hooks come from. Without it you can still hand Claude ads you found yourself.
+**Do I need AppKittie?** Yes: it's where your rivals' long-running ads, the estimates and the hooks come from.
 
 **What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the example
 above used 76.
