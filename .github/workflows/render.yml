@@ -60,6 +60,16 @@ jobs:
           node "$ENGINE/ad-gen.mjs" render
           node "$ENGINE/ad-gen.mjs" video --size feed
           ffprobe -v error -show_entries stream=codec_type -of csv=p=0 kit/video/feed/A01.mp4 | grep -q audio
+      - name: Render the Apple Search Ads example
+        run: |
+          A="${{ github.workspace }}/apple ads"
+          cp -r "${{ github.workspace }}/ad gen skills/examples/cutai-apple-ads" "$A"
+          cd "$A"
+          node "$ENGINE/ad-gen.mjs" render
+          node "$ENGINE/ad-gen.mjs" serp
+          node "$ENGINE/ad-gen.mjs" gallery
+          for s in S1 S2 S3 S4 S5; do for n in 1 2 3; do test -f "kit/appstore/$s-$n.png"; done; done
+          node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' kit/index.html
       - name: Check the page's script parses
         run: |
           node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' "$ADS/kit/index.html"

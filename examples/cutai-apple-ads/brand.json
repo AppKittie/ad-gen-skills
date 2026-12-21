@@ -1,0 +1,9 @@
+{
+  "name": "CutAI",
+  "appName": "CutAI - AI Video Editor",
+  "subtitle": "Photo & Video",
+  "domain": "usecutai.com",
+  "color": "#1980cd",
+  "icon": "assets/icon.png",
+  "iconShape": "app"
+}
