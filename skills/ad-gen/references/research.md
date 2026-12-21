@@ -5,8 +5,7 @@ look like, and collect the real numbers the ads will show. The AppKittie MCP cov
 their Meta, TikTok and Google ads, organic creator videos, reviews, onboarding screens and estimates. Connect it
 once (see the README); every call costs credits, so start small and say what you spent.
 
-If the MCP is not connected, ask the user to connect it. Without it, work from ads the user shows you (links from
-Meta's public Ad Library, screenshots) and say that the research step was thin.
+If the MCP is not connected, ask the user to connect it before going on: the references and numbers come from it.
 
 ## 1. Your product
 
@@ -17,8 +16,7 @@ Meta's public Ad Library, screenshots) and say that the research step was thin.
   domain, colour from the icon or site, icon). specs.md says how to turn screenshots into product pictures.
 - **A web product (SaaS, a site, a shop)**: AppKittie indexes app advertisers, so ask for the site, price and
   audience, take its pictures with `ad-gen shot <url> assets/<name>.png`, and look for the apps that solve the same
-  problem (many SaaS and services have one). What AppKittie doesn't cover, the user can add from Meta's public Ad
-  Library.
+  problem (many SaaS and services have one).
 
 ## 2. Who you are up against
 
@@ -41,8 +39,8 @@ advertisers, with different structures.
 - **Ask one competitor at a time** (`appSlug`, `limit: 3–5`), then widen to `categories`. Sorting by an app's
   spend, revenue or downloads returns one app's ads in a row (20 rows can be 3 apps): for a spread across apps sort
   by `start_date`, or step through with `cursor` and `limit: 1–2`.
-- When the user hands you an ad from Meta's Ad Library, the number in its link (`…/ads/library/?id=170258…`) is
-  the ad's id here: `get_ad_detail` with `meta_ad_170258…`.
+- When the user hands you an ad's AppKittie link (`appkittie.com/dashboard/ads/meta_ad_170258…`), its last part is
+  the ad's id: `get_ad_detail` with `meta_ad_170258…`.
 - `running_days` on each ad is the number to quote. Running long means the advertiser kept paying; it is a signal,
   not proof of profit.
 - Save each picture in its own new folder and look at them together:
@@ -65,14 +63,14 @@ ad-gen refs        # out/references.png, once references.json lists them
     "as_of": "2026-12-18",
     "media": "https://storage.appkittie.com/images/meta-ads/176038029189451/images/e5e546ad543f7ea6ce719b29.jpg",
     "file": "research/ads/meta_ad_1702584877552021/media.jpg",
-    "link": "https://www.facebook.com/ads/library/?id=1702584877552021",
+    "link": "https://appkittie.com/dashboard/ads/meta_ad_1702584877552021",
     "structure": "Dark flat background. Logo, a two-line headline, one line under it and a pill button, over a phone rising from the bottom edge with one card of numbers. 13 words."
   }
 ]
 ```
 
-  `media` is the `src` AppKittie returned, `file` your saved copy, `link` where anyone can see the ad (for Meta:
-  the Ad Library address with the number from the ad's id). `structure` is what remakes.md asks you to write. The
+  `media` is the `src` AppKittie returned, `file` your saved copy, `link` the ad's page on AppKittie
+  (`https://appkittie.com/dashboard/ads/<ad>`). `structure` is what remakes.md asks you to write. The
   page the user opens shows each of your ads beside the reference it follows.
 
 ### Videos

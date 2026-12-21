@@ -38,6 +38,13 @@ follows an image ad another app has kept running for three to five months: Crono
 Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
 every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
 
+<p align="center">
+  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: three tilted question cards, the highlight on the translated word in each" width="100%">
+</p>
+
+<p align="center"><sub>A11 in English, German and Spanish. Ask for more languages and Claude translates the words
+in each ad itself, so the highlight lands on the right word and longer lines refit.</sub></p>
+
 ## Why it works
 
 An advertiser who keeps an ad running for months has tested it with their own money. Those ads are the best
@@ -98,7 +105,7 @@ Type `/ad-gen` (`/ad-gen:ad-gen` when installed as a plugin) or just ask:
 
 > Make ads like the ones my competitors keep running. My app is habitly.app, theirs are Streaks and Productive.
 
-> Remake this ad for my product: https://www.facebook.com/ads/library/?id=1702584877552021
+> Remake this ad for my product: https://appkittie.com/dashboard/ads/meta_ad_1702584877552021
 
 > Translate wave 1 into German and Spanish.
 
@@ -200,8 +207,7 @@ phone, or sit where Stories and Reels put their buttons. Details in
 
 ## FAQ
 
-**Do I need AppKittie?** For the reference step, yes: it's where your rivals' long-running ads, the estimates and
-the hooks come from. Without it you can still hand Claude ads you found yourself.
+**Do I need AppKittie?** Yes: it's where your rivals' long-running ads, the estimates and the hooks come from.
 
 **What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the example
 above used 76.
