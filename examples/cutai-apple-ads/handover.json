@@ -1,0 +1,14 @@
+{
+  "found": [
+    "**45,813** live non-game iOS apps had Apple Search Ads in AppKittie on 21 Dec 2026. Each ad is the first three screenshots of a product page, so every set here is three App Store screenshots.",
+    "**Splice** kept one set running **382 days** (25 Nov 2025 to 11 Dec 2026, 425 ads in 10 countries): the app's own screens edge to edge with a short headline. S1 follows it.",
+    "**TV Remote** ran a big Title Case headline over a grid of tiles for **377 days**; **Captions** ran a wordmark, one thin line and a phone for **352 days**; **Facetune** ran full-bleed photos with the tool strip for **254 days**. S2, S3 and S4 follow them.",
+    "The data covers EU countries only, and many sets stop on the same days in early July 2026, which can be a gap in collection: AI Cleaner's set (S5's reference) was last seen on 16 Jul 2026 after **124 days**.",
+    "Video editors' sets are mostly screen recordings of a person; CutAI's own screenshots carry the same creator footage, so every set uses them and no other photo."
+  ],
+  "todo": [
+    "This example is for CutAI, an app that isn't ours, made from its public App Store screenshots: it shows what the skill makes and is not running anywhere.",
+    "The five searches were not sized: `batch_keyword_difficulty` gives each one's popularity at 10 credits a keyword.",
+    "Apple reviews each custom product page: the screens must show the app, which every screen here does with CutAI's own screens."
+  ]
+}

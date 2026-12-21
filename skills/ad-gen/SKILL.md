@@ -1,6 +1,6 @@
 ---
 name: ad-gen
-description: Makes ads for an app or online product that are built like the ads already winning in its market. It finds the image ads that rivals have kept running for months with the AppKittie MCP, reads how each one is built, and rebuilds that structure with the user's own product, words and numbers, as 4:5 and 9:16 images and short videos for Meta, Instagram and TikTok, plus copy, translations and a launch plan, all on one page it opens in the browser at the end. Use when the user wants ads, ad creatives, static or image ads, Reels, Stories or TikTok ads, "make me ads for my app", "make ads like my competitors run", "remake this ad for my product", or a Meta ad test plan. Not for filming people (talking-head or UGC video) or photoreal AI people.
+description: Makes ads for an app or online product that are built like the ads already winning in its market. It finds the image ads that rivals have kept running for months with the AppKittie MCP, reads how each one is built, and rebuilds that structure with the user's own product, words and numbers, as 4:5 and 9:16 images and short videos for Meta, Instagram and TikTok, plus copy, translations and a launch plan, all on one page it opens in the browser at the end. It also makes Apple Search Ads, App Store screenshot sets for custom product pages, one set per search, built like the sets rivals kept running. Use when the user wants ads, ad creatives, static or image ads, Reels, Stories or TikTok ads, Apple Search Ads or App Store search ads, "make me ads for my app", "make ads like my competitors run", "remake this ad for my product", or a Meta ad test plan. Not for filming people (talking-head or UGC video) or photoreal AI people.
 ---
 
 # ad-gen
@@ -11,7 +11,8 @@ and look. Nothing here is a template. Every set starts from the ads that are run
 no two sets made with this skill look alike.
 
 You write each ad as HTML and CSS; the engine renders it exactly, as a 4:5 image, a 9:16 image and a 7–15 s video
-that builds up to the image. Every job ends with one page, `kit/index.html`, opened in the user's browser: each ad
+that builds up to the image. For Apple Search Ads it renders App Store screenshots instead: a set of 1290x2796 screens
+for one search (references/apple-ads.md). Every job ends with one page, `kit/index.html`, opened in the user's browser: each ad
 beside the ad it follows, its copy and files, what the research found and what to do next.
 
 Why follow ads that lasted: an advertiser who keeps an ad running for months has tested it with their own money.
@@ -38,7 +39,9 @@ ad-gen shot <url> <file>    # a picture of a web page as a phone shows it (--des
 ad-gen record <url> <f.mp4> # a smooth recording of the live site for a video ad (--desk, --steps "scroll 600 2")
 ad-gen refs                 # out/references.png: the long-running ads you are following
 ad-gen render [ids]         # kit/feed/<id>.png 1080×1350, kit/story/<id>.png 1080×1920, with warnings
+                            # (an Apple set: kit/appstore/<id>-1.png, -2.png, … 1290×2796)
 ad-gen compare [ids]        # out/compare.png: each ad beside the ad it follows
+ad-gen serp [ids]           # out/serp-<id>.png: an Apple set in an App Store search result, at phone size
 ad-gen sheet feed           # a contact sheet of every still
 ad-gen strip <ids>          # out/strip-<id>-<size>.png: frames every 0.5 s, to review motion
 ad-gen still <id> 2.4       # one full-size frame at 2.4 s
@@ -51,6 +54,10 @@ Run `doctor` first. If it reports a missing browser, run `doctor --install` (dow
 install Google Chrome; if ffmpeg is missing, tell them the command it prints. Stills work without ffmpeg.
 
 ## Workflow
+
+When the user wants Apple Search Ads (App Store search ads, custom product pages, screenshots for Apple ads), read
+references/apple-ads.md first: the same five steps, with Apple's own long-running sets as references, one set per
+search, a 1290x2796 canvas and no video. Meta and Apple ads can sit in one ads folder; the page shows both.
 
 ### 1. Brief (references/research.md)
 

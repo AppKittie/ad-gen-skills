@@ -1,7 +1,6 @@
 {
   "name": "ad-gen",
-  "version": "2.0.0",
-  "description": "Make Meta, Instagram and TikTok ads built like the ones already winning in your market: the AppKittie MCP finds the image ads rivals have kept running for months, and Claude rebuilds each structure with your own product, words and numbers, as images and videos with copy, translations and a launch plan.",
+  "description": "Make Meta, Instagram and TikTok ads, and Apple Search Ads, built like the ones already winning in your market: the AppKittie MCP finds the ads rivals have kept running for months, and Claude rebuilds each structure with your own product, words and numbers, as images, videos and App Store screenshot sets, with copy, translations and a launch plan.",
   "author": {
     "name": "AppKittie",
     "url": "https://www.appkittie.com"
@@ -15,6 +14,8 @@
     "meta-ads",
     "tiktok-ads",
     "video-ads",
+    "apple-search-ads",
+    "app-store",
     "reels",
     "marketing",
     "app-marketing",

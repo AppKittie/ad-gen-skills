@@ -22,12 +22,14 @@ const css = readFileSync(lib + 'kit.css', 'utf8')
 // An ad written as HTML gets the first, and the third only inside a phone, so its own class names stay its own.
 const [sharedCss, , screenCss] = css.split(/\/\* ==== .* ==== \*\/\n/)
 
-// Width is fixed. safe: the top and bottom bands of 9:16 that Stories and Reels cover with their own buttons.
+// W x H is the canvas. safe: the top and bottom bands of 9:16 that Stories and Reels cover with their own buttons.
 // The rest places a scene ad: the phone is 2x iOS points (2.25x in 9:16), centred, its top set per size, and handY
-// puts the thumb at the bottom edge of what each size shows of the screen.
+// puts the thumb at the bottom edge of what each size shows of the screen. appstore is an App Store screenshot
+// (6.9"), the size of every screen in an Apple Search Ads set.
 export const SIZES = {
-  feed: { H: 1350, safe: [0, 0], headTop: 40, headBottom: 300, phoneTop: 318, S: 2, headSize: 70, handY: 1380 },
-  story: { H: 1920, safe: [270, 380], headTop: 262, headBottom: 570, phoneTop: 590, S: 2.25, headSize: 80, handY: 1840 },
+  feed: { W: 1080, H: 1350, safe: [0, 0], headTop: 40, headBottom: 300, phoneTop: 318, S: 2, headSize: 70, handY: 1380 },
+  story: { W: 1080, H: 1920, safe: [270, 380], headTop: 262, headBottom: 570, phoneTop: 590, S: 2.25, headSize: 80, handY: 1840 },
+  appstore: { W: 1290, H: 2796, safe: [0, 0] },
 }
 
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' }
@@ -71,6 +73,16 @@ export const loadSpecs = (ids = []) => {
 // An ad is written as its own HTML in ads/<id>.html, or it is a scene ad: a spec that names a layout and a scene.
 export const adFile = ad => `${project}ads/${ad.id}.html`
 export const isFree = ad => !ad.layout && existsSync(adFile(ad))
+// An Apple Search Ads set (spec "channel": "apple") is App Store screenshots; every other ad is a Meta/TikTok image.
+export const isApple = ad => ad.channel === 'apple'
+export const sizesFor = ad => (isApple(ad) ? ['appstore'] : ['feed', 'story'])
+// An Apple set's files in a folder: one PNG per screen, <id>-1.png, <id>-2.png, … in screen order
+export const shotFiles = (dir, id) =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter(f => f.startsWith(`${id}-`) && /^\d+\.png$/.test(f.slice(id.length + 1)))
+        .sort((a, b) => parseInt(a.slice(id.length + 1)) - parseInt(b.slice(id.length + 1)))
+    : []
 
 // A language's words. A scene ad has one headline; an ad written as HTML has a text for each data-t name.
 export const wordsFor = (ad, lang) => {
@@ -208,36 +220,42 @@ const freeHtml = (ad, sizeName, extra) => {
     .replace(/<([a-z][\w-]*)(\s[^>]*?\bdata-scene(?=[\s=>]))/gi, (() => { let i = 0; return (_, tag, rest) => `<${tag} data-sn="${i++}"${rest}` })())
   // <base>: a path in the ad (assets/icon.png) is a path in the project
   return `<!doctype html><html><head><meta charset="utf-8"><base href="${fileUrl(project)}"><style>${sharedCss}.screen{${screenCss}}</style></head><body>
-<div class="canvas ad" data-size="${sizeName}" style="--h:${size.H}px;--safe-top:${size.safe[0]}px;--safe-bottom:${size.safe[1]}px;--brand:${brand.color}">
+<div class="canvas ad" data-size="${sizeName}" style="--w:${size.W}px;--h:${size.H}px;--safe-top:${size.safe[0]}px;--safe-bottom:${size.safe[1]}px;--brand:${brand.color}">
 ${body}
 </div>${extra}</body></html>`
 }
 
 // Runs in the page of an ad written as HTML. It puts a language's words in, steps the type of anything marked
 // data-fit down until it fits its lines, and reports what a reader would trip on. An ad in scenes is checked one
-// scene at a time and left showing the scene its still shows: the one marked data-still, else the last.
-const settle = ({ words, safe, H }) => {
+// scene at a time and left showing the scene its still shows: the one marked data-still, else the last. An Apple
+// set's screens (data-shot) are checked one at a time too; the still command then shows each in turn.
+const settle = ({ words, safe, W, H }) => {
   const ad = document.querySelector('.ad')
   for (const [name, html] of Object.entries(words ?? {})) ad.querySelectorAll(`[data-t="${name}"]`).forEach(el => (el.innerHTML = html))
-  const warn = { fit: [], off: [], edge: [], over: [], small: [], zone: [], image: [], words: [] }
+  const warn = { fit: [], off: [], edge: [], over: [], small: [], zone: [], image: [], words: [], search: [] }
   if (words) {
     const names = new Set([...ad.querySelectorAll('[data-t]')].map(el => el.dataset.t))
     for (const name of names) if (!(name in words)) warn.words.push(`no text for "${name}"`)
     for (const name of Object.keys(words)) if (!names.has(name)) warn.words.push(`"${name}" names nothing in the ad`)
   }
-  const scenes = [...ad.querySelectorAll(':scope > [data-scene]')]
+  const shots = [...ad.querySelectorAll(':scope > [data-shot]')]
+  const scenes = shots.length ? shots : [...ad.querySelectorAll(':scope > [data-scene]')]
   for (const [i, scene] of (scenes.length ? scenes : [null]).entries()) {
     scenes.forEach(s => (s.style.display = s === scene ? '' : 'none'))
-    check(ad, warn, { safe, H, scene: scene ? `[scene ${i + 1}] ` : '' })
+    const biggest = check(ad, warn, { safe, W, H, scene: scene ? `[${shots.length ? 'screen' : 'scene'} ${i + 1}] ` : '' })
+    // a search result shows a screenshot at about a quarter of its width: its biggest words need 80 px to be read
+    if (shots.length && i < 3 && biggest < 80) warn.search.push(`screen ${i + 1}: its biggest words are ${Math.round(biggest)} px`)
   }
   const still = scenes.find(s => 'still' in s.dataset) ?? scenes.at(-1)
   scenes.forEach(s => (s.style.display = s === still ? '' : 'none'))
   for (const img of ad.querySelectorAll('img')) if (!img.complete || !img.naturalWidth) warn.image.push((img.getAttribute('src') ?? '').slice(0, 60))
   for (const k of Object.keys(warn)) warn[k] = [...new Set(warn[k])].slice(0, 4)
-  return { lines: 0, warn }
+  return { lines: 0, warn, shots: shots.length }
 }
-// What is on show of the ad (all of it, or one scene): type fitted, then every line of words checked.
-const check = (ad, warn, { safe, H, scene }) => {
+// What is on show of the ad (all of it, or one scene): type fitted, then every line of words checked. Returns the
+// size of its biggest words.
+const check = (ad, warn, { safe, W, H, scene }) => {
+  let biggest = 0
   // data-fit="2": two lines at most. A translation is often longer than the original. (kit.css lets a word that
   // is wider than the box break, which adds a line, so the type steps down until the word fits again.)
   for (const el of ad.querySelectorAll('[data-fit]')) {
@@ -265,7 +283,7 @@ const check = (ad, warn, { safe, H, scene }) => {
     if (!rects.length) continue
     const say = scene + node.data.trim().replace(/\s+/g, ' ').slice(0, 32)
     // what is visible: the canvas, narrowed by every ancestor that hides its overflow
-    const box = { l: 0, t: 0, r: 1080, b: H }
+    const box = { l: 0, t: 0, r: W, b: H }
     for (let a = el; a && a !== ad; a = a.parentElement) {
       if (getComputedStyle(a).overflow === 'visible') continue
       const r = a.getBoundingClientRect()
@@ -274,14 +292,16 @@ const check = (ad, warn, { safe, H, scene }) => {
     const px = parseFloat(cs.fontSize)
     if (rects.some(r => r.left < box.l - 1 || r.top < box.t - 1 || r.right > box.r + 1 || r.bottom > box.b + 1)) warn.off.push(say)
     // the margins the layout rules ask for, on the canvas's sides; a giant figure may come closer on purpose
-    else if (px < 200 && rects.some(r => r.left < 48 || r.right > 1032)) warn.edge.push(say)
+    else if (px < 200 && rects.some(r => r.left < 48 || r.right > W - 48)) warn.edge.push(say)
     // words that run into a product picture they are not part of. A line's box is taller than its letters, so
     // it is trimmed to about where the ink is.
     const into = ([pic, p]) => !pic.contains(el) && rects.some(r => Math.min(r.right, p.right) - Math.max(r.left, p.left) > 6 && Math.min(r.bottom - px * 0.12, p.bottom) - Math.max(r.top + px * 0.15, p.top) > 6)
     if (!el.closest('[data-over]') && pictures.some(into)) warn.over.push(say)
     if (px < 24 && !el.closest('[data-fine]')) warn.small.push(`${say} (${Math.round(px)} px)`)
     if (rects.some(r => r.top < safe[0] || r.bottom > H - safe[1])) warn.zone.push(say)
+    biggest = Math.max(biggest, px)
   }
+  return biggest
 }
 
 // ---------- a scene ad ----------
@@ -321,13 +341,13 @@ export const openAd = async (page, ad, sizeName, words, extra, lang) => {
   mkdirSync(dir, { recursive: true })
   const file = `${dir}${ad.id}-${sizeName}.html`
   writeFileSync(file, pageHtml(ad, sizeName, words?.headline, extra))
-  await page.setViewportSize({ width: 1080, height: SIZES[sizeName].H })
+  await page.setViewportSize({ width: SIZES[sizeName].W, height: SIZES[sizeName].H })
   await page.goto(fileUrl(file), { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   if (isFree(ad)) {
     // settle runs in the page and calls check, so both are sent there
     await page.evaluate(`window.check = ${check}`)
-    return page.evaluate(settle, { words: lang ? words : null, safe: SIZES[sizeName].safe, H: SIZES[sizeName].H })
+    return page.evaluate(settle, { words: lang ? words : null, safe: SIZES[sizeName].safe, W: SIZES[sizeName].W, H: SIZES[sizeName].H })
   }
   // A headline gets two lines. Longer ones (usually translations) step down in size until they fit.
   return page.evaluate(() => {

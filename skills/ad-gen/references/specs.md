@@ -3,7 +3,8 @@
 An ad is two files in your ads folder: `ads/<id>.html`, the picture, written by you as HTML and CSS, and
 `specs/<id>.json`, what the picture is for (the ad it follows, its copy, its translations). `ad-gen render <id>`
 writes `kit/feed/<id>.png` (1080×1350, 4:5) and `kit/story/<id>.png` (1080×1920, 9:16). Open both PNGs and look at
-them before calling an ad done.
+them before calling an ad done. An Apple Search Ads set is written the same way, as screens of 1290×2796: see
+apple-ads.md.
 
 There are no templates. Each ad's layout comes from the long-running ad it follows (remakes.md), so two sets made
 with this skill never look alike.

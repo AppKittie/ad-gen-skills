@@ -1,0 +1,16 @@
+{
+  "id": "S5",
+  "channel": "apple",
+  "search": "ugc video editor",
+  "format": "Two-weight headline, laurels, a tilted phone",
+  "reference": "R5",
+  "headline": "Edit your UGC videos in seconds",
+  "idea": "For UGC creators: speed and the rating first, then the batch of ten, then the 4:00 take cut to 0:30.",
+  "facts": [
+    "F01 4.9 stars from 2,823 ratings (App Store, 21 Dec 2026)",
+    "F04 Sam 1.0 returns English videos in seconds (App Store description, 1.2 notes)",
+    "F05 Up to 10 videos in one Batch, with a notification when all are ready (App Store description, screenshot 4)",
+    "F07 Saves to Photos with no watermark (App Store description)",
+    "F08 A 4:00 take cut to 0:30 (CutAI's own example, App Store screenshot 3)"
+  ]
+}

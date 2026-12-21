@@ -6,7 +6,8 @@ Tags, phone screens, motion beats and fixes are all welcome. Open an issue first
 
 ```
 skills/ad-gen/SKILL.md              the skill: what Claude reads first
-skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch
+skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch,
+                                    apple-ads (Apple Search Ads sets)
 skills/ad-gen/scripts/ad-gen.mjs    the CLI
 skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts.mjs (phone screens), parts.mjs (phone, hand),
                                     kit.css, motion-runtime.js (beats, in the page), choreo.mjs (default motion),
@@ -15,6 +16,9 @@ skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts
 skills/ad-gen/assets/scenes/        the cartoon phone style's scenes (SVG + optional motion CSS), wallpapers/
 skills/ad-gen/assets/example/       what `ad-gen new --example` copies
 examples/appkittie/                 the example project behind the README
+examples/cutai-apple-ads/           the Apple Search Ads example (ad-gen render there makes its kit/)
+bin/install.mjs                     npx appkittie-ad-gen: copies the skill where agents read skills, runs doctor,
+                                    adds the MCP to Claude Code (package.json publishes bin/ and skills/ad-gen/)
 .claude-plugin/, .mcp.json          the Claude Code plugin and its MCP server
 ```
 
@@ -54,6 +58,13 @@ same name, on classes you add in the SVG (`m-steam`). Check it with `ad-gen scen
 A function in the `kinds` of `motion-runtime.js`. It gets the beat and its start time, pushes effects (functions of
 time) and returns when it ends. It must leave the element exactly as the still has it once it ends, so the last frame
 is always the still. Document it in the beats table in `motion.md`.
+
+## Release a new version
+
+Raise `version` in `package.json` in your pull request. When it is merged and CI passes on `main`, the publish job
+puts that version on npm, so `npx appkittie-ad-gen@latest` installs it. The plugin has no version of its own:
+Claude Code takes each commit on `main` as a new one, so plugin users get every merge, and `npx skills update` reads
+the repo too. A merge that leaves the version alone publishes nothing to npm.
 
 ## Before a pull request
 

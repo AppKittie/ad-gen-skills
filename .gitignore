@@ -6,3 +6,6 @@ out/
 # what a run downloads from other advertisers: looked at, never redistributed
 **/research/ads/
 **/kit/refs/
+
+# the Apple example renders 15 full-size screenshots: `ad-gen render` there makes them
+examples/cutai-apple-ads/kit/

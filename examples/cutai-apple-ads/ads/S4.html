@@ -1,0 +1,124 @@
+<style>
+  /* S4: three App Store screenshots for the search "talking head video", built like Facetune's set (254 days). */
+  .ad { font-family: 'SF Pro Display', system-ui, sans-serif; color: #0e1a2b; line-height: normal; font-size: 32px }
+
+  
+  /* ---------- an iPhone screen, at any size: --sw is the screen's width, --pt one iOS point ---------- */
+  .full { position: absolute; inset: 0; --sw: 1290px; --pt: calc(1290px / 393) }
+  .ph { position: absolute; width: var(--w); height: calc(var(--w) * 874 / 415); padding: calc(var(--w) * .027);
+    border-radius: calc(var(--w) * .165); background: #15171c; --sw: calc(var(--w) * .946); --pt: calc(var(--sw) / 393);
+    box-shadow: inset 0 0 0 calc(var(--w) * .007) #4a4e57, 0 68px 140px -44px rgba(6, 22, 48, .55), 0 16px 40px rgba(6, 22, 48, .14) }
+  .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pt) * 55); background: var(--bg, #fff) }
+  .full .scr, .full.scr { border-radius: 0 }
+  .scr > img { width: 100% }
+  .isl { position: absolute; z-index: 5; top: calc(var(--pt) * 11); left: 50%; width: calc(var(--pt) * 124); height: calc(var(--pt) * 36);
+    transform: translateX(-50%); border-radius: 1998px; background: #000 }
+  .ph .isl { top: calc(var(--w) * .027 + var(--pt) * 11) }
+  .sb { position: absolute; z-index: 4; top: calc(var(--pt) * 18); left: calc(var(--pt) * 46); right: calc(var(--pt) * 26); display: flex;
+    align-items: center; justify-content: space-between; font: 600 calc(var(--pt) * 17) / 1 'SF Pro Text', system-ui; color: #fff }
+  .sb svg { width: calc(var(--pt) * 70); height: calc(var(--pt) * 13) }
+  .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+
+  /* CutAI's recording screen, as its own App Store screenshot shows it: the take full screen, the timer, the stop button */
+  .rec .timer { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(var(--pt) * 104); text-align: center;
+    font: 600 calc(var(--pt) * 14) / 1 'SF Pro Text', system-ui; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .4) }
+  .rec .stop { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--pt) * 26); width: calc(var(--pt) * 70); height: calc(var(--pt) * 70);
+    transform: translateX(-50%); border-radius: 50%; border: calc(var(--pt) * 4) solid #fff; display: grid; place-items: center }
+  .rec .stop::after { content: ''; width: calc(var(--pt) * 26); height: calc(var(--pt) * 26); border-radius: calc(var(--pt) * 6); background: #ff3b30 }
+
+  /* CutAI's notifications, words as in its own screenshot */
+  .note { position: absolute; display: flex; align-items: center; gap: 32px; padding: 36px 44px; border-radius: 52px; background: #fff;
+    box-shadow: 0 28px 68px rgba(14, 26, 43, .16), 0 0 0 2px rgba(14, 26, 43, .05) }
+  .note .ic { width: 116px; height: 116px; border-radius: 28px; flex: none }
+  .note .tick { width: 104px; height: 104px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #2c9ef2 }
+  .note .tick svg { width: 52px }
+  .note .t { flex: 1; font-size: 42px; font-weight: 700; letter-spacing: -.01em }
+  .note .t small { display: block; margin-top: 8px; font-size: 36px; font-weight: 500; color: #51627a }
+  .note .t .now { float: right; font-size: 32px; font-weight: 500; color: #8a97a8 }
+
+  /* a banner inside a phone screen, in iOS points */
+  .toast { position: absolute; z-index: 4; left: calc(var(--pt) * 12); right: calc(var(--pt) * 12); display: flex; align-items: center; gap: calc(var(--pt) * 10);
+    padding: calc(var(--pt) * 12) calc(var(--pt) * 13); border-radius: calc(var(--pt) * 18); background: #fff; box-shadow: 0 calc(var(--pt) * 6) calc(var(--pt) * 18) rgba(14, 26, 43, .14) }
+  .toast .tick { width: calc(var(--pt) * 30); height: calc(var(--pt) * 30); flex: none; border-radius: 50%; background: #2c9ef2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 60% no-repeat }
+  .toast .ic { width: calc(var(--pt) * 30); height: calc(var(--pt) * 30); flex: none; border-radius: calc(var(--pt) * 7) }
+  .toast .t { font-size: calc(var(--pt) * 12.5); font-weight: 700; line-height: 1.2 }
+  .toast .t small { display: block; margin-top: calc(var(--pt) * 2); font-size: calc(var(--pt) * 11); font-weight: 500; color: #51627a }
+  /* CutAI's before-and-after times, as on its own before-and-after picture */
+  .times { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--pt) * 40); transform: translateX(-50%); white-space: nowrap; padding: calc(var(--pt) * 8) calc(var(--pt) * 18);
+    border-radius: 1998px; background: #fff; font: 700 calc(var(--pt) * 22) / 1 'SF Pro Display', system-ui; color: #2c9ef2 }
+  .times s { color: #8a97a8; text-decoration-thickness: 4px }
+  .times b { color: #0e1a2b }
+
+  /* the proof: rating between two laurel branches */
+  .proof { display: flex; align-items: center; gap: 20px; color: #fff }
+  .proof .lau { width: 116px; height: 240px; fill: currentColor }
+  .proof .lau.r { transform: scaleX(-1) }
+  .proof .in { text-align: center; line-height: 1 }
+  .proof b { display: block; font-size: 120px; font-weight: 800; letter-spacing: -.03em }
+  .proof .stars { display: block; margin: 16px 0 12px; font-size: 44px; letter-spacing: 8px; color: #ffc93c }
+  .proof small { display: block; font-size: 42px; font-weight: 600; opacity: .9 }
+  /* ---------- S4 after Facetune: the result full-bleed, a two-weight caption, the controls along the bottom ---------- */
+  .s4 h2 { position: absolute; z-index: 3; left: 0; right: 0; top: 148px; text-align: center; color: #fff; text-shadow: 0 4px 32px rgba(0, 0, 0, .35) }
+  .s4 h2 b { display: block; font-size: 116px; font-weight: 700; letter-spacing: -.02em }
+  .s4 h2 span { display: block; margin-top: 12px; font-size: 80px; font-weight: 400 }
+  .s4 .top { position: absolute; z-index: 2; inset: 0 0 auto; height: 760px; background: linear-gradient(rgba(0, 0, 0, .42), transparent) }
+  .s4 .bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 412px; padding: 60px 68px 0; background: rgba(255, 255, 255, .94);
+    border-radius: 68px 68px 0 0; display: flex; justify-content: space-around; align-items: flex-start }
+  .s4 .tool { display: flex; flex-direction: column; align-items: center; gap: 24px; font-size: 40px; font-weight: 600; color: #3c4a5e }
+  .s4 .tool i { width: 152px; height: 152px; border-radius: 50%; display: grid; place-items: center; background: #eaf4fe }
+  .s4 .tool i svg { width: 76px; height: 76px; stroke: #1980cd; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  .s4 .tool.on { color: #1980cd }
+  .s4 .tool.on i { background: #1980cd }
+  .s4 .tool.on i svg { stroke: #fff }
+  .s4 .tracks { flex: 1; display: flex; flex-direction: column; gap: 28px; font-size: 40px; font-weight: 700; color: #3c4a5e }
+  .s4 .track { display: flex; align-items: center; gap: 12px; height: 92px }
+  .s4 .track em { width: 152px; font-style: normal; flex: none }
+  .s4 .seg { height: 100%; border-radius: 20px; background: #1980cd }
+  .s4 .gap { height: 100%; border-radius: 20px; background: repeating-linear-gradient(-45deg, #c9d3de 0 14px, #eef2f6 14px 28px) }
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="sb" viewBox="0 0 78 14" fill="currentColor">
+      <rect x="0" y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
+      <rect x="10" y="4" width="3.2" height="9.5" rx="1"/><rect x="15" y="1.5" width="3.2" height="12" rx="1"/>
+      <path d="M33 3.2c2.7 0 5.2 1 7.1 2.8l1.2-1.3A11.9 11.9 0 0 0 33 1.4c-3.2 0-6.1 1.2-8.3 3.3l1.2 1.3A10.2 10.2 0 0 1 33 3.2Zm0 3.7c1.7 0 3.3.7 4.5 1.8l1.2-1.3A8.4 8.4 0 0 0 33 5.1c-2.2 0-4.2.8-5.7 2.3l1.2 1.3A6.6 6.6 0 0 1 33 6.9Zm0 3.6c.8 0 1.5.3 2 .8L33 13.5l-2-2.2c.5-.5 1.2-.8 2-.8Z"/>
+      <rect x="49.5" y="1" width="24" height="12.5" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/>
+      <rect x="51.5" y="3" width="20" height="8.5" rx="2"/><path d="M75 5v4.5c.9-.3 1.5-1.2 1.5-2.25S75.9 5.3 75 5Z" fill-opacity=".45"/>
+    </symbol>
+    <symbol id="laurel" viewBox="0 0 60 124" fill="currentColor"><path d="M72.03 109.64 A50 50 0 0 1 60.39 10.32" fill="none" stroke="currentColor" stroke-width="2.6"/><ellipse cx="64.34" cy="116.98" rx="4.6" ry="10.5" transform="rotate(63.67 64.34 116.98)"/><ellipse cx="40.23" cy="110.84" rx="4.37" ry="9.97" transform="rotate(88.88 40.23 110.84)"/><ellipse cx="46.1" cy="99.24" rx="3.8" ry="8.55" transform="rotate(146.88 46.1 99.24)"/><ellipse cx="21.03" cy="95.02" rx="4.14" ry="9.45" transform="rotate(114.09 21.03 95.02)"/><ellipse cx="31.28" cy="87.03" rx="3.6" ry="8.1" transform="rotate(172.09 31.28 87.03)"/><ellipse cx="10.39" cy="72.53" rx="3.91" ry="8.92" transform="rotate(139.3 10.39 72.53)"/><ellipse cx="23.08" cy="69.67" rx="3.4" ry="7.65" transform="rotate(197.3 23.08 69.67)"/><ellipse cx="10.35" cy="47.65" rx="3.68" ry="8.4" transform="rotate(164.51 10.35 47.65)"/><ellipse cx="23.05" cy="50.47" rx="3.2" ry="7.2" transform="rotate(222.51 23.05 50.47)"/><ellipse cx="20.91" cy="25.12" rx="3.45" ry="7.88" transform="rotate(189.72 20.91 25.12)"/><ellipse cx="31.2" cy="33.08" rx="3" ry="6.75" transform="rotate(247.72 31.2 33.08)"/><ellipse cx="40.06" cy="9.24" rx="3.22" ry="7.35" transform="rotate(214.93 40.06 9.24)"/><ellipse cx="45.98" cy="20.82" rx="2.8" ry="6.3" transform="rotate(272.93 45.98 20.82)"/></symbol>
+    <symbol id="cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>
+    </symbol>
+  </defs>
+</svg>
+<section data-shot class="s4">
+  <img class="cover" src="assets/creator.jpg" alt="" style="object-position: 50% 0">
+  <div class="top"></div>
+  <h2><b>Record</b><span>Read your script while you film</span></h2>
+  <div class="bar">
+    <span class="tool on"><i><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg></i>Teleprompter</span>
+    <span class="tool"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m3.5 16 5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.4"/></svg></i>Import</span>
+    <span class="tool"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Add a take</span>
+  </div>
+</section>
+<section data-shot class="s4">
+  <img class="cover" src="assets/creator.jpg" alt="" style="object-position: 50% 0; transform: scale(1.5); transform-origin: 50% 18%">
+  <div class="top"></div>
+  <h2><b>Cut</b><span>Pauses, retakes and dead air, gone</span></h2>
+  <div class="bar" style="padding-top: 60px">
+    <div class="tracks">
+      <div class="track"><em>4:00</em><i class="seg" style="width: 15%"></i><i class="gap" style="width: 12%"></i><i class="seg" style="width: 20%"></i><i class="gap" style="width: 18%"></i><i class="seg" style="width: 9%"></i><i class="gap" style="width: 26%"></i></div>
+      <div class="track"><em style="color: #1980cd">0:30</em><i class="seg" style="width: 15%"></i><i class="seg" style="width: 20%"></i><i class="seg" style="width: 9%"></i></div>
+    </div>
+  </div>
+</section>
+<section data-shot class="s4">
+  <img class="cover" src="assets/creator.jpg" alt="" style="object-position: 50% 0; transform: scale(1.25); transform-origin: 50% 45%">
+  <div class="top"></div>
+  <h2><b>Post</b><span>Save to Photos, no watermark</span></h2>
+  <div class="bar">
+    <span class="tool on"><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></i>Save</span>
+    <span class="tool"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M7 14h4M13 14h4M7 11h10"/></svg></i>Captions</span>
+    <span class="tool"><i><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></i>Text styles</span>
+  </div>
+</section>

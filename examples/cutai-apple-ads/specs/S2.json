@@ -1,0 +1,14 @@
+{
+  "id": "S2",
+  "channel": "apple",
+  "search": "jump cut",
+  "format": "Headline over a grid of tiles",
+  "reference": "R2",
+  "headline": "Cuts What You Don’t Want To Post",
+  "idea": "For people who search for jump cuts: the first screen lists what gets cut, the next two show recording and the 4:00 take that became 0:30.",
+  "facts": [
+    "F03 Cuts pauses, retakes, rambling and dead air; the home screen: \"Sam cuts your mess-ups, dead space and retakes\"",
+    "F06 Built-in teleprompter; import clips from Photos; add more takes to a session (App Store description)",
+    "F08 A 4:00 take cut to 0:30 (CutAI's own example, App Store screenshot 3)"
+  ]
+}

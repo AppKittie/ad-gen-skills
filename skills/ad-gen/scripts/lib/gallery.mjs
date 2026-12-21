@@ -1,10 +1,10 @@
-// kit/index.html, the page the user opens at the end: every ad with its video playing, the ad it follows, its copy
-// and files, what the research found, a launch plan and a results sheet. Built from the specs, the references and
-// handover.json, along with kit/copy.csv.
+// kit/index.html, the page the user opens at the end: every ad with its video playing (an Apple set with its
+// screens), the ad it follows, its copy and files, what the research found, a launch plan and a results sheet. Built
+// from the specs, the references and handover.json, along with kit/copy.csv.
 import { writeFileSync, readFileSync, existsSync, copyFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { extname } from 'node:path'
-import { kit, project, brand, fileUrl, loadSpecs, headlineFor, references, refStill, isVideo, ensure } from './page.mjs'
+import { kit, project, brand, fileUrl, loadSpecs, headlineFor, references, refStill, isVideo, ensure, isApple, shotFiles } from './page.mjs'
 import { mark } from './parts.mjs'
 
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -22,10 +22,12 @@ const LAYOUT_NAMES = { lock: 'Lock screen', notes: 'Notes', reminders: 'Reminder
 const CTA = { LEARN_MORE: 'Learn more', GET_STARTED: 'Get started', SUBSCRIBE: 'Subscribe', SIGN_UP: 'Sign up', DOWNLOAD: 'Download', INSTALL_MOBILE_APP: 'Install now', SHOP_NOW: 'Shop now', TRY_IT: 'Try it' }
 
 // An ad's files in one language (a translated headline's renders live in lang/<xx>/), keeping the ones that exist.
+// shots: an Apple set's screens, in order.
 const filesOf = (id, lang) => {
   const dir = lang === 'en' ? '' : `lang/${lang}/`
   const files = { feed: `${dir}feed/${id}.png`, story: `${dir}story/${id}.png`, feedVideo: `${dir}video/feed/${id}.mp4`, storyVideo: `${dir}video/story/${id}.mp4` }
-  return Object.fromEntries(Object.entries(files).map(([k, f]) => [k, existsSync(kit + f) ? f : '']))
+  const shots = shotFiles(`${kit}${dir}appstore/`, id).map(f => `${dir}appstore/${f}`)
+  return { ...Object.fromEntries(Object.entries(files).map(([k, f]) => [k, existsSync(kit + f) ? f : ''])), shots }
 }
 
 // Opens the page in the default browser. Where there is none (CI, a remote shell) the printed path is all there is.
@@ -48,7 +50,9 @@ export const gallery = ({ open = false } = {}) => {
 
   // every language each ad was rendered in, English first: its files and its headline
   const inLang = (a, l) => ({ ...filesOf(a.id, l), headline: plain(headlineFor(a, l === 'en' ? '' : l)) })
-  const media = Object.fromEntries(ads.map(a => [a.id, Object.fromEntries(['en', ...Object.keys(a.translations ?? {})].map(l => [l, inLang(a, l)]).filter(([l, f]) => l === 'en' || f.feed))]))
+  const media = Object.fromEntries(ads.map(a => [a.id, Object.fromEntries(['en', ...Object.keys(a.translations ?? {})].map(l => [l, inLang(a, l)]).filter(([l, f]) => l === 'en' || f.feed || f.shots.length))]))
+  const apple = ads.filter(isApple)
+  const meta = ads.filter(a => !isApple(a))
   const secs = Object.fromEntries(ads.map(a => [a.id, seconds(media[a.id].en.storyVideo || media[a.id].en.feedVideo)]))
   const langs = [...new Set(ads.flatMap(a => Object.keys(a.translations ?? {})))]
   // what kind of ad each one is: the format its spec names, or its phone screen
@@ -66,9 +70,9 @@ export const gallery = ({ open = false } = {}) => {
     return { ...r, media, picture: local || media || '' }
   }
   const rows = ads.map(a => ({
-    id: a.id, wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? `${refs[a.reference].app}, ${refs[a.reference].running_days} days` : '', image_headline: plain(a.headline),
+    id: a.id, channel: isApple(a) ? 'apple' : 'meta', search: a.search ?? '', wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? `${refs[a.reference].app}, ${refs[a.reference].running_days} days` : '', image_headline: plain(a.headline),
     primary_text: a.copy?.primary_text ?? '', headline: a.copy?.headline ?? '', description: a.copy?.description ?? '', cta: a.copy?.cta ?? '', url: a.copy?.url ?? '',
-    feed_png: media[a.id].en.feed, story_png: media[a.id].en.story, feed_mp4: media[a.id].en.feedVideo, story_mp4: media[a.id].en.storyVideo,
+    feed_png: media[a.id].en.feed, story_png: media[a.id].en.story, feed_mp4: media[a.id].en.feedVideo, story_mp4: media[a.id].en.storyVideo, appstore_png: media[a.id].en.shots.join(' '),
     video_seconds: secs[a.id]?.toFixed(1) ?? '',
     ...Object.fromEntries(langs.map(l => [`headline_${l}`, plain(headlineFor(a, l))])),
   }))
@@ -76,9 +80,9 @@ export const gallery = ({ open = false } = {}) => {
 
   const made = Object.values(media).flatMap(m => Object.values(m))
   const rendered = [...new Set(Object.values(media).flatMap(m => Object.keys(m)))]
-  const images = made.reduce((n, f) => n + !!f.feed + !!f.story, 0)
+  const images = made.reduce((n, f) => n + !!f.feed + !!f.story + f.shots.length, 0)
   const videos = made.reduce((n, f) => n + !!f.feedVideo + !!f.storyVideo, 0)
-  const folders = ['feed/', 'story/', ...(videos ? ['video/'] : []), ...(rendered.length > 1 ? ['lang/'] : [])].map(f => `<b>${f}</b>`)
+  const folders = [...(meta.length ? ['feed/', 'story/'] : []), ...(apple.length ? ['appstore/'] : []), ...(videos ? ['video/'] : []), ...(rendered.length > 1 ? ['lang/'] : [])].map(f => `<b>${f}</b>`)
   const waves = [...new Set(ads.map(a => a.wave).filter(Boolean))].sort()
   // a kind is worth a filter only when several ads share it
   const kinds = [...new Set(ads.map(kind).filter(Boolean))].filter(k => ads.filter(a => kind(a) === k).length > 1)
@@ -87,22 +91,27 @@ export const gallery = ({ open = false } = {}) => {
     const m = media[a.id]
     const f = follows(a)
     const file = (kind, label) => `<a class="btn" download target="_blank" data-file="${kind}" href="${m.en[kind]}"${m.en[kind] ? '' : ' hidden'}>${label} ↓</a>`
-    return `<article data-wave="${e(a.wave ?? '')}" data-format="${e(kind(a))}" id="${a.id}" data-lang="en" data-media="${e(JSON.stringify(m))}">
-  <div class="mediawrap"><button class="media" aria-label="Open ${a.id} full size"><img loading="lazy" src="${m.en.feed}" alt="${e(plain(a.headline))}"><video muted playsinline preload="none" tabindex="-1"></video></button><button class="play"${
+    const set = isApple(a)
+    const picture = set
+      ? m.en.shots.slice(0, 3).map((s, i) => `<img loading="lazy" src="${s}" alt="${i ? '' : e(plain(a.headline))}">`).join('')
+      : `<img loading="lazy" src="${m.en.feed}" alt="${e(plain(a.headline))}">`
+    const files = set ? m.en.shots.map((s, i) => `<a class="btn" download target="_blank" data-file="shot${i}" href="${s}">Screen ${i + 1} ↓</a>`).join('') : `${file('feed', '4:5')}${file('story', '9:16')}${file('feedVideo', '4:5 video')}${file('storyVideo', '9:16 video')}`
+    return `<article${set ? ' class="apple"' : ''} data-wave="${e(a.wave ?? '')}" data-format="${e(kind(a))}" id="${a.id}" data-lang="en" data-media="${e(JSON.stringify(m))}">
+  <div class="mediawrap"><button class="media${set ? ' set' : ''}" aria-label="Open ${a.id} full size">${picture}<video muted playsinline preload="none" tabindex="-1"></video></button><button class="play"${
     secs[a.id] ? '' : ' hidden'
   } aria-label="Play ${a.id} with sound">▶ ${secs[a.id] ? clock(secs[a.id]) : ''}</button></div>
   <div class="meta">
     ${Object.keys(m).length > 1 ? `<div class="langs" role="group" aria-label="Headline language">${Object.keys(m).map(l => `<button data-l="${l}" aria-pressed="${l === 'en'}">${l.toUpperCase()}</button>`).join('')}</div>` : ''}
-    <div class="tags"><span class="tag strong">${a.id}</span>${a.wave ? `<span class="tag">Wave ${e(a.wave)}</span>` : ''}${kind(a) ? `<span class="tag">${e(kind(a))}</span>` : ''}${a.audience ? `<span class="tag">${e(a.audience)}</span>` : ''}</div>
+    <div class="tags"><span class="tag strong">${a.id}</span>${set ? '<span class="tag">Apple Search Ads</span>' : ''}${a.search ? `<span class="tag">Search “${e(a.search)}”</span>` : ''}${a.wave ? `<span class="tag">Wave ${e(a.wave)}</span>` : ''}${kind(a) ? `<span class="tag">${e(kind(a))}</span>` : ''}${a.audience ? `<span class="tag">${e(a.audience)}</span>` : ''}</div>
     <h3>${e(plain(a.headline))}</h3>
     ${a.idea ? `<p class="idea">${e(a.idea)}</p>` : ''}
     ${
       f
-        ? `<div class="follows">${f.picture ? `<img loading="lazy" src="${e(f.picture)}" data-else="${e(f.media ?? '')}" alt="">` : ''}<p><b>Follows ${/^[aeiou]/i.test(f.app) ? 'an' : 'a'} ${e(f.app)} ad that has run ${e(f.running_days)} days</b>${f.structure ? `<span>${e(f.structure)}</span>` : ''}${f.link ? `<a href="${e(f.link)}" target="_blank" rel="noopener">See that ad ↗</a>` : ''}</p></div>`
+        ? `<div class="follows">${f.picture ? `<img loading="lazy" src="${e(f.picture)}" data-else="${e(f.media ?? '')}" alt="">` : ''}<p><b>Follows ${/^[aeiou]/i.test(f.app) ? 'an' : 'a'} ${e(f.app)} ${isApple(a) ? 'set that ran' : 'ad that has run'} ${e(f.running_days)} days</b>${f.structure ? `<span>${e(f.structure)}</span>` : ''}${f.link ? `<a href="${e(f.link)}" target="_blank" rel="noopener">${isApple(a) ? 'See that app on AppKittie' : 'See that ad'} ↗</a>` : ''}</p></div>`
         : ''
     }
     ${c.primary_text ? `<div class="post"><p>${e(c.primary_text)}</p><div class="foot"><div><b>${e(c.headline)}</b><span>${e(c.description)}</span></div><span class="cta">${CTA[c.cta] ?? e(c.cta)}</span></div></div>` : ''}
-    <div class="actions">${c.primary_text ? `<button data-copy="${e(c.primary_text)}">Copy text</button>` : ''}${c.url ? `<button data-copy="${e(c.url)}">Copy URL</button>` : ''}${file('feed', '4:5')}${file('story', '9:16')}${file('feedVideo', '4:5 video')}${file('storyVideo', '9:16 video')}</div>
+    <div class="actions">${c.primary_text ? `<button data-copy="${e(c.primary_text)}">Copy text</button>` : ''}${c.url ? `<button data-copy="${e(c.url)}">Copy URL</button>` : ''}${files}</div>
     ${a.facts?.length || a.translations || c.url ? `<details><summary>Data, translations, link</summary>
       ${a.facts?.length ? `<ul class="facts">${a.facts.map(f => `<li>${e(f)}</li>`).join('')}</ul>` : ''}
       ${a.translations ? `<p class="muted">${Object.keys(a.translations).map(l => `<b>${l}</b> ${e(plain(headlineFor(a, l)))}`).join(' · ')}</p>` : ''}
@@ -137,6 +146,7 @@ button:hover,.btn:hover{border-color:var(--brand);text-decoration:none}button[ar
 article{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:12px}
 .mediawrap{position:relative}.media{all:unset;cursor:zoom-in;display:block;position:relative;width:100%;aspect-ratio:4/5;background:var(--tint)}.media:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.media video{opacity:0;transition:opacity .18s}.playing .media video{opacity:1}
+.media.set{box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:auto;padding:14px}.media.set img{position:static;width:100%;height:auto;aspect-ratio:1290/2796;border-radius:10px;box-shadow:0 0 0 1px rgba(11,18,32,.08)}
 .play{position:absolute;right:12px;bottom:12px;background:rgba(11,18,32,.78);border-color:transparent;color:#fff;backdrop-filter:blur(6px)}.play:hover{background:var(--brand);border-color:var(--brand)}
 .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .langs{display:flex;gap:4px}.langs button{padding:5px 9px;font-size:12px}
@@ -172,8 +182,12 @@ input[type=number]{width:88px;border:1px solid var(--line);border-radius:8px;pad
 </style></head><body>
 <nav><strong>${mark(32)}${e(brand.name)} ads</strong><a href="#ads">Ads</a>${found.length ? '<a href="#research">Research</a>' : ''}<a href="#plan">Launch plan</a><a href="#results">Results</a>${rows.length ? '<a href="copy.csv" download target="_blank">copy.csv ↓</a>' : ''}</nav>
 <main>
-<header><h1>${ads.length === 1 ? '1 ad' : `${ads.length} ads, <em>each a different idea</em>`}</h1>
-<p>${Object.keys(refs).length ? `${ads.length === 1 ? 'It follows an ad' : 'Each one follows an ad'} that has kept running in this market, rebuilt with your own product, words and numbers. ` : ''}${ads.length === 1 ? 'It' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}</p>
+<header><h1>${
+    !meta.length ? (apple.length === 1 ? '1 Apple Search Ads set' : `${apple.length} Apple Search Ads sets, <em>one for each search</em>`) : ads.length === 1 ? '1 ad' : `${ads.length} ads, <em>each a different idea</em>`
+  }</h1>
+<p>${Object.keys(refs).length ? `${ads.length === 1 ? 'It follows' : 'Each one follows'} ${meta.length ? 'an ad' : 'a set'} that has kept running in this market, rebuilt with your own product, words and numbers. ` : ''}${
+    meta.length ? `${meta.length === 1 ? 'The ad' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}` : ''
+  }${apple.length ? `${meta.length ? ' ' : ''}An Apple set is the App Store screenshots a search shows under your app (the first three), 1290x2796, for one custom product page. Click a set to see each screen full size.` : ''}</p>
 <p class="made">${[count(images, 'image'), ...(videos ? [count(videos, 'video')] : []), ...(rendered.length > 1 ? [`${rendered.length} languages (${rendered.map(l => l.toUpperCase()).join(', ')})`] : [])].map(t => `<b>${t}</b>`).join(' · ')}. The files are next to this page, in ${folders.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
 </header>
 
@@ -194,16 +208,26 @@ ${
 ${sources.length ? `<p class="muted">The detail is in the ads folder: ${sources.join(' and ')}</p>` : ''}</section>`
     : ''
 }
-<section id="plan"><h2>Launch plan</h2><p class="muted">Ten rules from an operator who ran 589 Meta ads in 4 weeks, turned into steps.</p>
+<section id="plan"><h2>Launch plan</h2><p class="muted">${meta.length ? 'Ten rules from an operator who ran 589 Meta ads in 4 weeks, turned into steps.' : 'How the sets go live in App Store Connect and Apple Ads.'}</p>
 ${todo.length ? `<div class="panel" id="todo" style="margin-top:18px"><h3>Before you launch</h3><ul class="todo">${todo.map(t => `<li><label><input type="checkbox" data-todo="${e(t)}"><span>${rich(t)}</span></label></li>`).join('')}</ul></div>` : ''}
-<div class="plan">
+${
+  apple.length
+    ? `${meta.length ? '<h3 style="margin:26px 0 0">Apple Search Ads</h3>' : ''}<div class="plan">
+<div class="panel"><h3>1 · A custom product page per set</h3><p>In App Store Connect, add a custom product page for each set, with its screens in this order. Apple reviews it like your main page, so every screen shows the real app.</p></div>
+<div class="panel"><h3>2 · An ad group per search</h3><p>In Apple Ads, a Search Results campaign per country, with one ad group per set and that set's search terms as exact-match keywords.</p></div>
+<div class="panel"><h3>3 · The ad</h3><p>In each ad group, add an ad that uses the set's custom product page. Searches outside these ad groups keep showing your default page.</p></div>
+<div class="panel"><h3>4 · Seven days, then read it</h3><p>Give each ad group 7 days. Tap-through rate shows whether the screens get the tap; installs per tap and purchases in your own data decide what stays.</p></div>
+</div>${meta.length ? '<h3 style="margin:26px 0 0">Meta</h3>' : ''}`
+    : ''
+}
+${meta.length ? `<div class="plan">
 <div class="panel"><h3>1 · Campaigns and ad sets</h3><p>One campaign per country. One ad set per ad: each ad is its own idea, not a variation. Never add a new ad to a running winner.</p></div>
 <div class="panel"><h3>2 · Seven days</h3><p>Give each ad set 7 days at €50–100 a day. No verdict before day 7 and no budget change more often than every 12 hours.</p></div>
 <div class="panel"><h3>3 · Count your own sales</h3><p>Meta missed 35% of purchases in the original test. Tag every ad's link with its id (utm_content) and count purchases in your own data.</p></div>
 <div class="panel"><h3>4 · Scale or kill</h3><p>Ran out of budget yesterday and profitable: +40%. Profitable with budget left: leave it. Below break-even on day 7 and still below 3 days later: kill.</p></div>
 <div class="panel"><h3>5 · Video</h3><p>A video is the same idea as its image, so it goes in the same ad: the 4:5 image in Feeds, the 9:16 video in Stories and Reels (placement asset customization), with the 9:16 image as the video's thumbnail.</p></div>
 <div class="panel"><h3>6 · Winners</h3><p>A tired winner gets a new look for the same idea. A winner in one country goes to the next with only its words translated${langs.length ? ` (${langs.join(', ')} are ready)` : ''}.</p></div>
-</div></section>
+</div>` : ''}</section>
 
 <section id="results"><h2>Results sheet</h2>
 <p class="muted">Enter each ad set's numbers from Ads Manager and purchases from your own data. The verdict follows the scale-or-kill rule. Entries stay in this browser only; export to keep a copy.</p>
@@ -230,7 +254,8 @@ if (location.protocol === 'file:') {
   $('.made').insertAdjacentHTML('beforeend', ' <span class="where">Folder: <code></code></span>')
   $('.where code').textContent = decodeURIComponent(location.pathname).replace(/[/][^/]*$/, '').replace(/^[/]([A-Za-z]:)/, '$1')
 }
-const files = card => JSON.parse(card.dataset.media)[card.dataset.lang]
+// an Apple set's screens become versions shot0, shot1, … beside the images and videos
+const files = card => { const f = JSON.parse(card.dataset.media)[card.dataset.lang]; (f.shots ?? []).forEach((s, i) => (f['shot' + i] = s)); return f }
 // The picture of the ad a card follows sits next to the page; where it is missing, AppKittie's copy is shown.
 $$('img[data-else]').forEach(i => {
   const other = () => { if (i.dataset.else && i.getAttribute('src') !== i.dataset.else) i.src = i.dataset.else }
@@ -263,7 +288,7 @@ $$('article').forEach(card => {
 
 // The viewer shows one ad full size, in every version that was rendered, and steps through the ads on screen.
 const viewer = $('#viewer'), big = $('img', viewer), film = $('video', viewer)
-const KINDS = [['storyVideo', '9:16 video'], ['feedVideo', '4:5 video'], ['story', '9:16 image'], ['feed', '4:5 image']]
+const KINDS = [['storyVideo', '9:16 video'], ['feedVideo', '4:5 video'], ['story', '9:16 image'], ['feed', '4:5 image'], ...Array.from({ length: 10 }, (_, i) => ['shot' + i, 'Screen ' + (i + 1)])]
 let shown = null, kind = 'storyVideo'
 const view = (card, want = kind) => {
   const f = files(card), have = KINDS.filter(([k]) => f[k])
@@ -273,7 +298,7 @@ const view = (card, want = kind) => {
   shown = card
   kind = (have.find(([k]) => k === want) ?? have[0])[0]
   const video = kind.endsWith('Video'), tall = kind.startsWith('story')
-  viewer.style.setProperty('--r', tall ? 16 / 9 : 1.25)
+  viewer.style.setProperty('--r', kind.startsWith('shot') ? 2796 / 1290 : tall ? 16 / 9 : 1.25)
   film.pause()
   big.hidden = video
   film.hidden = !video
@@ -311,7 +336,7 @@ $$('.langs [data-l]').forEach(b => b.addEventListener('click', () => {
   card.dataset.lang = b.dataset.l
   const f = files(card)
   $$('.langs [data-l]', card).forEach(x => x.setAttribute('aria-pressed', x === b))
-  $('.media img', card).src = f.feed
+  if (f.shots.length) $$('.media img', card).forEach((img, i) => (img.src = f.shots[i] ?? '')); else $('.media img', card).src = f.feed
   $('h3', card).textContent = f.headline
   $('.play', card).hidden = !(f.storyVideo || f.feedVideo)
   $$('[data-file]', card).forEach(a => { a.hidden = !f[a.dataset.file]; a.href = f[a.dataset.file] })

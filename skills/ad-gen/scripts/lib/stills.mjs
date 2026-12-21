@@ -1,7 +1,8 @@
-// Still images (4:5 feed, 9:16 story), the sheets to review them by, and screenshots of a web product.
-import { readdirSync, writeFileSync, existsSync } from 'node:fs'
+// Still images (4:5 feed, 9:16 story, App Store screenshots), the sheets to review them by, and screenshots of a web
+// product.
+import { readdirSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { SIZES, kit, out, project, skill, fileUrl, launch, openAd, loadSpecs, wordsFor, references, refStill, ensure } from './page.mjs'
+import { SIZES, kit, out, project, skill, brand, fileUrl, launch, openAd, loadSpecs, wordsFor, references, refStill, ensure, isApple, sizesFor, shotFiles } from './page.mjs'
 
 // Text on the screen that the thumb or a front prop paints over. Runs in the page: the hand's shapes are made
 // hit-testable, then each line of text is probed at its ends and middle.
@@ -36,11 +37,11 @@ const report = (where, warn) => {
   for (const s of warn.over) console.warn(`${where}: "${s}" runs into a phone or a browser (move it, or mark it data-over)`)
   for (const s of warn.small) console.warn(`${where}: "${s}" is too small to read on a phone (24 px at least, or mark it data-fine)`)
   for (const s of warn.zone) console.warn(`${where}: "${s}" sits where Stories and Reels put their buttons (pad with --safe-top and --safe-bottom)`)
+  for (const s of warn.search ?? []) console.warn(`${where}: ${s}; a search result shows the screenshot at a quarter of its size (80 px at least)`)
 }
 
 export const stills = async (ids, { size, lang } = {}) => {
   const specs = loadSpecs(ids)
-  const sizes = size ? [size] : Object.keys(SIZES)
   const browser = await launch()
   let failed = 0
   try {
@@ -49,17 +50,27 @@ export const stills = async (ids, { size, lang } = {}) => {
       const words = wordsFor(ad, lang)
       if (lang && !words) { console.warn(`${ad.id}: no ${lang} in translations`); continue }
       try {
-        for (const sizeName of sizes) {
+        for (const sizeName of size ? [size].filter(s => sizesFor(ad).includes(s)) : sizesFor(ad)) {
           const dir = ensure(lang ? `${kit}lang/${lang}/${sizeName}/` : `${kit}${sizeName}/`)
           const where = `${ad.id} ${sizeName}${lang ? ' ' + lang : ''}`
-          const { lines, size: px, warn } = await openAd(page, ad, sizeName, words, '', lang)
+          const { lines, size: px, warn, shots } = await openAd(page, ad, sizeName, words, '', lang)
           if (warn) report(where, warn)
           else {
             if (lines > 2) console.warn(`${where}: headline runs to ${lines} lines at ${px}px`)
             const covered = await page.evaluate(covers)
             if (covered.length) console.warn(`${where}: the hand or a prop covers "${covered.join('", "')}" (move it with handY or phoneShift)`)
           }
-          await page.locator('.canvas').screenshot({ path: `${dir}${ad.id}.png` })
+          if (!isApple(ad)) {
+            await page.locator('.canvas').screenshot({ path: `${dir}${ad.id}.png` })
+            continue
+          }
+          // an Apple set: each screen is its own screenshot, and last time's extra screens go
+          if (!shots) throw new Error(`ads/${ad.id}.html has no screens: an Apple set is <section data-shot> blocks, one per screenshot`)
+          for (const f of shotFiles(dir, ad.id)) rmSync(dir + f)
+          for (let i = 0; i < shots; i++) {
+            await page.evaluate(i => document.querySelectorAll('.ad > [data-shot]').forEach((s, k) => (s.style.display = k === i ? '' : 'none')), i)
+            await page.locator('.canvas').screenshot({ path: `${dir}${ad.id}-${i + 1}.png` })
+          }
         }
         console.log(`${ad.id} ✓`)
       } catch (e) {
@@ -112,20 +123,61 @@ export const refs = async () => {
   return grid(`${out}references.png`, list.map(r => [refPicture(r), `${r.id} · ${r.app} · ${r.running_days} days`]), 270, 338, 5, 'contain')
 }
 
-// Each ad beside the ad it follows. They should read as the same kind of ad and never as the same ad.
+// Each ad beside the ad it follows. They should read as the same kind of ad and never as the same ad. An Apple set
+// is a row: the set it follows, then its own screens.
 export const compare = async ids => {
   const byId = Object.fromEntries(references().map(r => [r.id, r]))
-  const pairs = loadSpecs(ids).filter(a => byId[a.reference] && existsSync(`${kit}feed/${a.id}.png`))
+  const pairs = loadSpecs(ids).filter(a => byId[a.reference] && (isApple(a) ? shotFiles(`${kit}appstore/`, a.id).length : existsSync(`${kit}feed/${a.id}.png`)))
   if (!pairs.length) throw new Error('nothing to compare: render the ads first, and name a "reference" in each spec')
   ensure(out)
+  // a reference set's screens: the copies saved in the project, else where AppKittie found them
+  const refShots = r => (r.files ?? [r.file]).map((f, i) => (f && existsSync(project + f) ? project + f : (r.screens ?? [r.media])[i])).filter(Boolean)
+  const row = a => {
+    const r = byId[a.reference]
+    const ours = shotFiles(`${kit}appstore/`, a.id).slice(0, 3).map(f => fileUrl(`${kit}appstore/${f}`))
+    return `<figure class="set"><div class="six">${refShots(r).slice(0, 3).map(src => `<img src="${address(src)}">`).join('')}<i></i>${ours.map(src => `<img src="${src}">`).join('')}</div><figcaption>${a.reference} ${r.app}, ${r.running_days} days → ${a.id}${a.search ? ` (search “${a.search}”)` : ''}</figcaption></figure>`
+  }
   // named after the ads asked for, so two people comparing different ads don't overwrite each other's sheet
   return snap(
     `${out}compare${ids.length ? `-${ids.join('-')}` : ''}.png`,
     3 * 580 + 2 * 24 + 40,
     `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#f2f4f8;font:600 14px -apple-system,system-ui;display:grid;grid-template-columns:repeat(3,580px);gap:24px}
-    figure{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}img{width:286px;height:358px;object-fit:contain;background:#fff;display:block;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}figcaption{margin-top:6px}</style>
-    ${pairs.map(a => `<figure><div class="two"><img src="${address(refPicture(byId[a.reference]))}"><img src="${fileUrl(`${kit}feed/${a.id}.png`)}"></div><figcaption>${a.reference} ${byId[a.reference].app}, ${byId[a.reference].running_days} days → ${a.id}</figcaption></figure>`).join('')}`,
+    figure{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}img{width:286px;height:358px;object-fit:contain;background:#fff;display:block;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}figcaption{margin-top:6px}
+    .set{grid-column:1/-1}.six{display:flex;gap:8px}.six img{width:268px;height:581px}.six i{width:24px}</style>
+    ${pairs.map(a => (isApple(a) ? row(a) : `<figure><div class="two"><img src="${address(refPicture(byId[a.reference]))}"><img src="${fileUrl(`${kit}feed/${a.id}.png`)}"></div><figcaption>${a.reference} ${byId[a.reference].app}, ${byId[a.reference].running_days} days → ${a.id}</figcaption></figure>`)).join('')}`,
   )
+}
+
+// Each Apple set as an App Store search shows it, on a phone at its real size (393 points at 3x): the search typed,
+// the app's row with the Ad label, and the first three screenshots, which is all of the set a search shows. This is
+// where the words have to be read. out/serp-<id>.png, one per set.
+export const serp = async (ids, { lang } = {}) => {
+  const sets = loadSpecs(ids).filter(isApple)
+  const dir = lang ? `${kit}lang/${lang}/appstore/` : `${kit}appstore/`
+  const ready = sets.filter(a => shotFiles(dir, a.id).length)
+  if (!ready.length) throw new Error('no Apple sets rendered yet: give a spec "channel": "apple" and run ad-gen render')
+  ensure(out)
+  const made = []
+  for (const a of ready) {
+    const shots = shotFiles(dir, a.id).slice(0, 3).map(f => fileUrl(dir + f))
+    const icon = brand.iconUri ? `<img class="icon" src="${brand.iconUri}">` : `<span class="icon" style="background:${brand.color}"></span>`
+    made.push(
+      await snap(
+        `${out}serp-${a.id}${lang ? `-${lang}` : ''}.png`,
+        1179,
+        `<!doctype html><meta charset="utf-8"><style>body{margin:0;width:1179px;padding:30px 48px 60px;box-sizing:border-box;background:#fff;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;color:#000}
+        .q{height:108px;border-radius:30px;background:#eeeef0;display:flex;align-items:center;gap:22px;padding:0 32px;font-size:51px;color:#000}.q svg{width:46px;height:46px;stroke:#8a8a8e;fill:none;stroke-width:2.4;stroke-linecap:round}
+        .row{display:flex;align-items:center;gap:30px;margin:48px 0 30px}.icon{width:192px;height:192px;border-radius:43px;display:block;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+        .name{flex:1;min-width:0}.name b{display:block;font-size:51px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.name span{display:flex;align-items:center;gap:18px;margin-top:8px;font-size:39px;color:#8a8a8e}
+        .ad{font-style:normal;padding:3px 15px;border-radius:12px;background:#dbe9ff;color:#0a7cff;font-weight:700;font-size:33px}.get{padding:18px 54px;border-radius:999px;background:#eeeef3;color:#0a7cff;font-weight:700;font-size:45px}
+        .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.shots img{width:100%;display:block;border-radius:36px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}</style>
+        <div class="q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>${a.search ?? ''}</div>
+        <div class="row">${icon}<div class="name"><b>${brand.appName ?? brand.name}</b><span><i class="ad">Ad</i>${brand.subtitle ?? ''}</span></div><span class="get">Get</span></div>
+        <div class="shots">${shots.map(src => `<img src="${src}">`).join('')}</div>`,
+      ),
+    )
+  }
+  return made.join('\n')
 }
 
 // A screenshot of a web page as a phone shows it (393x852 pt) or a desktop browser (1280x800, or `width` wide), for

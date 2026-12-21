@@ -1,0 +1,15 @@
+{
+  "id": "S1",
+  "channel": "apple",
+  "search": "video editor",
+  "format": "App screens edge to edge",
+  "reference": "R1",
+  "headline": "Film it messy.",
+  "idea": "The app itself, edge to edge: the take being recorded, Sam on the home screen, a batch of ten. The rating sits in laurels on the first screen.",
+  "facts": [
+    "F01 4.9 stars from 2,823 ratings (App Store, 21 Dec 2026)",
+    "F02 Its own line: \"Film it messy. Post it clean.\" (App Store description)",
+    "F04 Sam 1.0 returns English videos in seconds (App Store description, 1.2 notes)",
+    "F05 Up to 10 videos in one Batch, with a notification when all are ready (App Store description, screenshot 4)"
+  ]
+}

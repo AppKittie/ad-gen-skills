@@ -1,0 +1,15 @@
+{
+  "id": "S4",
+  "channel": "apple",
+  "search": "talking head video",
+  "format": "Full-bleed photo and a tool strip",
+  "reference": "R4",
+  "headline": "Record, Cut, Post",
+  "idea": "One talking-to-camera take through the three steps, each a word in bold over the take, with the tool along the bottom.",
+  "facts": [
+    "F03 Cuts pauses, retakes, rambling and dead air; the home screen: \"Sam cuts your mess-ups, dead space and retakes\"",
+    "F06 Built-in teleprompter; import clips from Photos; add more takes to a session (App Store description)",
+    "F07 Saves to Photos with no watermark (App Store description)",
+    "F08 A 4:00 take cut to 0:30 (CutAI's own example, App Store screenshot 3)"
+  ]
+}
