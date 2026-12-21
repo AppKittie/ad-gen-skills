@@ -145,8 +145,8 @@ Pick one way per machine. Claude Code shows a plugin and a copied skill side by 
 | | Install | Update |
 | --- | --- | --- |
 | **npx** (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode, Windsurf) | `npx appkittie-ad-gen` | `npx appkittie-ad-gen@latest` |
-| **Claude Code plugin** (brings the MCP with it) | `/plugin marketplace add AppKittie/ad-gen-skills`, then `/plugin install ad-gen@ad-gen-skills` | `/plugin marketplace update ad-gen-skills` |
-| **skills CLI** | `npx skills add AppKittie/ad-gen-skills -g` | run it again |
+| **Claude Code plugin** (brings the MCP with it) | `/plugin marketplace add AppKittie/ad-gen-skills`, then `/plugin install ad-gen@ad-gen-skills` | `/plugin marketplace update ad-gen-skills`, then `/plugin` → Installed → Update now (or turn on auto-update under Marketplaces) |
+| **skills CLI** | `npx skills add AppKittie/ad-gen-skills -g` | `npx skills update` |
 | **By hand** | `git clone https://github.com/AppKittie/ad-gen-skills.git` and copy `skills/ad-gen` into `~/.claude/skills/` | `git pull`, copy again |
 
 `npx appkittie-ad-gen`:

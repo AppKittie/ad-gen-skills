@@ -5,8 +5,7 @@
     "url": "https://www.appkittie.com"
   },
   "metadata": {
-    "description": "AppKittie's ad generation skills for Claude Code: ads built like the ones that keep running in your market, from real market data.",
-    "version": "2.1.0"
+    "description": "AppKittie's ad generation skills for Claude Code: ads built like the ones that keep running in your market, from real market data."
   },
   "plugins": [
     {

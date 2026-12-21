@@ -1,4 +1,4 @@
-name: Render the example
+name: Render the example, publish to npm
 
 on:
   push:
@@ -90,3 +90,29 @@ jobs:
         with:
           name: example-kit
           path: ${{ github.workspace }}/my ads/kit
+
+  # On main, once the render job passes: if npm doesn't have package.json's version yet, publish it. npm trusted
+  # publishing (OIDC), so no token is stored anywhere: on npmjs.com the package's trusted publisher is this repo and
+  # this file (render.yml). That setting needs the package to exist, so its first version is published by hand.
+  publish:
+    needs: render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # trusted publishing needs npm 11.5.1 or newer
+      - name: Publish package.json's version unless npm has it
+        run: |
+          V=$(node -p 'require("./package.json").version')
+          if ! npm view appkittie-ad-gen version > /dev/null 2>&1; then
+            echo "::warning::appkittie-ad-gen is not on npm yet: publish $V by hand once (npm publish), then add render.yml as its trusted publisher on npmjs.com"
+          elif npm view "appkittie-ad-gen@$V" version > /dev/null 2>&1; then
+            echo "appkittie-ad-gen@$V is already on npm"
+          else
+            npm publish --access public
+          fi

@@ -59,6 +59,13 @@ A function in the `kinds` of `motion-runtime.js`. It gets the beat and its start
 time) and returns when it ends. It must leave the element exactly as the still has it once it ends, so the last frame
 is always the still. Document it in the beats table in `motion.md`.
 
+## Release a new version
+
+Raise `version` in `package.json` in your pull request. When it is merged and CI passes on `main`, the publish job
+puts that version on npm, so `npx appkittie-ad-gen@latest` installs it. The plugin has no version of its own:
+Claude Code takes each commit on `main` as a new one, so plugin users get every merge, and `npx skills update` reads
+the repo too. A merge that leaves the version alone publishes nothing to npm.
+
 ## Before a pull request
 
 - CI renders the example on a clean Ubuntu runner (stills, videos, gallery).
