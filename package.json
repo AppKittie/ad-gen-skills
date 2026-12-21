@@ -1,6 +1,6 @@
 {
   "name": "appkittie-ad-gen",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Ads built like the ones that keep running in your market, for Meta, TikTok and Apple Search Ads, made by your coding agent from AppKittie data. `npx appkittie-ad-gen` installs the ad-gen skill.",
   "keywords": [
     "agent-skills",
