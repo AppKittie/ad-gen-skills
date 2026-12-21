@@ -74,6 +74,8 @@ jobs:
         run: |
           cd "${{ github.workspace }}/ad gen skills"
           TGZ=$(npm pack --pack-destination "$RUNNER_TEMP" | tail -1)
+          # the engine's packages are installed on the user's machine, never shipped
+          if tar -tzf "$RUNNER_TEMP/$TGZ" | grep -E 'node_modules|scripts/package-lock'; then exit 1; fi
           H="$RUNNER_TEMP/home"
           mkdir -p "$H"
           cd "$RUNNER_TEMP"

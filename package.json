@@ -26,7 +26,9 @@
   },
   "files": [
     "bin/",
-    "skills/ad-gen/"
+    "skills/ad-gen/",
+    "!skills/ad-gen/scripts/node_modules/",
+    "!skills/ad-gen/scripts/package-lock.json"
   ],
   "engines": {
     "node": ">=18"
