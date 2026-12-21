@@ -70,6 +70,17 @@ jobs:
           node "$ENGINE/ad-gen.mjs" gallery
           for s in S1 S2 S3 S4 S5; do for n in 1 2 3; do test -f "kit/appstore/$s-$n.png"; done; done
           node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' kit/index.html
+      - name: Install it the way users do, with npx appkittie-ad-gen
+        run: |
+          cd "${{ github.workspace }}/ad gen skills"
+          npm pack --pack-destination "$RUNNER_TEMP"
+          H="$RUNNER_TEMP/home"
+          mkdir -p "$H"
+          cd "$RUNNER_TEMP"
+          HOME="$H" npx --yes --package=./appkittie-ad-gen-*.tgz appkittie-ad-gen --no-mcp
+          test -f "$H/.agents/skills/ad-gen/SKILL.md"
+          test -L "$H/.claude/skills/ad-gen"
+          test -f "$H/.claude/skills/ad-gen/scripts/node_modules/playwright-core/package.json"
       - name: Check the page's script parses
         run: |
           node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' "$ADS/kit/index.html"

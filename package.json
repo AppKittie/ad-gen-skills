@@ -1,8 +1,36 @@
 {
-  "name": "ad-gen-skills",
-  "private": true,
-  "description": "Claude Code plugin: the ad-gen skill. Claude Code installs this dependency when the plugin is installed.",
+  "name": "appkittie-ad-gen",
+  "version": "2.1.0",
+  "description": "Ads built like the ones that keep running in your market, for Meta, TikTok and Apple Search Ads, made by your coding agent from AppKittie data. `npx appkittie-ad-gen` installs the ad-gen skill.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "ads",
+    "ad-creatives",
+    "meta-ads",
+    "apple-search-ads",
+    "app-store",
+    "appkittie"
+  ],
+  "homepage": "https://github.com/AppKittie/ad-gen-skills#readme",
+  "bugs": "https://github.com/AppKittie/ad-gen-skills/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AppKittie/ad-gen-skills.git"
+  },
   "license": "MIT",
+  "author": "AppKittie (https://www.appkittie.com)",
+  "bin": {
+    "appkittie-ad-gen": "bin/install.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/ad-gen/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "playwright-core": "1.66.0"
   }

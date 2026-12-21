@@ -6,7 +6,8 @@ Tags, phone screens, motion beats and fixes are all welcome. Open an issue first
 
 ```
 skills/ad-gen/SKILL.md              the skill: what Claude reads first
-skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch
+skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch,
+                                    apple-ads (Apple Search Ads sets)
 skills/ad-gen/scripts/ad-gen.mjs    the CLI
 skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts.mjs (phone screens), parts.mjs (phone, hand),
                                     kit.css, motion-runtime.js (beats, in the page), choreo.mjs (default motion),
@@ -15,6 +16,9 @@ skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts
 skills/ad-gen/assets/scenes/        the cartoon phone style's scenes (SVG + optional motion CSS), wallpapers/
 skills/ad-gen/assets/example/       what `ad-gen new --example` copies
 examples/appkittie/                 the example project behind the README
+examples/cutai-apple-ads/           the Apple Search Ads example (ad-gen render there makes its kit/)
+bin/install.mjs                     npx appkittie-ad-gen: copies the skill where agents read skills, runs doctor,
+                                    adds the MCP to Claude Code (package.json publishes bin/ and skills/ad-gen/)
 .claude-plugin/, .mcp.json          the Claude Code plugin and its MCP server
 ```
 
