@@ -10,8 +10,10 @@ Run from your ads folder:  node <skill>/scripts/ad-gen.mjs <command>
   record <url> <file.mp4> [--desk] [--steps "scroll 900 2; click \"text=Pricing\"; wait 1"] [--width] [--hide]
                                      a smooth screen recording of a live web page, to play in a video ad
   refs                               out/references.png: the long-running ads in research/references.json
-  render [ids] [--size feed|story] [--lang xx]       stills: kit/feed/<id>.png (1080x1350), kit/story/<id>.png (1080x1920)
+  render [ids] [--size feed|story] [--lang xx]       stills: kit/feed/<id>.png (1080x1350), kit/story/<id>.png (1080x1920);
+                                     an Apple set: kit/appstore/<id>-1.png, -2.png, … (1290x2796, one per screen)
   compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows
+  serp [ids] [--lang xx]             out/serp-<id>.png: each Apple set as an App Store search shows it, at phone size
   video [ids] [--size s] [--lang xx] [--jobs 4] [--mute]   MP4s: kit/video/<size>/<id>.mp4 (30 fps, H.264, AAC)
   strip <ids> [--size s] [--every 0.5]            frame sheets in out/strip-<id>-<size>.png, to review motion
   still <id> <seconds> [--size feed]              one full-size frame in out/ (9:16 unless --size feed)
@@ -34,7 +36,7 @@ const lang = flag('--lang')
 const jobs = +(flag('--jobs') ?? 1)
 const open = !!flag('--open', false)
 const ids = () => args.filter(a => !a.startsWith('--'))
-if (size && !['feed', 'story'].includes(size)) throw new Error('--size is feed or story')
+if (size && !['feed', 'story', 'appstore'].includes(size)) throw new Error('--size is feed, story or appstore')
 
 let code = 0
 switch (cmd) {
@@ -79,6 +81,11 @@ switch (cmd) {
   case 'refs': {
     const { refs } = await import('./lib/stills.mjs')
     console.log(await refs())
+    break
+  }
+  case 'serp': {
+    const { serp } = await import('./lib/stills.mjs')
+    console.log(await serp(ids(), { lang }))
     break
   }
   case 'compare': {

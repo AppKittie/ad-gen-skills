@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, rmSync, renameSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { spawn, execFileSync } from 'node:child_process'
-import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, wordsFor, isFree, adFile, sceneMotion, ensure, inProject } from './page.mjs'
+import { SIZES, kit, out, project, lib, fileUrl, launch, openAd, loadSpecs, wordsFor, isFree, adFile, sceneMotion, ensure, inProject, isApple } from './page.mjs'
 import { webPage } from './stills.mjs'
 import { DEFAULT_BEATS, freeBeats } from './choreo.mjs'
 import { writeSoundtrack } from './sound.mjs'
@@ -143,8 +143,10 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
 }
 
 export const videos = async (ids, { size, lang, jobs = 1, mute, mode } = {}) => {
-  const specs = loadSpecs(ids)
-  const sizes = size ? [size] : Object.keys(SIZES)
+  // an Apple set is screenshots only: no video
+  const specs = loadSpecs(ids).filter(ad => !isApple(ad))
+  if (ids.length && !specs.length) console.warn(`${ids.join(', ')}: Apple sets have no video`)
+  const sizes = size ? [size] : ['feed', 'story']
   const tasks = specs.flatMap(ad => sizes.map(sizeName => ({ ad, sizeName })))
   const browser = await launch()
   let failed = 0

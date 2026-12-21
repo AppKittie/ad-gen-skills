@@ -21,14 +21,17 @@ body { font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; 
 .sb-icons { width: 78px; height: 14px }
 
 /* ---------- an ad written as its own HTML: ads/<id>.html ---------- */
-/* The canvas is 1080 wide and --h tall: 1350 in 4:5, 1920 in 9:16. In 9:16, --safe-top and --safe-bottom are the
-   bands that Stories and Reels cover with their own buttons (0 in 4:5): keep words and logos out of them. */
-.ad { position: relative; width: 1080px; height: var(--h); overflow: hidden; background: #fff; color: #0b1220;
+/* The canvas is --w wide and --h tall: 1080x1350 in 4:5, 1080x1920 in 9:16, 1290x2796 for an App Store screenshot.
+   In 9:16, --safe-top and --safe-bottom are the bands that Stories and Reels cover with their own buttons (0 in the
+   others): keep words and logos out of them. */
+.ad { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: #fff; color: #0b1220;
   font-family: -apple-system, 'SF Pro Display', Inter, system-ui, sans-serif; font-size: 36px; line-height: 1.25 }
 .ad img { display: block }
 .ad [data-fit] { overflow-wrap: break-word }
 /* a video ad's scenes fill the canvas one at a time; <ad-clip> is a video cropped to its box */
 .ad > [data-scene] { position: absolute; inset: 0 }
+/* an Apple set's screens are screenshots of their own, drawn one at a time */
+.ad > [data-shot] { position: absolute; inset: 0; overflow: hidden }
 .clip { position: relative; display: block; flex: none; overflow: hidden }
 .clip > .clip-frames { width: 100%; height: 100%; object-fit: cover }
 /* <ad-phone>: the phone as a block in the layout. cut: only its top part shows, as when it rises from an edge. */
