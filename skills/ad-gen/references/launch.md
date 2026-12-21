@@ -8,13 +8,15 @@ kit/feed/<id>.png          1080×1350 (4:5) for Feeds
 kit/story/<id>.png         1080×1920 (9:16) for Stories and Reels, and the video's thumbnail
 kit/video/story/<id>.mp4   9:16 video for Stories, Reels and TikTok
 kit/video/feed/<id>.mp4    4:5 video, for a later video test in Feeds
-kit/lang/<xx>/…            the same, with the translated headline
+kit/lang/<xx>/…            the same, with its words translated
+kit/refs/                  the pictures of the ads yours follow, for the page
 kit/copy.csv               primary text, headline, description, CTA, URL per ad
 ```
 
 `ad-gen gallery --open` builds the page and opens it in the user's browser. On it, each ad plays its 4:5 video
-once as it scrolls into view; a click opens a viewer with sound that steps through the ads and switches between
-the 9:16 and 4:5 video and image; the language chips swap in a translation's renders. Under the ads it shows
+once as it scrolls into view and names the long-running ad it follows, with that ad's picture and a link to it; a
+click opens a viewer with sound that steps through the ads and switches between the 9:16 and 4:5 video and image;
+the language chips swap in a translation's renders. Under the ads it shows
 `handover.json`'s research findings and its to-do list as a checklist, then the plan below and the results sheet.
 It reads its media from the folders beside it, so send or zip the whole `kit/` folder, not the page alone.
 
@@ -43,11 +45,11 @@ ad set with the video in every placement, same budget, 7 days.
 
 ## Winners
 
-- Tired (cost per purchase creeping up on the same audience): same layout, new scene (rule 9). Change `scene`,
-  re-render, launch as a new ad set.
-- Next country: same ad, headline translated (rule 10). Add `translations` to the spec and run
-  `ad-gen render --lang de` and `ad-gen video --lang de`. Keep the words on the phone in the original
-  language unless the market needs them translated.
+- Tired (cost per purchase creeping up on the same audience): the same idea in a new look (rule 9). Follow
+  another reference with it, and launch it as a new ad set.
+- Next country: same ad, words translated (rule 10). Add `translations` to the spec and run
+  `ad-gen render --lang de` and `ad-gen video --lang de`. A product picture keeps its own language unless the
+  user has one in the market's language.
 
 ## TikTok
 

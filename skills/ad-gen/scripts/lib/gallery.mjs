@@ -1,12 +1,15 @@
-// kit/index.html, the page the user opens at the end: every ad with its video playing, its copy and files, what the
-// research found, a launch plan and a results sheet. Built from the specs and handover.json, along with kit/copy.csv.
-import { writeFileSync, readFileSync, existsSync } from 'node:fs'
+// kit/index.html, the page the user opens at the end: every ad with its video playing, the ad it follows, its copy
+// and files, what the research found, a launch plan and a results sheet. Built from the specs, the references and
+// handover.json, along with kit/copy.csv.
+import { writeFileSync, readFileSync, existsSync, copyFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { kit, project, brand, fileUrl, loadSpecs, headlineFor, ensure } from './page.mjs'
+import { extname } from 'node:path'
+import { kit, project, brand, fileUrl, loadSpecs, headlineFor, references, refStill, isVideo, ensure } from './page.mjs'
 import { mark } from './parts.mjs'
 
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const plain = s => String(s ?? '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+// a line broken after a hyphen stays one word: "Wahnsinns-<br>Datenbank"
+const plain = s => String(s ?? '').replace(/-<br\s*\/?>/g, '-').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const csvCell = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
 const seconds = file => {
   if (!file) return null
@@ -48,12 +51,26 @@ export const gallery = ({ open = false } = {}) => {
   const media = Object.fromEntries(ads.map(a => [a.id, Object.fromEntries(['en', ...Object.keys(a.translations ?? {})].map(l => [l, inLang(a, l)]).filter(([l, f]) => l === 'en' || f.feed))]))
   const secs = Object.fromEntries(ads.map(a => [a.id, seconds(media[a.id].en.storyVideo || media[a.id].en.feedVideo)]))
   const langs = [...new Set(ads.flatMap(a => Object.keys(a.translations ?? {})))]
+  // what kind of ad each one is: the format its spec names, or its phone screen
+  const kind = a => a.format ?? LAYOUT_NAMES[a.layout] ?? a.layout ?? ''
+  // the ad each one follows. Its picture is copied next to the page, so the kit folder can be sent whole.
+  const refs = Object.fromEntries(references().map(r => [r.id, r]))
+  const follows = a => {
+    const r = refs[a.reference]
+    if (!r) return null
+    // a video reference shows as a sheet of its frames
+    const still = refStill(r)
+    const local = still ? `refs/${r.id}${extname(still)}` : ''
+    if (local) copyFileSync(still, ensure(kit + 'refs/') + `${r.id}${extname(still)}`)
+    const media = isVideo(r.media) ? '' : r.media
+    return { ...r, media, picture: local || media || '' }
+  }
   const rows = ads.map(a => ({
-    id: a.id, wave: a.wave ?? '', idea: a.idea ?? '', layout: a.layout, image_headline: plain(a.headline),
+    id: a.id, wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? `${refs[a.reference].app}, ${refs[a.reference].running_days} days` : '', image_headline: plain(a.headline),
     primary_text: a.copy?.primary_text ?? '', headline: a.copy?.headline ?? '', description: a.copy?.description ?? '', cta: a.copy?.cta ?? '', url: a.copy?.url ?? '',
     feed_png: media[a.id].en.feed, story_png: media[a.id].en.story, feed_mp4: media[a.id].en.feedVideo, story_mp4: media[a.id].en.storyVideo,
     video_seconds: secs[a.id]?.toFixed(1) ?? '',
-    ...Object.fromEntries(langs.map(l => [`headline_${l}`, plain(a.translations?.[l])])),
+    ...Object.fromEntries(langs.map(l => [`headline_${l}`, plain(headlineFor(a, l))])),
   }))
   if (rows.length) writeFileSync(kit + 'copy.csv', [Object.keys(rows[0]).join(','), ...rows.map(r => Object.values(r).map(csvCell).join(','))].join('\n') + '\n')
 
@@ -63,25 +80,32 @@ export const gallery = ({ open = false } = {}) => {
   const videos = made.reduce((n, f) => n + !!f.feedVideo + !!f.storyVideo, 0)
   const folders = ['feed/', 'story/', ...(videos ? ['video/'] : []), ...(rendered.length > 1 ? ['lang/'] : [])].map(f => `<b>${f}</b>`)
   const waves = [...new Set(ads.map(a => a.wave).filter(Boolean))].sort()
-  const layouts = [...new Set(ads.map(a => a.layout))]
+  // a kind is worth a filter only when several ads share it
+  const kinds = [...new Set(ads.map(kind).filter(Boolean))].filter(k => ads.filter(a => kind(a) === k).length > 1)
   const card = a => {
     const c = a.copy ?? {}
     const m = media[a.id]
+    const f = follows(a)
     const file = (kind, label) => `<a class="btn" download target="_blank" data-file="${kind}" href="${m.en[kind]}"${m.en[kind] ? '' : ' hidden'}>${label} ↓</a>`
-    return `<article data-wave="${e(a.wave ?? '')}" data-layout="${a.layout}" id="${a.id}" data-lang="en" data-media="${e(JSON.stringify(m))}">
+    return `<article data-wave="${e(a.wave ?? '')}" data-format="${e(kind(a))}" id="${a.id}" data-lang="en" data-media="${e(JSON.stringify(m))}">
   <div class="mediawrap"><button class="media" aria-label="Open ${a.id} full size"><img loading="lazy" src="${m.en.feed}" alt="${e(plain(a.headline))}"><video muted playsinline preload="none" tabindex="-1"></video></button><button class="play"${
     secs[a.id] ? '' : ' hidden'
   } aria-label="Play ${a.id} with sound">▶ ${secs[a.id] ? clock(secs[a.id]) : ''}</button></div>
   <div class="meta">
     ${Object.keys(m).length > 1 ? `<div class="langs" role="group" aria-label="Headline language">${Object.keys(m).map(l => `<button data-l="${l}" aria-pressed="${l === 'en'}">${l.toUpperCase()}</button>`).join('')}</div>` : ''}
-    <div class="tags"><span class="tag strong">${a.id}</span>${a.wave ? `<span class="tag">Wave ${e(a.wave)}</span>` : ''}<span class="tag">${LAYOUT_NAMES[a.layout] ?? a.layout}</span>${a.audience ? `<span class="tag">${e(a.audience)}</span>` : ''}</div>
+    <div class="tags"><span class="tag strong">${a.id}</span>${a.wave ? `<span class="tag">Wave ${e(a.wave)}</span>` : ''}${kind(a) ? `<span class="tag">${e(kind(a))}</span>` : ''}${a.audience ? `<span class="tag">${e(a.audience)}</span>` : ''}</div>
     <h3>${e(plain(a.headline))}</h3>
     ${a.idea ? `<p class="idea">${e(a.idea)}</p>` : ''}
+    ${
+      f
+        ? `<div class="follows">${f.picture ? `<img loading="lazy" src="${e(f.picture)}" data-else="${e(f.media ?? '')}" alt="">` : ''}<p><b>Follows ${/^[aeiou]/i.test(f.app) ? 'an' : 'a'} ${e(f.app)} ad that has run ${e(f.running_days)} days</b>${f.structure ? `<span>${e(f.structure)}</span>` : ''}${f.link ? `<a href="${e(f.link)}" target="_blank" rel="noopener">See that ad ↗</a>` : ''}</p></div>`
+        : ''
+    }
     ${c.primary_text ? `<div class="post"><p>${e(c.primary_text)}</p><div class="foot"><div><b>${e(c.headline)}</b><span>${e(c.description)}</span></div><span class="cta">${CTA[c.cta] ?? e(c.cta)}</span></div></div>` : ''}
     <div class="actions">${c.primary_text ? `<button data-copy="${e(c.primary_text)}">Copy text</button>` : ''}${c.url ? `<button data-copy="${e(c.url)}">Copy URL</button>` : ''}${file('feed', '4:5')}${file('story', '9:16')}${file('feedVideo', '4:5 video')}${file('storyVideo', '9:16 video')}</div>
     ${a.facts?.length || a.translations || c.url ? `<details><summary>Data, translations, link</summary>
       ${a.facts?.length ? `<ul class="facts">${a.facts.map(f => `<li>${e(f)}</li>`).join('')}</ul>` : ''}
-      ${a.translations ? `<p class="muted">${Object.entries(a.translations).map(([l, h]) => `<b>${l}</b> ${e(plain(h))}`).join(' · ')}</p>` : ''}
+      ${a.translations ? `<p class="muted">${Object.keys(a.translations).map(l => `<b>${l}</b> ${e(plain(headlineFor(a, l)))}`).join(' · ')}</p>` : ''}
       ${c.url ? `<code>${e(c.url)}</code>` : ''}</details>` : ''}
   </div>
 </article>`
@@ -118,6 +142,8 @@ article{background:#fff;border:1px solid var(--line);border-radius:20px;box-shad
 .langs{display:flex;gap:4px}.langs button{padding:5px 9px;font-size:12px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink2)}.tag.strong{background:var(--brand);color:#fff;font-weight:600}
 .idea{margin:0;color:var(--ink2);font-size:15px}
+.follows{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px;border-radius:12px;background:var(--wash);font-size:14px}
+.follows img{width:64px;height:80px;object-fit:cover;border-radius:7px;background:#fff;display:block}.follows p{margin:0}.follows b,.follows span,.follows a{display:block}.follows span{color:var(--ink2);margin:2px 0}.follows a{font-weight:560}
 .post{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}.post p{margin:0;padding:10px 12px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--tint);padding:9px 12px}.foot b,.foot span{display:block}.foot span{color:var(--ink2);font-size:13px}
 .cta{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--ink)!important}
@@ -147,14 +173,14 @@ input[type=number]{width:88px;border:1px solid var(--line);border-radius:8px;pad
 <nav><strong>${mark(32)}${e(brand.name)} ads</strong><a href="#ads">Ads</a>${found.length ? '<a href="#research">Research</a>' : ''}<a href="#plan">Launch plan</a><a href="#results">Results</a>${rows.length ? '<a href="copy.csv" download target="_blank">copy.csv ↓</a>' : ''}</nav>
 <main>
 <header><h1>${ads.length === 1 ? '1 ad' : `${ads.length} ads, <em>each a different idea</em>`}</h1>
-<p>${ads.length === 1 ? 'It' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video that plays the phone screen and ends on the image. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}</p>
+<p>${Object.keys(refs).length ? `${ads.length === 1 ? 'It follows an ad' : 'Each one follows an ad'} that has kept running in this market, rebuilt with your own product, words and numbers. ` : ''}${ads.length === 1 ? 'It' : 'Each ad'} comes as ${videos ? 'a 4:5 image, a 9:16 image and a video. A video plays once when you reach it. Click an ad to watch it full size with sound.' : 'a 4:5 image for Feeds and a 9:16 image for Stories and Reels. Click an ad to see it full size.'}</p>
 <p class="made">${[count(images, 'image'), ...(videos ? [count(videos, 'video')] : []), ...(rendered.length > 1 ? [`${rendered.length} languages (${rendered.map(l => l.toUpperCase()).join(', ')})`] : [])].map(t => `<b>${t}</b>`).join(' · ')}. The files are next to this page, in ${folders.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
 </header>
 
 <section id="ads">
 <div class="bar">${
     ads.length > 1
-      ? `<div class="filters" role="group" aria-label="Filter ads"><button aria-pressed="true" data-f="all">All ${ads.length}</button>${waves.map(w => `<button aria-pressed="false" data-f="wave:${e(w)}">Wave ${e(w)}</button>`).join('')}${layouts.map(l => `<button aria-pressed="false" data-f="layout:${l}">${LAYOUT_NAMES[l] ?? l}</button>`).join('')}</div>`
+      ? `<div class="filters" role="group" aria-label="Filter ads"><button aria-pressed="true" data-f="all">All ${ads.length}</button>${waves.map(w => `<button aria-pressed="false" data-f="wave:${e(w)}">Wave ${e(w)}</button>`).join('')}${kinds.map(k => `<button aria-pressed="false" data-f="format:${e(k)}">${e(k)}</button>`).join('')}</div>`
       : ''
   }${
     todo.length ? `<a class="go" href="#todo">${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to check before you launch ↓</a>` : ''
@@ -176,7 +202,7 @@ ${todo.length ? `<div class="panel" id="todo" style="margin-top:18px"><h3>Before
 <div class="panel"><h3>3 · Count your own sales</h3><p>Meta missed 35% of purchases in the original test. Tag every ad's link with its id (utm_content) and count purchases in your own data.</p></div>
 <div class="panel"><h3>4 · Scale or kill</h3><p>Ran out of budget yesterday and profitable: +40%. Profitable with budget left: leave it. Below break-even on day 7 and still below 3 days later: kill.</p></div>
 <div class="panel"><h3>5 · Video</h3><p>A video is the same idea as its image, so it goes in the same ad: the 4:5 image in Feeds, the 9:16 video in Stories and Reels (placement asset customization), with the 9:16 image as the video's thumbnail.</p></div>
-<div class="panel"><h3>6 · Winners</h3><p>A tired winner gets a new scene in the same layout. A winner in one country goes to the next with only its headline translated${langs.length ? ` (${langs.join(', ')} are ready)` : ''}.</p></div>
+<div class="panel"><h3>6 · Winners</h3><p>A tired winner gets a new look for the same idea. A winner in one country goes to the next with only its words translated${langs.length ? ` (${langs.join(', ')} are ready)` : ''}.</p></div>
 </div></section>
 
 <section id="results"><h2>Results sheet</h2>
@@ -205,6 +231,11 @@ if (location.protocol === 'file:') {
   $('.where code').textContent = decodeURIComponent(location.pathname).replace(/[/][^/]*$/, '').replace(/^[/]([A-Za-z]:)/, '$1')
 }
 const files = card => JSON.parse(card.dataset.media)[card.dataset.lang]
+// The picture of the ad a card follows sits next to the page; where it is missing, AppKittie's copy is shown.
+$$('img[data-else]').forEach(i => {
+  const other = () => { if (i.dataset.else && i.getAttribute('src') !== i.dataset.else) i.src = i.dataset.else }
+  if (i.complete && !i.naturalWidth) other(); else i.addEventListener('error', other, { once: true })
+})
 
 // A card plays its 4:5 video, muted, once when it scrolls into view and again on hover. The video ends on the image.
 const play = card => {
@@ -267,8 +298,8 @@ viewer.addEventListener('close', () => { film.pause(); film.removeAttribute('src
 
 $$('[data-f]').forEach(b => b.addEventListener('click', () => {
   $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b))
-  const [k, v] = b.dataset.f.split(':')
-  $$('article').forEach(a => { a.hidden = k !== 'all' && a.dataset[k] !== v })
+  const at = b.dataset.f.indexOf(':'), k = b.dataset.f.slice(0, at), v = b.dataset.f.slice(at + 1)
+  $$('article').forEach(a => { a.hidden = at > 0 && a.dataset[k] !== v })
 }))
 $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = t, 1200) } catch {}

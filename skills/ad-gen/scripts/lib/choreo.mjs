@@ -1,6 +1,45 @@
 // Default motion for each phone layout, used when a spec has no `video.beats`.
 // Each returns the beats for motion-runtime.js; the selectors are the layout's own classes (layouts.mjs).
+import { isVideo } from './page.mjs'
+
 const nth = i => `:nth-child(${i + 1})`
+
+// Default motion for an ad written as HTML: the first block is there from the first frame, the others arrive one
+// after another (those marked data-in, else the canvas's own children), a number marked data-count counts up as
+// its block lands, then each phone showing a native screen plays its own motion and each video plays.
+// An ad in scenes (sections marked data-scene) does this scene by scene, each from its cut.
+const attr = (tag, name) => tag.match(new RegExp(`\\b${name}=(["'])(.*?)\\1`))?.[2]
+export const freeBeats = (ad, html) => {
+  // in page order, as the page numbers its videos (data-clip) and scenes (data-sn)
+  let n = 0
+  const tags = [...html.matchAll(/<ad-(?:phone|browser|clip)\b([^>]*)>/g)].map(m => ({
+    at: m.index,
+    screen: attr(m[1], 'screen'),
+    clip: isVideo(attr(m[1], 'src')) ? n++ : null,
+    start: +(attr(m[1], 'start') ?? 0),
+  }))
+  const scenes = [...html.matchAll(/<[a-z][\w-]*\s[^>]*?\bdata-scene(?=[\s=>])/gi)].map(m => m.index)
+  const part = (from, to, within) => {
+    const blocks = (html.slice(from, to).match(/\bdata-in\b/g) ?? []).length
+    const moves = blocks || !within
+    const arrived = moves ? 0.3 + Math.max(blocks - 1, 2) * 0.45 : 0.3
+    return [
+      ...(moves ? [{ do: 'arrive', scope: 'page', sel: blocks ? `${within}[data-in]` : '.ad > *', fx: 'rise', at: 0.3, stagger: 0.45, dur: 0.45 }] : []),
+      ...tags
+        .filter(t => t.at >= from && t.at < to)
+        .flatMap(t => {
+          const native = t.screen ? ad.screens?.[t.screen] : null
+          return [
+            // its first beat starts once the blocks have arrived, whatever came before it
+            ...(native ? DEFAULT_BEATS[native.layout](native).map((b, i) => ({ ...b, screen: t.screen, ...(b.at !== undefined ? { at: b.at + arrived } : i ? {} : { at: arrived }) })) : []),
+            ...(t.clip === null ? [] : [{ do: 'play', scope: 'page', sel: `[data-clip="${t.clip}"]`, at: t.start }]),
+          ]
+        }),
+    ]
+  }
+  if (!scenes.length) return part(0, html.length, '')
+  return [{ do: 'scenes', at: 0, list: scenes.map((at, i) => part(at, scenes[i + 1] ?? html.length, `[data-sn="${i}"] `)) }]
+}
 
 export const DEFAULT_BEATS = {
   // Notifications land newest on top, pushing the older ones down: the first alone until ~2 s, then 0.7 s apart.

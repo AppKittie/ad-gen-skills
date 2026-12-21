@@ -1,14 +1,16 @@
 {
   "found": [
-    "PictureThis has kept one Meta video ad running for **691 days** (since 25 Jan 2025, last seen 15 Dec 2026). From about 4 seconds in, a hand holds a phone and the app names a plant: the real product, on a phone, in a hand.",
-    "Gossip Harbor has Meta videos that started on 2 Sep 2024 and still run (834+ days), and CollX an image ad at 673 days. Running that long shows an advertiser kept paying for an ad. It does not prove the ad made a profit.",
-    "Among subscription apps, Imprint started **65 Meta ads** in the 7 days to 17 Dec 2026 and Deepstash started 11. A01 puts that count on a lock screen.",
-    "\"How much does <app> make?\" is a question founders type, and appkittie.com has a page with that title for Cal AI. A02 shows the search and the page's two estimates."
+    "Meta holds about as many long-running image ads as video ads from non-game apps: **60,970** images and **63,437** videos that started 90 or more days earlier and were still being delivered (AppKittie, 18 Dec 2026).",
+    "In 54 of those image ads, from 26 apps, the layouts differ from one advertiser to the next. Each ad here follows one that lasted: Cronometer's, **171 days** (A01), Pocket's, 122 (A02), Sewpal's, 181 (A03), Google Gemini's, 97 (A04), EWA's, 92 (A05), Natural Cycles', 114 (A06), Deepstash's, 113 (A07), Manychat's, 153 and 152 (A08, A10), Spark's, 152 (A09), Paired's, 154 (A11) and Land id's, 154 (A12).",
+    "Left out, because they cannot be rebuilt honestly: quotes and headlines over people's photos (PredictWind, 165 days; Scroll The Bible, 155), selfies and portraits (Disney+, 105; Luxy, 155), cover art (Audioteka, 312), an award badge (Speechify, 153) and last-chance offers (Pocket, up to 143). AppKittie has no deadline to announce, so A07 states the price with none.",
+    "**19 of 20** long-running video ads showed a person on camera or filmed footage. The videos in this kit are the image ads in motion. A founder talking through one real lookup on camera is the format worth shooting."
   ],
   "todo": [
-    "The estimates on the screens are from 15 to 17 Dec 2026. If you launch more than a few weeks later, update the numbers in the specs and in `research/facts.csv`, then render again.",
-    "A01 shows two alert emails. Check their wording against the alerts AppKittie sends today.",
-    "A03 names Claude in its headline. Read Anthropic's brand guidelines before you spend on it.",
-    "Record each visitor's `utm_content` with their purchase before the first day of spend. That is how you count sales per ad in your own data."
+    "Every estimate on these ads was read from appkittie.com on 17-18 Dec 2026. If you launch later, take the pictures again with `ad-gen shot` and update `research/facts.csv`: Cal AI's ad count read 974 and 971 on the same day.",
+    "A10 quotes **Mau Baron** by name, with the words on appkittie.com. Ask him before those words run as a paid ad, and have him approve the German and Spanish wording, which is a translation of what he said.",
+    "A07 states the price. Confirm that **$49 a month billed yearly** and **$79 month to month** are what checkout charges on the day you launch.",
+    "A07 shows `$49` in Spanish too. In much of Latin America that reads as pesos: write US$ there, or keep Spanish to Spain.",
+    "A03, A04 and A05 name other companies' apps with AppKittie's estimates for them. Decide whether you want those names in paid ads.",
+    "Record each visitor's `utm_content` with their purchase before day one, so the results sheet can be filled in."
   ]
 }

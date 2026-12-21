@@ -1,0 +1,35 @@
+{
+  "id": "A11",
+  "format": "Three question cards",
+  "reference": "R11",
+  "headline": "How well do you know your rival?",
+  "idea": "Three questions a founder cannot answer about a competitor, and one place that answers them.",
+  "wave": 2,
+  "audience": "founders with a clear competitor",
+  "facts": [
+    "F21 the plan includes revenue estimates, the ads apps run and their prices (appkittie.com/pricing, 18 Dec 2026)"
+  ],
+  "copy": {
+    "primary_text": "What does the app you compete with earn in a month? Which of its ads has it kept running? What does it charge? appkittie answers all three.",
+    "headline": "How well do you know your rival?",
+    "description": "Revenue, ads and prices",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a11"
+  },
+  "translations": {
+    "de": {
+      "headline": "Wie gut kennst du<br>deine Konkurrenz?",
+      "q1": "Was <b>verdient</b> sie im Monat?",
+      "q2": "Welche <b>Anzeigen</b> laufen noch?",
+      "q3": "Was <b>verlangt</b> sie?",
+      "cta": "Antworten ansehen"
+    },
+    "es": {
+      "headline": "¿Conoces bien<br>a tu rival?",
+      "q1": "¿Cuánto <b>gana</b> al mes?",
+      "q2": "¿Qué <b>anuncios</b> mantiene activos?",
+      "q3": "¿Cuánto <b>cobra</b>?",
+      "cta": "Ver las respuestas"
+    }
+  }
+}

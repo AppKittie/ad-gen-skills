@@ -1,11 +1,14 @@
 // Runs inside the ad page. video.mjs calls Motion.prepare(beats) once, then Motion.seek(t) for every frame.
 // Every beat starts from the finished static ad and works out the "before" state, so the last frame is the still.
-// Beat fields: do, sel, nth, order ('reverse'), at (absolute s) | gap (s after the previous beat ends) | with (true:
-// start with the previous beat), stagger, dur, fx, origin, sound, plus the per-kind options documented in AUTHORING.md.
+// Beat fields: do, sel, nth, skip (leave the first n out), order ('reverse'), at (absolute s) | gap (s after the previous beat ends) | with (true:
+// start with the previous beat), stagger, dur, fx, origin, sound, screen (the native screen it works in, by name),
+// plus the per-kind options documented in motion.md.
 window.Motion = (() => {
-  const root = document.querySelector('.screen')
   const canvas = document.querySelector('.canvas')
-  const S = () => root.getBoundingClientRect().width / 393
+  // the phone's screen; an ad with no phone is its own stage. A beat with `screen` works in that phone instead.
+  const first = document.querySelector('.screen') ?? canvas
+  let root = first
+  const S = scr => scr.getBoundingClientRect().width / 393
   const clamp = p => (p < 0 ? 0 : p > 1 ? 1 : p)
   const ease = {
     linear: p => p,
@@ -30,20 +33,25 @@ window.Motion = (() => {
   let duration = 0
 
   const st = el => {
-    if (!states.has(el)) states.set(el, { o: 1, tx: 0, ty: 0, sc: 1 })
+    // base: a transform the element has of its own (a screenshot's offset), which motion adds to
+    if (!states.has(el)) states.set(el, { o: 1, tx: 0, ty: 0, sc: 1, base: el.style.transform })
     return states.get(el)
   }
   const pick = (beat, scope = root) => {
+    if (beat.els) return beat.els
     let els = [...(beat.scope === 'page' ? canvas : scope).querySelectorAll(beat.sel)].filter(el => !el.closest('.m-compose, .m-before, .m-typing, .m-pop, .m-wake'))
     if (beat.nth !== undefined) els = [els.at(beat.nth)].filter(Boolean)
+    if (beat.skip) els = els.slice(beat.skip)
     if (beat.order === 'reverse') els.reverse()
     if (!els.length) throw new Error(`beat "${beat.do}": nothing matches ${beat.sel}${beat.nth !== undefined ? ` (nth ${beat.nth})` : ''}`)
     return els
   }
+  // an element's box in the points of the phone screen it is on
   const rectIn = el => {
+    const scr = el.closest('.screen') ?? root
     const r = el.getBoundingClientRect()
-    const s = root.getBoundingClientRect()
-    const k = S()
+    const s = scr.getBoundingClientRect()
+    const k = S(scr)
     return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k }
   }
   const textNodes = el => {
@@ -320,7 +328,7 @@ window.Motion = (() => {
         const re = /(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g
         const found = textNodes(el).flatMap(node => [...node.data.matchAll(re)].map(m => ({ node, m })))
         const hit = found.at(beat.which ?? 0)
-        if (!hit) throw new Error(`count: no number${beat.which ? ` #${beat.which}` : ''} in ${beat.sel}`)
+        if (!hit) throw new Error(`count: no number${beat.which ? ` #${beat.which}` : ''} in ${beat.sel ?? 'an element marked data-count'}`)
         const { node, m } = hit
         const orig = node.data
         const commas = m[1].includes(',')
@@ -369,6 +377,21 @@ window.Motion = (() => {
             el.style.fontFeatureSettings = on ? '"tnum" 1' : ''
           }
         })
+      })
+      return end
+    },
+
+    // An ad's own blocks arrive in page order, the first one already there. A number marked data-count in a
+    // block that arrives counts up as the block lands, so it is never readable at 0.
+    arrive(beat, start) {
+      const stagger = beat.stagger ?? 0.45
+      // the first block is already there, so one block alone has nothing to arrive
+      const els = pick(beat).slice(1)
+      if (!els.length) return start
+      let end = kinds.show({ ...beat, els, stagger }, start)
+      els.forEach((el, i) => {
+        const numbers = el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]
+        if (numbers.length) end = Math.max(end, kinds.count({ els: numbers, dur: 1 }, start + i * stagger))
       })
       return end
     },
@@ -554,13 +577,15 @@ window.Motion = (() => {
       return start + dur
     },
 
-    // A screen recording (the recording layout) plays frame by frame, then rests on its last frame, which is the
-    // still. speed: 2 plays it twice as fast.
+    // A video (the recording layout, or a video in <ad-phone>, <ad-browser> or <ad-clip>) plays frame by frame, then
+    // rests on its last frame, which is the still. speed: 2 plays it twice as fast. A video marked sound brings its
+    // audio, at its own speed.
     play(beat, start) {
       const [img] = pick({ sel: '.rec .frames', ...beat })
       const dir = img.dataset.dir
       const count = +img.dataset.count
       const fps = +img.dataset.fps * (beat.speed ?? 1)
+      if ('sound' in img.dataset) events.push({ t: start, kind: 'clip', src: img.dataset.src, from: +img.dataset.from, seconds: count / +img.dataset.fps })
       effects.push(t => {
         const i = Math.min(count, Math.max(1, Math.floor((t - start) * fps) + 1))
         const src = `${dir}${String(i).padStart(5, '0')}.jpg`
@@ -572,25 +597,60 @@ window.Motion = (() => {
       return start + count / fps
     },
 
+    // An ad in scenes (its sections marked data-scene) shows them one after another, with a cut. list[i] holds the
+    // beats of scene i, timed from its cut. A scene lasts its data-scene seconds, else until its beats end plus
+    // `read` seconds (at least `min`). The last one lasts until its beats end; the hold follows.
+    scenes(beat, start) {
+      const els = [...canvas.querySelectorAll(':scope > [data-scene]')]
+      if (!els.length) throw new Error('beat "scenes": the ad has no sections marked data-scene')
+      let t = start
+      let end = start
+      const spans = els.map((el, i) => {
+        const done = run(beat.list?.[i] ?? [], t)
+        const last = i === els.length - 1
+        const len = parseFloat(el.dataset.scene) > 0 && !last ? parseFloat(el.dataset.scene) : Math.max(done - t + (beat.read ?? 1.2), beat.min ?? 2)
+        // the first scene is also what shows before the run starts, so no frame is ever empty
+        const span = [i ? t : -Infinity, last ? Infinity : t + len]
+        end = last ? done : t + len
+        t += len
+        return span
+      })
+      effects.push(now => els.forEach((el, i) => (el.style.display = now >= spans[i][0] && now < spans[i][1] ? '' : 'none')))
+      return end
+    },
+
     // Nothing happens: a pause that later beats can follow with `gap`.
     wait(beat, start) {
       return start + (beat.dur ?? 0.5)
     },
   }
 
-  const prepare = (beats, { hold = 3 } = {}) => {
-    let prevStart = 0
-    let prevEnd = 0
-    let last = 0
+  const screenOf = name => {
+    const scr = canvas.querySelector(`[data-screen="${name}"] .screen`)
+    if (!scr) throw new Error(`no <ad-phone screen="${name}"> in the ad`)
+    return scr
+  }
+  // Works out a list of beats in order, `at` counted from `offset`; returns when the last one ends.
+  const run = (beats, offset = 0) => {
+    let prevStart = offset
+    let prevEnd = offset
+    let last = offset
     for (const beat of beats) {
       const fn = kinds[beat.do]
       if (!fn) throw new Error(`unknown beat "${beat.do}"`)
-      const start = beat.at ?? (beat.with ? prevStart : prevEnd + (beat.gap ?? 0.2))
+      root = beat.screen ? screenOf(beat.screen) : first
+      const start = beat.at !== undefined ? offset + beat.at : beat.with ? prevStart : prevEnd + (beat.gap ?? 0.2)
       const end = fn(beat, start)
       prevStart = start
       prevEnd = end
       last = Math.max(last, end)
     }
+    root = first
+    return last
+  }
+
+  const prepare = (beats, { hold = 3, min = 0 } = {}) => {
+    const last = run(beats)
     // Pressed keys: one shared pop-up balloon, keys tint while held.
     effects.push(t => {
       let pop = null
@@ -603,6 +663,8 @@ window.Motion = (() => {
       if (pop && pop.el.getBoundingClientRect().top > canvas.getBoundingClientRect().height - 170) pop = null
       keyPop.style.display = pop ? 'block' : 'none'
       if (pop) {
+        const scr = pop.el.closest('.screen')
+        if (scr && keyPop.parentElement !== scr) scr.appendChild(keyPop)
         const r = rectIn(pop.el)
         keyPop.style.left = `${r.x - 7}px`
         keyPop.style.top = `${r.y - 58}px`
@@ -612,7 +674,7 @@ window.Motion = (() => {
       }
     })
     // Every caret: solid while its text is being typed, blinking otherwise.
-    root.querySelectorAll('.caret').forEach(el => carets.some(c => c.el === el) || carets.push({ el, busy: [] }))
+    canvas.querySelectorAll('.caret').forEach(el => carets.some(c => c.el === el) || carets.push({ el, busy: [] }))
     effects.push(t => {
       for (const c of carets) {
         if (c.only && !(t >= c.only[0] && t < c.only[1])) { c.el.style.display = 'none'; continue }
@@ -622,7 +684,7 @@ window.Motion = (() => {
         c.el.style.opacity = busy || Math.floor((duration - t) / 0.53) % 2 === 0 ? '' : '0'
       }
     })
-    duration = last + hold
+    duration = Math.max(last + hold, min)
     // Scene and wallpaper motion from motion/<id>.css: paused here, moved by seek().
     const ambient = document.getAnimations()
     ambient.forEach(a => a.pause())
@@ -639,7 +701,8 @@ window.Motion = (() => {
     for (const [el, s] of states) {
       el.style.opacity = s.o >= 1 ? '' : String(s.o)
       el.style.visibility = s.o <= 0.001 ? 'hidden' : ''
-      el.style.transform = s.tx || s.ty || s.sc !== 1 ? `translate(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px) scale(${s.sc.toFixed(4)})` : ''
+      const moved = s.tx || s.ty || s.sc !== 1 ? `translate(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px) scale(${s.sc.toFixed(4)})` : ''
+      el.style.transform = s.base && moved ? `${s.base} ${moved}` : moved || s.base
     }
     // thumb: a quick press and release for every tap
     let press = 0
@@ -652,7 +715,7 @@ window.Motion = (() => {
     const anims = document.getAnimations()
     for (const a of anims) a.currentTime = t * 1000
     // A frame that looks like the last one can reuse its picture.
-    const sig = anims.length ? String(t) : root.innerHTML + '|' + [...states.values()].map(s => `${s.o},${s.tx},${s.ty},${s.sc}`).join(';') + '|' + press
+    const sig = anims.length ? String(t) : canvas.innerHTML + '|' + [...states.values()].map(s => `${s.o},${s.tx},${s.ty},${s.sc}`).join(';') + '|' + press
     const same = sig === lastSig
     lastSig = sig
     return same

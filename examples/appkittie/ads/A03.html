@@ -1,0 +1,53 @@
+<style>
+  .ad { background: #f8f8f8; color: #06110d }
+  .col { height: 100%; display: flex; flex-direction: column; padding-top: calc(64px + var(--safe-top)) }
+  .head { padding: 0 64px }
+  h1 { margin-left: -4px; font-size: 124px; line-height: .98; letter-spacing: -0.05em; font-weight: 800; text-wrap: balance; overflow-wrap: break-word }
+  .sub { margin: 20px 0 0 -2px; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: #069461 }
+  .grid { flex: 1; margin: 30px 64px 0; display: flex; flex-direction: column; gap: 12px }
+  .row { flex: 1; display: flex; gap: 12px }
+  /* A card hides what overflows it, so render reports a name or figure that is too long for it. */
+  .card { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px 16px; border: 2px solid #e1e7e4; border-radius: 26px; background: #fff }
+  .card span { font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: break-word }
+  .card b { font-size: 66px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; color: #069461; white-space: nowrap }
+  .card.you { padding: 17px 19px 15px; border: 3px dashed #069461; background: #e6f7ef }
+  /* The dark footer runs through the bottom band of 9:16; its words stay above the band. */
+  .foot { margin-top: 28px; height: calc(112px + var(--safe-bottom)); padding: 0 64px var(--safe-bottom); display: flex; align-items: center; justify-content: space-between; gap: 32px; background: #020908; color: #fff }
+  .src { font-size: 28px; line-height: 1.3; color: #9fb3aa }
+  .name { display: flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 600; letter-spacing: -0.02em }
+  [data-size=story] .col { padding-top: calc(32px + var(--safe-top)) }
+  [data-size=story] h1 { font-size: 136px }
+  [data-size=story] .foot { height: calc(96px + var(--safe-bottom)) }
+</style>
+<div class="col">
+  <div class="head">
+    <h1 data-in data-t="headline" data-fit="2">How much do top apps make?</h1>
+    <p class="sub" data-in data-t="sub" data-fit="1">Estimated App Store revenue a month</p>
+  </div>
+  <div class="grid">
+    <div class="row" data-in>
+      <div class="card"><span data-t="app1">Duolingo</span><b data-t="rev1">$48.0M</b></div>
+      <div class="card"><span data-t="app2">Hinge</span><b data-t="rev2">$24.0M</b></div>
+      <div class="card"><span data-t="app3">Strava</span><b data-t="rev3">$13.0M</b></div>
+    </div>
+    <div class="row" data-in>
+      <div class="card"><span data-t="app4">MyFitnessPal</span><b data-t="rev4">$10.0M</b></div>
+      <div class="card"><span data-t="app5">Quizlet</span><b data-t="rev5">$4.0M</b></div>
+      <div class="card"><span data-t="app6">Calm</span><b data-t="rev6">$3.0M</b></div>
+    </div>
+    <div class="row" data-in>
+      <div class="card"><span data-t="app7">Cal AI</span><b data-t="rev7">$2.0M</b></div>
+      <div class="card"><span data-t="app8">Headspace</span><b data-t="rev8">$2.0M</b></div>
+      <div class="card"><span data-t="app9">Speechify</span><b data-t="rev9">$2.0M</b></div>
+    </div>
+    <div class="row" data-in>
+      <div class="card"><span data-t="app10">Noom</span><b data-t="rev10">$620.0K</b></div>
+      <div class="card"><span data-t="app11">Character AI</span><b data-t="rev11">$570.0K</b></div>
+      <div class="card you"><span data-t="you" data-fit="1">Your competitor</span><b data-t="yours">$?</b></div>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="src" data-fine data-t="source">appkittie estimates, 17-18 Dec 2026</p>
+    <div class="name"><ad-mark w="48"> appkittie</div>
+  </div>
+</div>

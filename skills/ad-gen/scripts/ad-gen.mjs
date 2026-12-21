@@ -1,18 +1,24 @@
 #!/usr/bin/env node
-// ad-gen: scroll-stopping phone-screen ads, as images and videos. Run it from your ads folder.
-const HELP = `ad-gen: scroll-stopping phone-screen ads, as images and videos.
+// ad-gen: ads built like the ones that keep running in a market, as images and videos. Run it from your ads folder.
+const HELP = `ad-gen: ads built like the ones that keep running in your market, as images and videos.
 Run from your ads folder:  node <skill>/scripts/ad-gen.mjs <command>
 
   doctor [--install]                 check Node, Playwright, a browser and ffmpeg; installs what it safely can
   new [dir] [--example]              start an ads folder (default ./ads); --example copies a finished example
-  scenes                             out/scenes.png: every scene and wallpaper you can use, by name
+  shot <url> <file> [--desk] [--scroll 300] [--width 1440] [--hide ".cookie-banner"]
+                                     a screenshot of a web page as a phone (or a desktop) shows it
+  record <url> <file.mp4> [--desk] [--steps "scroll 900 2; click \"text=Pricing\"; wait 1"] [--width] [--hide]
+                                     a smooth screen recording of a live web page, to play in a video ad
+  refs                               out/references.png: the long-running ads in research/references.json
   render [ids] [--size feed|story] [--lang xx]       stills: kit/feed/<id>.png (1080x1350), kit/story/<id>.png (1080x1920)
+  compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows
   video [ids] [--size s] [--lang xx] [--jobs 4] [--mute]   MP4s: kit/video/<size>/<id>.mp4 (30 fps, H.264, AAC)
   strip <ids> [--size s] [--every 0.5]            frame sheets in out/strip-<id>-<size>.png, to review motion
-  still <id> <seconds> [--size story]             one full-size frame in out/
+  still <id> <seconds> [--size feed]              one full-size frame in out/ (9:16 unless --size feed)
   sheet [feed|story] [--lang xx]                  a contact sheet of the stills in out/
-  gallery [--open]                   kit/index.html, the page to look at: every ad playing its video, copy, files,
-                                     research findings, launch plan, results sheet (+ kit/copy.csv); --open shows it
+  scenes                             out/scenes.png: the scenes and wallpapers of the cartoon phone style
+  gallery [--open]                   kit/index.html, the page to look at: every ad playing its video beside the ad it
+                                     follows, copy, files, findings, launch plan, results sheet (+ kit/copy.csv)
   all [--jobs 4] [--open]            render + video + every language in the specs' translations, then the gallery
 `
 const [cmd, ...rest] = process.argv.slice(2)
@@ -46,6 +52,38 @@ switch (cmd) {
   case 'scenes': {
     const { scenes } = await import('./lib/stills.mjs')
     console.log(await scenes())
+    break
+  }
+  case 'shot': {
+    const { shot } = await import('./lib/stills.mjs')
+    const scroll = +(flag('--scroll') ?? 0)
+    const desk = !!flag('--desk', false)
+    const width = flag('--width')
+    const hide = flag('--hide')
+    const [url, file] = ids()
+    if (!url || !file) throw new Error('shot needs a link and a file, e.g. ad-gen shot https://yoursite.com assets/home.png')
+    console.log(await shot(url, file, { desk, scroll, width: width && +width, hide }))
+    break
+  }
+  case 'record': {
+    const { record } = await import('./lib/video.mjs')
+    const desk = !!flag('--desk', false)
+    const steps = flag('--steps') ?? 'wait 1; scroll 900 2.5; wait 1'
+    const width = flag('--width')
+    const hide = flag('--hide')
+    const [url, file] = ids()
+    if (!url || !file?.endsWith('.mp4')) throw new Error('record needs a link and an .mp4 file, e.g. ad-gen record https://yoursite.com assets/demo.mp4')
+    console.log(await record(url, file, { desk, steps, width: width && +width, hide }))
+    break
+  }
+  case 'refs': {
+    const { refs } = await import('./lib/stills.mjs')
+    console.log(await refs())
+    break
+  }
+  case 'compare': {
+    const { compare } = await import('./lib/stills.mjs')
+    console.log(await compare(ids()))
     break
   }
   case 'render': {

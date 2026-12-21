@@ -1,52 +1,29 @@
 {
   "id": "A06",
-  "layout": "notes",
-  "scene": "snowy-night-desk",
-  "theme": "dark",
-  "headline": "Pick App Store keywords <em>with real numbers</em>",
-  "hand": {"skin": "#a7714b", "shade": "#87573a", "sleeve": "#e07a5f"},
-  "screen": {
-    "clock": "10:32",
-    "title": "Keywords for v1",
-    "stamp": "December 17, 2026 at 10:32 PM",
-    "blocks": [
-      {"p": "Popularity / difficulty (AppKittie, US)"},
-      {
-        "kind": "bullet",
-        "items": [
-          {"t": "habit tracker", "v": "86 / 34"},
-          {"t": "habit builder", "v": "57 / 21"},
-          {"t": "routine planner", "v": "41 / 18"}
-        ]
-      },
-      {"rule": true},
-      {"p": "<mark>habit tracker</mark> in the title, <mark>habit builder</mark> in the subtitle."}
-    ]
-  },
-  "video": {
-    "beats": [
-      {"do": "show", "sel": ".doc > p", "nth": 0, "fx": "rise", "at": 0.2, "dur": 0.3, "sound": "tick"},
-      {"do": "show", "sel": ".doc > .row", "fx": "rise", "gap": 0.2, "stagger": 0.7, "dur": 0.3, "sound": "tick"},
-      {"do": "pulse", "sel": ".doc > .row .v", "nth": 0, "gap": 0.3, "amp": 0.08, "origin": "right center"},
-      {"do": "show", "sel": ".doc > .rule", "fx": "fade", "gap": 0.3, "dur": 0.3, "sound": false},
-      {"do": "show", "sel": ".doc > p", "nth": -1, "fx": "rise", "gap": 0.1, "dur": 0.35, "sound": "tick"}
-    ],
-    "hold": 3.2
-  },
-  "idea": "A founder's own launch note: the App Store keywords to target, with AppKittie's popularity and difficulty.",
+  "format": "One question on a field of colour",
+  "reference": "R06",
+  "headline": "Which of your rival's ads are still running?",
+  "idea": "An ad that a rival keeps paying for is the one worth studying; appkittie shows how long each has run.",
   "wave": 1,
-  "audience": "first-time founders",
+  "audience": "founders about to start paid ads",
   "facts": [
-    "habit tracker: popularity 86, difficulty 34 (AppKittie, US App Store, 17 Dec 2026)",
-    "habit builder: popularity 57, difficulty 21 (AppKittie, US App Store, 17 Dec 2026)",
-    "routine planner: popularity 41, difficulty 18 (AppKittie, US App Store, 17 Dec 2026)"
+    "F04 Cal AI: 974 Meta ads tracked (appkittie.com/apps/cal-ai, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "On the US App Store, \"habit tracker\" scores 86 for popularity and 34 for difficulty (AppKittie, 17 Dec 2026). Check any keyword's popularity, difficulty and top-ranking apps before you write your title.",
-    "headline": "Keyword data for your App Store page",
-    "description": "Popularity and difficulty",
+    "primary_text": "Cal AI has 974 Meta ads tracked on appkittie (18 Dec 2026). The ones worth studying are the ones it keeps running. See every ad an app runs and how long each has been live.",
+    "headline": "See your rival's ads",
+    "description": "And how long each has run",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a06"
   },
-  "translations": {"de": "Wähle App-Store-Keywords <em>nach echten Zahlen</em>", "es": "Elige palabras clave de App Store <em>con datos reales</em>"}
+  "translations": {
+    "de": {
+      "headline": "Welche<br>Anzeigen<br>der Konkurrenz<br>laufen noch?",
+      "sub": "Jede Anzeige einer App und wie lange sie schon läuft."
+    },
+    "es": {
+      "headline": "¿Qué anuncios<br>de tu rival<br>siguen<br>activos?",
+      "sub": "Mira cada anuncio de una app y cuánto tiempo lleva activo."
+    }
+  }
 }

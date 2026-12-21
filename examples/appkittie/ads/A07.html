@@ -1,0 +1,24 @@
+<style>
+  .ad { background: #f8f8f8; color: #06110d }
+  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
+  .plan, h1 { font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; word-spacing: .05em }
+  .plan { margin-top: 44px }
+  h1 b { display: block; margin: 28px 0 36px -20px; font-size: 420px; line-height: .8; font-weight: 900; letter-spacing: -0.055em }
+  .save { margin-top: 34px; max-width: 430px; font-size: 56px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em; word-spacing: .05em; color: #069461 }
+  .terms { margin-top: auto; max-width: 430px; font-size: 38px; line-height: 1.25; font-weight: 500; color: #4b5a54 }
+  .go { margin-top: 28px; padding: 22px 44px; border-radius: 999px; background: #069461; color: #fff; font-size: 36px; font-weight: 700 }
+  .ad .stage { position: absolute; right: 40px; top: 666px }
+  [data-size=story] .col { padding-top: calc(48px + var(--safe-top)); padding-bottom: calc(56px + var(--safe-bottom)) }
+  [data-size=story] .save, [data-size=story] .terms { max-width: 380px }
+  [data-size=story] .stage { top: 924px }
+</style>
+<div class="col">
+  <div class="name"><ad-mark w="64"> appkittie</div>
+  <p class="plan" data-in data-t="plan">One plan.</p>
+  <h1 data-in data-t="headline"><b>$49</b> a month</h1>
+  <p class="save" data-in data-t="save" data-fit="2">38% less<br>than monthly</p>
+  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="465" w-story="530">
+  <p class="terms" data-in data-t="terms" data-fit="2">Billed yearly.<br>$79 month to month.</p>
+  <div class="go" data-in data-t="cta">See the plan</div>
+</div>

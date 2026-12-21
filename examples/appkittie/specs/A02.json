@@ -1,51 +1,29 @@
 {
   "id": "A02",
-  "layout": "search",
-  "scene": "night-train",
-  "theme": "dark",
-  "headline": "How much does that app <em>make a month?</em>",
-  "handY": {"feed": 1330},
-  "hand": {"skin": "#8d5a3b", "shade": "#6e4129", "sleeve": "#e85d75"},
-  "screen": {
-    "clock": "9:16",
-    "query": "how much does cal ai make",
-    "suggestions": ["how much does cal ai make <b>a month</b>", "how much does cal ai make <b>a year</b>"],
-    "card": {
-      "source": "appkittie.com",
-      "path": ["apps", "cal-ai"],
-      "title": "How much does Cal AI make?",
-      "text": "Cal AI revenue and download estimates, historical trends and its business model.",
-      "figs": [["Revenue / month (est.)", "$2.0M"], ["Downloads / month (est.)", "310.0K"]]
-    },
-    "cardTop": 212,
-    "kbSuggestions": ["\"make\"", "makes", "making"]
-  },
-  "video": {
-    "beats": [
-      {"do": "type", "sel": ".bar .box > span", "at": 0.2, "cps": 15, "keys": ".kb .k", "placeholder": "Search"},
-      {"do": "show", "sel": ".sugs .sg", "fx": "fade", "gap": -0.35, "stagger": 0.1, "dur": 0.2},
-      {"do": "tap", "sel": ".sugs .sg", "nth": 0, "gap": 0.35},
-      {"do": "show", "sel": ".card", "fx": "rise", "gap": 0.1},
-      {"do": "count", "sel": ".card .fig .n", "nth": 0, "gap": -0.15, "dur": 1.0},
-      {"do": "count", "sel": ".card .fig .n", "nth": 1, "with": true, "dur": 0.8},
-      {"do": "pulse", "sel": ".card .fig .n", "nth": 0, "gap": 0.6, "origin": "left center"}
-    ],
-    "hold": 3
-  },
-  "idea": "The question every founder types about a hit app, answered by AppKittie's real page for it.",
+  "format": "Big number beside the product",
+  "reference": "R02",
+  "headline": "4.5M+ apps. Yours is in here.",
+  "idea": "The size of the catalogue: whatever app you compete with, its numbers are already there.",
   "wave": 1,
-  "audience": "indie founders",
+  "audience": "founders sizing up a niche",
   "facts": [
-    "Cal AI: est. revenue $2M a month on the App Store (AppKittie, record of 15 Dec 2026)",
-    "Cal AI: est. 310K downloads a month on the App Store (AppKittie, record of 15 Dec 2026)",
-    "appkittie.com/apps/cal-ai: 'How much does Cal AI make?' (live page, checked 17 Dec 2026)"
+    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "Cal AI makes an estimated $2M a month on the App Store, from about 310K downloads a month (AppKittie estimates, 30 days to 15 Dec 2026). Look up the estimated revenue and downloads of 2M+ App Store and Google Play apps.",
-    "headline": "Revenue estimates for 2M+ apps",
-    "description": "App Store and Google Play",
+    "primary_text": "appkittie tracks 4.5M+ iOS and Android apps, with estimated revenue and downloads for each, updated daily. The app you compete with is in there.",
+    "headline": "4.5M+ apps, with their numbers",
+    "description": "Revenue and download estimates",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a02"
   },
-  "translations": {"de": "Wie viel verdient diese App <em>im Monat?</em>", "es": "¿Cuánto gana esa app <em>al mes?</em>"}
+  "translations": {
+    "de": {
+      "headline": "<b>4.5M+</b> <em>Apps.</em> Deine ist dabei.",
+      "sub": "Umsatz- und Download-Schätzungen für jede einzelne, täglich aktualisiert."
+    },
+    "es": {
+      "headline": "<b>4.5M+</b> <em>apps.</em> Incluida la tuya.",
+      "sub": "Estimaciones de ingresos y descargas de cada una, actualizadas a diario."
+    }
+  }
 }

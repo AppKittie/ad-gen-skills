@@ -61,19 +61,27 @@ export const doctor = async ({ install = false } = {}) => {
 
 const STARTER = {
   brand: { name: 'Your app', domain: 'yourapp.com', color: '#2554e8', iconShape: 'app' },
+  // ads/A01.html: the smallest ad that shows how one is written (references/specs.md has the rest)
+  ad: `<style>
+  .ad { background: var(--brand); color: #fff }
+  .col { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: calc(80px + var(--safe-top)) 80px calc(80px + var(--safe-bottom)) }
+  h1 { font-size: 112px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance }
+  .sub { font-size: 44px; line-height: 1.25; opacity: .86; max-width: 800px }
+  .go { align-self: flex-start; padding: 24px 48px; border-radius: 999px; background: #fff; color: var(--brand); font-size: 38px; font-weight: 700 }
+</style>
+<div class="col">
+  <ad-mark w="96">
+  <h1 data-in data-t="headline" data-fit="3">Replace this with one idea</h1>
+  <p class="sub" data-in data-t="sub">One line of proof, with a real number.</p>
+  <div class="go" data-in data-t="cta">See how it works</div>
+</div>
+`,
   spec: {
     id: 'A01',
-    layout: 'lock',
-    scene: 'night-desk',
-    theme: 'dark',
-    headline: 'Replace this with <em>one idea</em>',
-    hand: { skin: '#f1b38b', shade: '#d68e66', sleeve: '#2554e8' },
-    screen: {
-      wallpaper: 'wall-city-night',
-      date: 'Thursday 17 December',
-      time: '21:47',
-      notifications: [{ title: 'Your app', text: 'A notification that shows the product <b>doing its job</b>, with a real number.', when: 'now' }],
-    },
+    format: 'Statement on the brand colour',
+    reference: '',
+    headline: 'Replace this with one idea',
+    idea: '',
     copy: { primary_text: '', headline: '', description: '', cta: 'LEARN_MORE', url: '' },
   },
   // what the gallery page tells the user besides the ads
@@ -83,13 +91,17 @@ const STARTER = {
 export const scaffold = (dir = 'ads', { example = false } = {}) => {
   const root = dir.endsWith('/') ? dir : dir + '/'
   if (existsSync(root) && readdirSync(root).length) throw new Error(`${root} already exists and is not empty`)
-  for (const d of ['specs', 'scenes', 'motion', 'assets', 'research']) mkdirSync(root + d, { recursive: true })
+  for (const d of ['specs', 'ads', 'assets', 'research']) mkdirSync(root + d, { recursive: true })
   if (example) cpSync(skill + 'assets/example/', root, { recursive: true })
   else {
     writeFileSync(root + 'brand.json', JSON.stringify(STARTER.brand, null, 2) + '\n')
+    writeFileSync(root + 'ads/A01.html', STARTER.ad)
     writeFileSync(root + 'specs/A01.json', JSON.stringify(STARTER.spec, null, 2) + '\n')
+    writeFileSync(root + 'research/references.json', '[]\n')
     writeFileSync(root + 'handover.json', JSON.stringify(STARTER.handover, null, 2) + '\n')
   }
+  // other advertisers' ads a run downloads are for looking at, never for committing
+  writeFileSync(root + '.gitignore', 'research/ads/\nkit/refs/\nout/\n')
   console.log(`Made ${root}. Next: cd "${root}" && node "${scripts}ad-gen.mjs" render`)
   return 0
 }

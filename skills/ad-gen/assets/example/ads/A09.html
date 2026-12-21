@@ -1,0 +1,28 @@
+<style>
+  .ad { background: #e6f7ef; color: #06110d }
+  .col { height: 100%; display: flex; flex-direction: column }
+  /* The band is the colour of the chart card's inside, so the crop has no edge. The picture is shown at its own
+     size (1 px of the screenshot = 1 px here) and cut to the first chart, inside the card's rounded corners:
+     the chart's title starts at the text margin. Take the screenshot again and the two offsets change. */
+  .shot { flex: none; padding: calc(38px + var(--safe-top)) 0 34px; background: #070e0d }
+  .shot img { margin-left: 16px; width: 1048px; height: 400px; object-fit: none; object-position: -66px -497px }
+  .field { flex: 1; display: flex; flex-direction: column; padding: 44px 64px calc(56px + var(--safe-bottom)) }
+  /* Chrome does not know ui-serif: Georgia, which every Mac has, is what it draws (bold is its heaviest). */
+  h1, .column { font-family: ui-serif, Georgia, serif }
+  h1 { font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance }
+  .column { margin-top: 28px; font-size: 42px; line-height: 1.32; text-wrap: pretty }
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px }
+  .go { padding: 22px 46px; border-radius: 999px; background: #069461; color: #fff; font-size: 36px; font-weight: 700 }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
+</style>
+<div class="col">
+  <div class="shot"><img src="assets/cal-ai-chart.png" alt=""></div>
+  <div class="field">
+    <h1 data-in data-t="headline" data-fit="3">Do not look up your rival’s revenue before a meeting.</h1>
+    <p class="column" data-in data-t="column" data-fit="5">You will open one app’s page for a minute. It shows what the app earns in a month, how many people download it, the ads it runs and what it charges. Then you will open another.</p>
+    <div class="foot">
+      <div class="go" data-in data-t="cta">Look one up</div>
+      <div class="name"><ad-mark w="52"> appkittie</div>
+    </div>
+  </div>
+</div>

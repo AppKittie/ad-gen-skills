@@ -33,6 +33,33 @@ jobs:
           node "$ENGINE/ad-gen.mjs" render
           node "$ENGINE/ad-gen.mjs" video --jobs 2
           node "$ENGINE/ad-gen.mjs" gallery
+      - name: Render a video ad (scenes, a recording, a clip with sound)
+        run: |
+          V="${{ github.workspace }}/video ad"
+          node "$ENGINE/ad-gen.mjs" new "$V"
+          cd "$V"
+          ffmpeg -v error -f lavfi -i testsrc2=size=640x640:rate=30:duration=3 -f lavfi -i sine=frequency=440:duration=3 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest assets/me.mp4
+          printf '<!doctype html><body style="margin:0;font:48px sans-serif">%s</body>' "$(for i in $(seq 1 40); do printf '<p>Row %s</p>' $i; done)" > page.html
+          node "$ENGINE/ad-gen.mjs" record "$(node -p 'require("url").pathToFileURL(process.argv[1]).href' "$V/page.html")" assets/page.mp4 --steps "wait 0.3; scroll 600 1; wait 0.3"
+          cat > ads/A01.html <<'EOF'
+          <style>
+            .ad { background: #2554e8; color: #fff }
+            .sc { padding: calc(80px + var(--safe-top)) 80px 0 }
+            h1 { font-size: 96px; line-height: 1; font-weight: 800 }
+            .face { position: absolute; right: 80px; bottom: calc(80px + var(--safe-bottom)); border-radius: 50% }
+          </style>
+          <section class="sc" data-scene="2">
+            <h1 data-in data-t="headline">Replace this with one idea</h1>
+            <p data-in>A second block</p>
+          </section>
+          <section class="sc" data-scene>
+            <ad-phone src="assets/page.mp4" w="420" bar="dark" bg="#fff">
+            <ad-clip src="assets/me.mp4" w="300" sound class="face">
+          </section>
+          EOF
+          node "$ENGINE/ad-gen.mjs" render
+          node "$ENGINE/ad-gen.mjs" video --size feed
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 kit/video/feed/A01.mp4 | grep -q audio
       - name: Check the page's script parses
         run: |
           node -e 'const html = require("fs").readFileSync(process.argv[1], "utf8"); new Function(html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>")))' "$ADS/kit/index.html"

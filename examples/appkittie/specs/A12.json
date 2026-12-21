@@ -1,0 +1,31 @@
+{
+  "id": "A12",
+  "format": "Headline over two screens",
+  "reference": "R12",
+  "headline": "Every app. One page.",
+  "idea": "The whole picture of an app on one page, shown as the real page on a desktop and a phone.",
+  "wave": 2,
+  "audience": "growth teams researching a market",
+  "facts": [
+    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)",
+    "F01 Cal AI: est. $2.0M a month on the App Store (18 Dec 2026)",
+    "F06 Cal AI: #10 in US Top Grossing Health & Fitness (18 Dec 2026)"
+  ],
+  "copy": {
+    "primary_text": "Revenue and download estimates, chart ranks, ads and prices for 4.5M+ iOS and Android apps, each on one page.",
+    "headline": "Every app. One page.",
+    "description": "Estimates for 4.5M+ apps",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a12"
+  },
+  "translations": {
+    "de": {
+      "headline": "Jede App.<br><em>Eine Seite.</em>",
+      "sub": "Umsatz, Downloads, Rankings, Anzeigen und Preise für <b>4.5M+ Apps</b>."
+    },
+    "es": {
+      "headline": "Cada app.<br><em>Una página.</em>",
+      "sub": "Ingresos, descargas, rankings, anuncios y precios de <b>4.5M+ apps</b>."
+    }
+  }
+}

@@ -1,57 +1,90 @@
 {
   "id": "A03",
-  "layout": "chat",
-  "scene": "evening-desk-rocket",
-  "theme": "dark",
-  "headline": "Ask Claude which new apps <em>make money</em>",
-  "handY": {"feed": 1420},
-  "hand": {"skin": "#c98b62", "shade": "#a66d47", "sleeve": "#ffd66b"},
-  "screen": {
-    "clock": "11:08",
-    "title": "New fitness apps",
-    "messages": [
-      {"role": "user", "text": "New fitness apps making the most?"},
-      {
-        "role": "ai",
-        "tool": "AppKittie · search_apps",
-        "text": "Released in 2026, est. App Store revenue a month:",
-        "rows": [
-          ["Stella – Manifest Anything", "$300K"],
-          ["Tipple: Alcohol Moderation Pet", "$240K"],
-          ["MacroFactor Workouts", "$180K"],
-          ["Formo – Calorie Counter", "$130K"]
-        ]
-      }
-    ],
-    "input": "Show Stella's Meta ads",
-    "suggestions": ["\"ads\"", "ad", "adds"]
-  },
-  "video": {
-    "beats": [
-      {"do": "compose", "sel": ".thread > :nth-child(1)", "at": 0.2, "cps": 15, "pause": 0.2},
-      {"do": "show", "sel": ".thread > :nth-child(2) .tool", "fx": "fade", "gap": 0.1, "dur": 0.25},
-      {"do": "wait", "dur": 0.1},
-      {"do": "type", "sel": ".thread > :nth-child(2) > p", "unit": "word", "wps": 20, "gap": 0.05},
-      {"do": "show", "sel": ".thread > :nth-child(2) tr", "nth": 0, "fx": "rise", "gap": 0.05, "dur": 0.3, "sound": false},
-      {"do": "pulse", "sel": ".thread > :nth-child(2) tr:first-child td:last-child", "gap": 0.2, "amp": 0.08, "origin": "right center"},
-      {"do": "show", "sel": ".thread > :nth-child(2) tr:nth-child(n+2)", "fx": "rise", "gap": 0.2, "stagger": 0.5, "dur": 0.3, "sound": false},
-      {"do": "type", "sel": ".inputbar .field", "cps": 15, "keys": ".kb .k", "gap": 0.3}
-    ],
-    "hold": 3
-  },
-  "idea": "Ask Claude a market question and get AppKittie's numbers back through the MCP.",
+  "format": "Grid of cards under a count",
+  "reference": "R03",
+  "headline": "How much do top apps make?",
+  "idea": "A wall of well-known apps, each with what it earns in a month: the catalogue at a glance.",
   "wave": 1,
-  "audience": "founders who research with AI",
+  "audience": "app founders and growth marketers",
   "facts": [
-    "Health & Fitness apps released in 2026, App Store, by est. monthly revenue: Stella $300K, Tipple $240K, MacroFactor Workouts $180K, Formo $130K (AppKittie search_apps, 17 Dec 2026)",
-    "Stella - Manifest Anything released 28 Jan 2026 (App Store)"
+    "F08 Duolingo $48.0M",
+    "F09 Hinge $24.0M",
+    "F10 Strava $13.0M",
+    "F11 MyFitnessPal $10.0M",
+    "F12 Quizlet $4.0M",
+    "F13 Calm $3.0M (17 Dec)",
+    "F01 Cal AI $2.0M",
+    "F14 Headspace $2.0M",
+    "F15 Speechify $2.0M (17 Dec)",
+    "F16 Noom $620.0K",
+    "F17 Character AI $570.0K",
+    "All: estimated App Store revenue a month, appkittie.com/apps, 17-18 Dec 2026"
   ],
   "copy": {
-    "primary_text": "Connect the AppKittie MCP and ask Claude about any app market. Asked which Health & Fitness apps released in 2026 make the most, it found Stella, out since 28 January, at an estimated $300K a month (App Store, AppKittie estimates, 17 Dec 2026). Works in Claude, ChatGPT and Cursor.",
-    "headline": "App market data inside Claude",
-    "description": "The AppKittie MCP server",
+    "primary_text": "Duolingo: an estimated $48.0M a month on the App Store. Strava: $13.0M. Calm: $3.0M. appkittie estimates, 30 days to 17-18 Dec 2026. See what the apps in your category earn.",
+    "headline": "How much do top apps make?",
+    "description": "Estimated App Store revenue",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a03"
   },
-  "translations": {"de": "Frag Claude, welche neuen Apps <em>Geld verdienen</em>", "es": "Pregunta a Claude qué apps nuevas <em>ganan dinero</em>"}
+  "translations": {
+    "de": {
+      "headline": "Wie viel verdienen Top-Apps?",
+      "sub": "Geschätzter App-Store-Umsatz pro Monat",
+      "app1": "Duolingo",
+      "rev1": "$48.0M",
+      "app2": "Hinge",
+      "rev2": "$24.0M",
+      "app3": "Strava",
+      "rev3": "$13.0M",
+      "app4": "MyFitnessPal",
+      "rev4": "$10.0M",
+      "app5": "Quizlet",
+      "rev5": "$4.0M",
+      "app6": "Calm",
+      "rev6": "$3.0M",
+      "app7": "Cal AI",
+      "rev7": "$2.0M",
+      "app8": "Headspace",
+      "rev8": "$2.0M",
+      "app9": "Speechify",
+      "rev9": "$2.0M",
+      "app10": "Noom",
+      "rev10": "$620.0K",
+      "app11": "Character AI",
+      "rev11": "$570.0K",
+      "you": "Deine Konkurrenz",
+      "yours": "$?",
+      "source": "Schätzungen von appkittie, 17.-18. Dez. 2026"
+    },
+    "es": {
+      "headline": "¿Cuánto ganan las mejores apps?",
+      "sub": "Ingresos estimados al mes en el App Store",
+      "app1": "Duolingo",
+      "rev1": "$48.0M",
+      "app2": "Hinge",
+      "rev2": "$24.0M",
+      "app3": "Strava",
+      "rev3": "$13.0M",
+      "app4": "MyFitnessPal",
+      "rev4": "$10.0M",
+      "app5": "Quizlet",
+      "rev5": "$4.0M",
+      "app6": "Calm",
+      "rev6": "$3.0M",
+      "app7": "Cal AI",
+      "rev7": "$2.0M",
+      "app8": "Headspace",
+      "rev8": "$2.0M",
+      "app9": "Speechify",
+      "rev9": "$2.0M",
+      "app10": "Noom",
+      "rev10": "$620.0K",
+      "app11": "Character AI",
+      "rev11": "$570.0K",
+      "you": "Tu competencia",
+      "yours": "$?",
+      "source": "Estimaciones de appkittie, 17-18 dic. 2026"
+    }
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "id": "A10",
+  "format": "A customer's words on one colour",
+  "reference": "R10",
+  "headline": "“Insane database of millions of apps, winning ads and viral content”",
+  "idea": "A founder who uses it says what it is, in his own words from appkittie.com.",
+  "wave": 2,
+  "audience": "app founders",
+  "facts": [
+    "F27 the quote and the name are on appkittie.com (18 Dec 2026): Mau Baron, Founder of Prayer Lock"
+  ],
+  "copy": {
+    "primary_text": "\"Appkittie has been helping us a lot by making it easy to discover fast growing apps in our niche and see how they're winning.\" Mau Baron, Founder of Prayer Lock.",
+    "headline": "See what is winning in your niche",
+    "description": "Apps, ads and viral content",
+    "cta": "LEARN_MORE",
+    "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a10"
+  },
+  "translations": {
+    "de": {
+      "headline": "„Wahnsinns-Datenbank mit<br>Millionen Apps,<br>erfolgreichen<br>Anzeigen und<br>viralen Inhalten“",
+      "role": "Gründer von Prayer Lock"
+    },
+    "es": {
+      "headline": "“Increíble base<br>de datos con<br>millones de apps,<br>anuncios<br>ganadores y<br>contenido viral”",
+      "role": "Fundador de Prayer Lock"
+    }
+  }
+}
