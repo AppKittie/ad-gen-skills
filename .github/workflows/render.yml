@@ -73,11 +73,11 @@ jobs:
       - name: Install it the way users do, with npx appkittie-ad-gen
         run: |
           cd "${{ github.workspace }}/ad gen skills"
-          npm pack --pack-destination "$RUNNER_TEMP"
+          TGZ=$(npm pack --pack-destination "$RUNNER_TEMP" | tail -1)
           H="$RUNNER_TEMP/home"
           mkdir -p "$H"
           cd "$RUNNER_TEMP"
-          HOME="$H" npx --yes --package=./appkittie-ad-gen-*.tgz appkittie-ad-gen --no-mcp
+          HOME="$H" npx --yes --package="./$TGZ" appkittie-ad-gen --no-mcp
           test -f "$H/.agents/skills/ad-gen/SKILL.md"
           test -L "$H/.claude/skills/ad-gen"
           test -f "$H/.claude/skills/ad-gen/scripts/node_modules/playwright-core/package.json"
