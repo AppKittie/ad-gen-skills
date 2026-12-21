@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "AppKittie's ad generation skills for Claude Code: ads built like the ones that keep running in your market, from real market data.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "ad-gen",
       "source": "./",
-      "description": "Make ads built like the ones already winning in your market, as images and videos, with the AppKittie MCP."
+      "description": "Make ads built like the ones already winning in your market, as images, videos and Apple Search Ads screenshot sets, with the AppKittie MCP."
     }
   ]
 }
