@@ -1,6 +1,5 @@
+<link rel="stylesheet" href="look.css">
 <style>
-  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
-  @font-face { font-family: 'Source Serif 4'; src: url(assets/fonts/SourceSerif4-Display.woff2) format('woff2'); font-weight: 400 900 }
   .ad { background: #efe8d6; color: #14120c; font-family: 'Source Serif 4', Georgia, serif }
   .col { height: 100%; display: flex; flex-direction: column; padding: calc(44px + var(--safe-top)) 56px calc(52px + var(--safe-bottom)) }
   .plate { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 7px solid #14120c; font-size: 30px; line-height: 1; font-weight: 600 }
@@ -24,6 +23,8 @@
   <div class="foot" data-in><div class="go" data-t="cta">Look one up</div></div>
 </div>
 <script>
+  // drawn once the headline's font is there, because the photo takes the height the words leave
+  document.fonts.load("900 112px 'Source Serif 4'").then(() => {
   // The scene in grey: a meeting that has started, and one cat reading a phone under the table's edge.
   const paper = document.querySelector('.photo canvas'), W = 968, H = Math.round(paper.parentElement.clientHeight)
   const outline = new Path2D('M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z'), face = new Path2D('M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z')
@@ -52,4 +53,5 @@
     const dark = 1 - px[(Math.floor(y) * W + Math.floor(x)) * 4] / 255
     p.beginPath(); p.arc(x, y, Math.sqrt(dark) * step * .72, 0, 7); p.fill()
   }
+  })
 </script>
