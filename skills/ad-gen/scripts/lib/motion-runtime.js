@@ -386,7 +386,7 @@ window.Motion = (() => {
     arrive(beat, start) {
       const stagger = beat.stagger ?? 0.45
       // the first block is already there, so one block alone has nothing to arrive
-      const els = pick(beat).slice(1)
+      const els = pick({ scope: 'page', sel: '[data-in]', ...beat }).slice(1)
       if (!els.length) return start
       let end = kinds.show({ ...beat, els, stagger }, start)
       els.forEach((el, i) => {
