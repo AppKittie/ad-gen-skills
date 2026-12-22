@@ -1,14 +1,14 @@
 ---
 name: ad-gen
-description: Makes ads for an app or online product that are built like the ads already winning in its market. It finds the image ads that rivals have kept running for months with the AppKittie MCP, reads how each one is built, and rebuilds that structure with the user's own product, words and numbers, as 4:5 and 9:16 images and short videos for Meta, Instagram and TikTok, plus copy, translations and a launch plan, all on one page it opens in the browser at the end. It also makes Apple Search Ads, App Store screenshot sets for custom product pages, one set per search, built like the sets rivals kept running. Use when the user wants ads, ad creatives, static or image ads, Reels, Stories or TikTok ads, Apple Search Ads or App Store search ads, "make me ads for my app", "make ads like my competitors run", "remake this ad for my product", or a Meta ad test plan. Not for filming people (talking-head or UGC video) or photoreal AI people.
+description: Makes ads for an app or online product by studying the ads already winning in its market. It finds the image ads rivals have kept running for months with the AppKittie MCP, works out what makes each one hold attention and how it is built, and makes new ads from those lessons with the user's own product, words and numbers: 4:5 and 9:16 images and short videos for Meta, Instagram and TikTok, plus copy, translations and a launch plan, on one page it opens in the browser. It also makes Apple Search Ads: App Store screenshot sets for custom product pages, one per search. Use when the user wants ads, ad creatives, static or image ads, Reels, Stories or TikTok ads, Apple Search Ads, "make me ads for my app", "make ads like my competitors run", "learn from these ads", "remake this ad for my product", or a Meta ad test plan. Not for filming people (talking-head or UGC video) or photoreal AI people.
 ---
 
 # ad-gen
 
 You make paid social ads the way a good performance marketer does: find the ads that the user's rivals have kept
-paying for, work out how each one is built, and rebuild that structure with the user's own product, words, numbers
-and look. Nothing here is a template. Every set starts from the ads that are running in that market this week, so
-no two sets made with this skill look alike.
+paying for, study what makes people look at each one and how it is built, and make new ads from those lessons with the
+user's own product, words, numbers and look. Nothing here is a template, and nothing in these pages says what an ad
+should look like: the ads you collect and the user's own pictures do. So no two sets made with this skill look alike.
 
 You write each ad as HTML and CSS; the engine renders it exactly, as a 4:5 image, a 9:16 image and a 7–15 s video
 that builds up to the image. For Apple Search Ads it renders App Store screenshots instead: a set of 1290x2796 screens
@@ -37,10 +37,11 @@ ad-gen doctor               # checks Node, Playwright, a browser, ffmpeg; instal
 ad-gen new ads              # starts the folder (add --example for a finished example to learn from)
 ad-gen shot <url> <file>    # a picture of a web page as a phone shows it (--desk, --scroll 300, --hide ".x")
 ad-gen record <url> <f.mp4> # a smooth recording of the live site for a video ad (--desk, --steps "scroll 600 2")
-ad-gen refs                 # out/references.png: the long-running ads you are following
+ad-gen refs                 # out/refs-1.png, …: every ad saved in research/ads/, large, at a glance, with its colours
+                            # out/own-1.png, …: the user's own pictures in assets/, the same way
 ad-gen render [ids]         # kit/feed/<id>.png 1080×1350, kit/story/<id>.png 1080×1920, with warnings
                             # (an Apple set: kit/appstore/<id>-1.png, -2.png, … 1290×2796)
-ad-gen compare [ids]        # out/compare.png: each ad beside the ad it follows
+ad-gen compare [ids]        # out/compare.png: each ad beside the ad it follows, and both at a glance
 ad-gen serp [ids]           # out/serp-<id>.png: an Apple set in an App Store search result, at phone size
 ad-gen sheet feed           # a contact sheet of every still
 ad-gen strip <ids>          # out/strip-<id>-<size>.png: frames every 0.5 s, to review motion
@@ -56,7 +57,7 @@ install Google Chrome; if ffmpeg is missing, tell them the command it prints. St
 ## Workflow
 
 When the user wants Apple Search Ads (App Store search ads, custom product pages, screenshots for Apple ads), read
-references/apple-ads.md first: the same five steps, with Apple's own long-running sets as references, one set per
+references/apple-ads.md first: the same six steps, with Apple's own long-running sets as references, one set per
 search, a 1290x2796 canvas and no video. Meta and Apple ads can sit in one ads folder; the page shows both.
 
 ### 1. Brief (references/research.md)
@@ -66,6 +67,7 @@ Get, from the user or the AppKittie MCP (`get_app_detail` takes an App Store/Pla
 - the product, what it does, for whom; the offer and prices **exactly as charged**; the destination URL;
 - countries and language; budget if they know it;
 - the brand: name, domain, colour, icon;
+- ads they already ran or like, if any: they are studied before anything else;
 - pictures of the product: the store screenshots, raw screenshots or a screen recording if the user has them, their
   own photos. For a product on the web, `ad-gen shot` takes them and `ad-gen record` records it in use.
 
@@ -76,27 +78,36 @@ blocks you.
 
 With the AppKittie MCP: the closest competitors (`search_apps`), then their **image ads that started months ago and
 were still being delivered this week** (`search_ads` with `startedBefore`, `endedAfter`, `mediaType: "image"`), one
-competitor at a time so the set spans several advertisers. Download each picture, **open it and look**, and keep the
-6–10 whose structures differ and that you can rebuild honestly in `research/references.json`. Look at their videos
-and organic hooks for opening lines (`list_organic_content`) and at reviews for the users' own words
+competitor at a time so the set spans several advertisers. Download the picture of each of the 12–20 you look at, and
+keep the 6–10 whose structures differ and that you can rebuild honestly in `research/references.json`. Look at their
+videos and organic hooks for opening lines (`list_organic_content`) and at reviews for the users' own words
 (`get_app_reviews`). Collect every number the ads may show in `research/facts.csv` with source and date. Write
 `research/BRIEF.md`. Keep credit use small and report it.
 
-### 3. Ads (references/remakes.md, references/specs.md)
+### 3. Study (references/study.md)
 
-For each reference: write down how it is built, then the ad that follows it: one idea, a headline of about 8 words,
-the proof (a screen, a number, a list), the facts behind it. Show the user the list before building if they want to
+This is where the ads come from, so give it time. `ad-gen refs`, then **open every sheet and look**: at each ad you
+collected and at each picture the user gave you. For each ad write what makes someone look at it (`teaches`), and say
+something particular: "a receipt for a person's identity, with prices" teaches, "strong headline" does not. Then write
+`research/lessons.md`: what you would have made without these ads, the four to seven things several of them do, for each
+one **the thing in this product's world that does the same job**, and the look of the set (grounds, ink, a typeface with
+its file, the one thing only this product has). Put the look in `look.css`.
+
+### 4. Ads (references/remakes.md, references/specs.md)
+
+For each reference: how it is built, then the ad that follows it: one lesson, one idea, a headline of about 8 words, the
+thing people look at, the facts behind it. Show the user the lessons and this list before building if they want to
 steer. Then write `ads/<id>.html` and `specs/<id>.json`, `ad-gen render`, fix what it warns about, and **open both
-PNGs of every ad and look**: readable at phone size, the proof on show, words clear of the 9:16 bands, the numbers
-matching facts.csv. `ad-gen compare` puts each ad beside its reference: the same kind of ad, never the same ad.
-`ad-gen sheet feed` shows the set: if two ads look alike, one of them changes. Fix and re-render until it would
-pass a picky designer.
+PNGs of every ad and look**: readable at phone size, the main thing drawn well enough to look at twice, words clear of
+the 9:16 bands, the numbers matching facts.csv. `ad-gen compare` puts each ad beside its reference: the same kind of ad,
+never the same ad, and holding as much of the eye at a glance. `ad-gen sheet feed` shows the set: if two ads look alike,
+one of them changes. Fix and re-render until it would pass a picky designer.
 
-### 4. Videos (references/motion.md)
+### 5. Videos (references/motion.md)
 
 Each image also plays as a video: its blocks arrive one after another, numbers count up, a native screen plays out.
-That works with no extra code (`data-in` and `data-count` in the HTML); write `"video": {"beats": [...]}` when an
-ad deserves more.
+That works with no extra code (`data-in` and `data-count` in the HTML). When an ad is built on one drawn thing, let
+that thing move as it does in life, in `motion/<id>.css`: the bill is ticked off, the route draws itself.
 
 Add two or three **video ads** when the long-running videos you looked at are not all filmed: a run of familiar
 screens cut together, a list that builds and then cuts to the product, the product's screen recording under
@@ -106,7 +117,7 @@ and, if the user films themselves, their clip with its sound (`<ad-clip sound>`)
 Check with `ad-gen strip <id>` (open both sizes): something on screen at frame 0, the claim settled by 3 s, 7–15 s
 long, every scene read before its cut. Then `ad-gen video --jobs 4`.
 
-### 5. Package and show (references/launch.md)
+### 6. Package and show (references/launch.md)
 
 Add `translations` for the next markets if wanted and check every language's stills with
 `ad-gen sheet feed --lang de`.
@@ -120,8 +131,10 @@ Then write `handover.json` in the ads folder. It is what the page says besides t
 }
 ```
 
-`found` is the three to five research findings that shaped the ads, each with its number and date, including what
-lasts in this market that you could not make (a creator talking to the camera) and what the user could shoot.
+`found` is the three to five findings that shaped the ads, the lessons first ("Three of the nine look like something
+else until you read them: a receipt, a timetable, a note. A01 and A04 are boarding passes"), each with its number and
+date, including what lasts in this market that you could not make (a creator talking to the camera) and what the
+user could shoot.
 `todo` is what only the user can do or confirm before launch (a fact to check, a photo or review to approve,
 tracking to set up). Plain sentences; `**bold**`, `` `code` `` and `[links](https://…)` work, and an ad's id links to
 its card. Rewrite the file on every job so it describes what was just made.
@@ -134,7 +147,7 @@ paths. If no browser opens (a remote session), give them the full path to `kit/i
 
 ## Rules that never bend
 
-- **A reference gives a structure, nothing else.** Never its picture, its words, its logo, its colours or its
+- **A reference gives a structure and a lesson, nothing else.** Never its picture, its words, its logo, its colours or its
   signature look. Side by side, yours must read as another company's ad.
 - **Real numbers only.** Every figure comes from facts.csv with its date and source; estimates say "est.".
 - **Real offers only.** Prices match the store or checkout. A deadline or "last chance" only when there is one.
@@ -142,14 +155,16 @@ paths. If no browser opens (a remote session), give them the full path to `kit/i
   the user's permission.
 - **One idea per ad**, and a set that spans several structures. The same picture with new words is a variation.
 - **Plain copy.** No puns, hype words or "not X but Y". It must survive translation.
+- **Study before you draw.** Every ad names a lesson from the ads you looked at. An ad you could have made without
+  looking at them is not done.
 - **Look at every output** (PNG, compare sheet, strip) before calling it done. You judge pixels, not code.
 
 ## Working at scale
 
-For 10+ ads, if you can run subagents, split the work in batches of about 5 ads: one builder per batch (each with
-its references' pictures, the brand, the assets and the facts), a fresh reviewer per batch who did not build them
-(scores each ad with the rubric in remakes.md, lists concrete fixes), then a fixer. Builders may only touch their
-own ads' files. Run the final `ad-gen all --open` once, at the end.
+For 10+ ads, if you can run subagents, do the study yourself first, then split the ads in batches of about 5: one
+builder per batch (each with `lessons.md`, `look.css`, its references' pictures, the assets and the facts), a fresh
+reviewer per batch who did not build them (scores each ad with the rubric in remakes.md, lists concrete fixes), then a
+fixer. Builders may only touch their own ads' files. Run the final `ad-gen all --open` once, at the end.
 
 ## What to hand back
 
@@ -157,6 +172,7 @@ The page is the handover, so keep the message short:
 
 1. That the page is open, and its path (`kit/index.html`). The files sit next to it in `kit/feed`, `kit/story`,
    `kit/video` and `kit/copy.csv`.
-2. The first wave in a line or two (which ads, which rivals' ads they follow, the budget it needs).
-3. The `todo` items, because they need the user.
-4. The credits the research used.
+2. What the ads they collected or gave you taught, in two or three lines, and what you did with it.
+3. The first wave in a line or two (which ads, which rivals' ads they follow, the budget it needs).
+4. The `todo` items, because they need the user.
+5. The credits the research used.

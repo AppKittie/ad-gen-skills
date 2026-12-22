@@ -9,10 +9,12 @@ Run from your ads folder:  node <skill>/scripts/ad-gen.mjs <command>
                                      a screenshot of a web page as a phone (or a desktop) shows it
   record <url> <file.mp4> [--desk] [--steps "scroll 900 2; click \"text=Pricing\"; wait 1"] [--width] [--hide]
                                      a smooth screen recording of a live web page, to play in a video ad
-  refs                               out/references.png: the long-running ads in research/references.json
+  refs                               out/refs-1.png, …: every ad saved in research/ads/, large, at a glance and with its
+                                     colours, to study; out/own-1.png, …: your own pictures in assets/, the same way
   render [ids] [--size feed|story] [--lang xx]       stills: kit/feed/<id>.png (1080x1350), kit/story/<id>.png (1080x1920);
                                      an Apple set: kit/appstore/<id>-1.png, -2.png, … (1290x2796, one per screen)
-  compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows
+  compare [ids]                      out/compare.png (compare-<ids>.png for some): each ad beside the ad it follows,
+                                     and both at a glance
   serp [ids] [--lang xx]             out/serp-<id>.png: each Apple set as an App Store search shows it, at phone size
   video [ids] [--size s] [--lang xx] [--jobs 4] [--mute]   MP4s: kit/video/<size>/<id>.mp4 (30 fps, H.264, AAC)
   strip <ids> [--size s] [--every 0.5]            frame sheets in out/strip-<id>-<size>.png, to review motion

@@ -65,11 +65,35 @@ const mixClips = (wav, clips) => {
   renameSync(mixed, wav)
 }
 
+// Runs in the page: how much of two pictures of the ad differs, as a share of its area.
+const differs = async pngs => {
+  const [a, b] = await Promise.all(pngs.map(async png => {
+    const img = new Image()
+    img.src = `data:image/png;base64,${png}`
+    await img.decode()
+    const pen = Object.assign(document.createElement('canvas'), { width: 270, height: Math.round((270 * img.height) / img.width) }).getContext('2d')
+    pen.drawImage(img, 0, 0, pen.canvas.width, pen.canvas.height)
+    return pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height).data
+  }))
+  let n = 0
+  for (let i = 0; i < a.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a[i + k] - b[i + k]))) > 48) n++
+  return n / (a.length / 4)
+}
+
 // mode: 'mp4' (default) | { strip: every } | { still: t }
 const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) => {
   const size = SIZES[sizeName]
   const page = await browser.newPage({ viewport: { width: 1080, height: size.H }, deviceScaleFactor: 1 })
   try {
+    const cdp = await page.context().newCDPSession(page)
+    const shot = async () =>
+      Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1080, height: size.H, scale: 1 } })).data, 'base64')
+    // the picture the video has to end on, unless its still is an earlier scene (a scene ad's steam or snow may differ)
+    let still = null
+    if (mode === 'mp4' && isFree(ad)) {
+      await openAd(page, ad, sizeName, wordsFor(ad, lang), '', lang)
+      if (!(await page.evaluate(() => document.querySelector('.ad > [data-still]:not(:last-of-type)')))) still = await shot()
+    }
     // in an ad written as HTML the phone-screen styles live under .screen, and so do these
     const style = isFree(ad) ? STYLE.replace('<style>', '<style>.screen{').replace('</style>', '}</style>') : STYLE
     const { lines } = await openAd(page, ad, sizeName, wordsFor(ad, lang), style + motionCss(ad), lang)
@@ -79,9 +103,6 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
     const plan = await page.evaluate(([beats, hold, min]) => Motion.prepare(beats, { hold, min }), [beatsFor(ad), ad.video?.hold ?? 3, isFree(ad) ? 7 : 0])
     // research: no long-running video ad we studied was under 7 s
     if (plan.duration < 7 || plan.duration > 15) console.warn(`${ad.id} ${sizeName}: ${plan.duration.toFixed(2)} s is outside 7-15 s`)
-    const cdp = await page.context().newCDPSession(page)
-    const shot = async () =>
-      Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1080, height: size.H, scale: 1 } })).data, 'base64')
     const seek = t => page.evaluate(t => Motion.seek(t), t)
     const tag = `${ad.id}-${sizeName}${lang ? '-' + lang : ''}`
     ensure(out)
@@ -136,6 +157,8 @@ const renderOne = async (browser, ad, sizeName, { lang, mute, mode = 'mp4' }) =>
     enc.stdin.end()
     await enc.done
     if (wav) rmSync(wav)
+    const off = still ? await page.evaluate(differs, [still, last].map(png => png.toString('base64'))) : 0
+    if (off > 0.001) console.warn(`${ad.id} ${sizeName}: the video does not end on the still, ${(off * 100).toFixed(1)}% of the picture differs (compare ad-gen still ${ad.id} ${(plan.duration - 0.1).toFixed(1)} with kit/${sizeName}/${ad.id}.png)`)
     return `${dir}${ad.id}.mp4  ${plan.duration.toFixed(2)} s, ${drawn}/${frames} frames drawn, ${plan.events.filter(e => e.kind !== 'clip').length} sounds`
   } finally {
     await page.close()

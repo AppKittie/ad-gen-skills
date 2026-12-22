@@ -133,7 +133,7 @@ stops the render with an error naming it. An `at` below 0 means the element is a
 | `move` | The element starts `x`/`y` points away and glides into place: a list scrolling, a screenshot panning. | `x`, `y`, `dur`, `ease`, `stagger` |
 | `play` | A video plays frame by frame, then rests on its last frame: the `recording` layout's, or one in a tag (`"scope": "page", "sel": "[data-clip=\"0\"]"`). | `at`, `speed` |
 | `scenes` | Shows the ad's `data-scene` sections one after another (Video ads). | `list` (beats per scene), `read`, `min` |
-| `arrive` | The default motion of an ad written as HTML: the matches arrive one after another, **the first one is already there**, and each `data-count` inside a block counts as it lands. | `fx`, `stagger`, `dur` |
+| `arrive` | The default motion of an ad written as HTML: the matches (every `[data-in]`, without `sel`) arrive one after another, **the first one is already there**, and each `data-count` inside a block counts as it lands. | `fx`, `stagger`, `dur` |
 | `class` | A class the still has is absent until the beat (`before: false`), or one it lacks is present until then (`before: true`). | `name`, `before` (a mail arriving unread: `{"do": "class", "sel": ".m .ud", "nth": 0, "name": "read", "before": false}`) |
 | `swap` | Shows `html` until the beat starts, then the still's content. Swaps on one element stack (a counter can step 1, 2, 3). Rewrites the element's HTML, so never type or count inside it. Only for UI that is not data. | `html`, `fx: "fade"` |
 | `wake` | The screen lights up from black. Never at frame 0. | `dur` |
@@ -168,12 +168,37 @@ key, tap, check and switch.
 }
 ```
 
+## Motion of an ad's own (`motion/<id>.css`)
+
+Blocks that arrive are the least a video can do. When an ad is built on one drawn thing, that thing should do what it
+does in life: a bill comes up and is ticked off line by line, a route draws itself stop by stop, a pair of eyes reads
+the headline and blinks, a stamp comes down. Write it as CSS keyframes on the ad's own classes in `motion/<id>.css`. The
+file is used by the video only, on top of the beats, and is moved frame by frame, so it renders exactly.
+
+```css
+/* The bill comes up from below and is ticked off line by line. */
+.bill { animation: up .8s 1.1s cubic-bezier(.2, .9, .3, 1) both }
+@keyframes up { from { transform: translateY(1250px) rotate(10deg) } }
+.bill p::after { animation: tick .3s cubic-bezier(.3, 1.8, .5, 1) both }
+.bill p:nth-child(2)::after { animation-delay: 1.95s }
+.bill p:nth-child(3)::after { animation-delay: 2.15s }
+@keyframes tick { from { opacity: 0; transform: rotate(42deg) scale(.2) } }
+```
+
+- **Write only `from`** (and steps on the way), with `both`: the animation then ends on the ad as it is drawn, which is
+  the still. `video` warns when its last frame is not the still.
+- Times count from the start of the video. Everything has landed by about 4 s, and the hold is quiet.
+- Leave `data-in` off an element that moves here, or put it on a plain wrapper: both would drive its transform.
+- It plays together with the default motion or with your beats: the headline and the other `data-in` blocks still arrive.
+  For a sound where something lands, add a short beat there (`{"do": "show", "scope": "page", "sel": ".bill .sum", "dur":
+  0.01, "at": 3.4, "sound": "ding"}`).
+
 ## Scene motion (the cartoon phone style)
 
 A little life in the room: steam from a mug, a cat's tail, snow, a blinking star, a leaf, a lamp's glow. Give the SVG
 element a class in the scene (only add `class="m-steam"`; changing a shape changes the still) and write CSS keyframe
-animations for it in `scenes/<name>.css` (travels with the scene) or `motion/<id>.css` (this ad only). They are
-paused and moved frame by frame, so they render exactly. For SVG transforms add `transform-box: fill-box;
+animations for it in `scenes/<name>.css` (travels with the scene) or `motion/<id>.css` (this ad only). For SVG transforms
+add `transform-box: fill-box;
 transform-origin: center` (or `bottom` for a tail or a leaf). Keep it slow and small: the screen is the show. Loop
 lengths that divide the video length loop cleanly on Reels. Never animate anything behind the headline.
 

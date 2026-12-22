@@ -60,6 +60,10 @@ jobs:
           node "$ENGINE/ad-gen.mjs" render
           node "$ENGINE/ad-gen.mjs" video --size feed
           ffprobe -v error -show_entries stream=codec_type -of csv=p=0 kit/video/feed/A01.mp4 | grep -q audio
+          mkdir -p research/ads/mine
+          ffmpeg -v error -f lavfi -i testsrc2=size=1080x1350 -frames:v 1 research/ads/mine/media.jpg
+          node "$ENGINE/ad-gen.mjs" refs
+          test -f out/refs-1.png
       - name: Render the Apple Search Ads example
         run: |
           A="${{ github.workspace }}/apple ads"

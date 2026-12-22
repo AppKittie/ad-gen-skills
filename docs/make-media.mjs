@@ -1,8 +1,9 @@
 // Rebuilds the README's media. From examples/appkittie/kit: the hero (the ads playing in a wall, each place showing two
 // of them in turn), the wall (every 4:5 still, in a grid and in a wide band, on a clear background), one ad in three
-// languages, a screenshot of the page the skill opens at the end (kit/index.html) and the social preview.
+// languages, two pictures as the study step sees them, a screenshot of the page the skill opens at the end
+// (kit/index.html) and the social preview.
 // From examples/cutai-apple-ads: apple.webp and apple-sets.png.
-//   node docs/make-media.mjs [hero wall languages gallery social apple]     (no names: all of them)
+//   node docs/make-media.mjs [hero wall languages study gallery social apple]     (no names: all of them)
 // Render first: `ad-gen render`, `ad-gen render --lang de`, `--lang es`, `ad-gen video` and `ad-gen gallery` in
 // examples/appkittie, `ad-gen render && ad-gen serp` in examples/cutai-apple-ads.
 import { readdirSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
@@ -19,7 +20,8 @@ const make = name => !wanted.length || wanted.includes(name)
 const ids = readdirSync(kit + 'video/feed').filter(f => f.endsWith('.mp4')).map(f => f.replace('.mp4', '')).sort()
 if (!ids.length) throw new Error('render the example first: cd examples/appkittie && ad-gen render && ad-gen video')
 
-const { launch, fileUrl } = await import(new URL('../skills/ad-gen/scripts/lib/page.mjs', import.meta.url))
+const { launch, fileUrl, dataUri } = await import(new URL('../skills/ad-gen/scripts/lib/page.mjs', import.meta.url))
+const { colours } = await import(new URL('../skills/ad-gen/scripts/lib/stills.mjs', import.meta.url))
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })
 const loaded = () => page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth))
@@ -92,7 +94,7 @@ if (make('hero')) {
 
 // The page: the top of kit/index.html at desktop width, with motion off so every card shows its finished image.
 if (make('gallery')) {
-  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.setViewportSize({ width: 1440, height: 1360 })
   await page.goto(fileUrl(kit + 'index.html'))
   await page.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach(i => (i.loading = 'eager')))
   await page.evaluate(() => document.querySelector('.where')?.remove()) // this machine's folder path stays out of the picture
@@ -115,6 +117,25 @@ if (make('wall')) {
   await board('wall-story.png', 6, 300, 20, stills.map(id => `story/${id}.png`))
 }
 if (make('languages')) await board('languages.png', 3, 520, 24, ['feed/A08.png', 'lang/de/feed/A08.png', 'lang/es/feed/A08.png'])
+
+// What a study sheet shows, on two pictures of our own: AppKittie's page, and the ad drawn after looking at it.
+if (make('study')) {
+  const two = [
+    [root + 'examples/appkittie/assets/cal-ai-revenue.png', 'AppKittie’s own page', 'Almost all of it is black. At a glance nothing is left, and the same goes for any ad it is dropped into.'],
+    [kit + 'feed/A01.png', 'The ad drawn from that', 'Cronometer’s ad lifts one card of numbers off the phone. Here that card holds the one figure people come for. It is still there at a glance.'],
+  ]
+  await blank(1440, 400, `<!doctype html><style>${FONT}
+    html,body{margin:0;background:transparent}body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-family:Archivo,sans-serif;color:#07130e}
+    figure{margin:0;padding:32px;border-radius:28px;background:#f6f2e7;display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px}
+    .whole,.glance{overflow:hidden;border-radius:14px}.whole{height:400px}img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+    .glance{width:136px;height:170px;border-radius:8px}.glance img{filter:blur(4px)}small{display:block;margin:0 0 8px;font-size:17px;font-weight:600;color:#5d6b62}
+    .side{display:flex;gap:16px}.colours div{display:flex;align-items:center;gap:8px;height:27px;font:500 14px Menlo,monospace;white-space:nowrap}.colours i{height:20px;max-width:34px;border-radius:4px;box-shadow:inset 0 0 0 1px #0002}
+    h2{margin:22px 0 0;font-size:27px;line-height:1.05;font-weight:800;letter-spacing:-.03em}p{margin:10px 0 0;font-size:20px;line-height:1.32;font-weight:450}</style>
+    ${two.map(([file, title, text]) => `<figure><div class="whole"><img src="${dataUri(file)}"></div><div><div class="side"><div><small>At a glance</small><div class="glance"><img src="${dataUri(file)}"></div></div><div><small>Colours</small><div class="colours"></div></div></div><h2>${title}</h2><p>${text}</p></div></figure>`).join('')}`)
+  await page.evaluate(() => document.fonts.ready)
+  await page.evaluate(colours)
+  await page.screenshot({ path: media + 'study.png', fullPage: true, omitBackground: true })
+}
 
 // Social preview (GitHub → Settings → Social preview): the name, the promise, and two columns of ads running off the edge.
 if (make('social')) {

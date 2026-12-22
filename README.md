@@ -52,8 +52,9 @@ Then ask:
 ## Meta, Instagram and TikTok ads
 
 Tell Claude **"make me ads for &lt;your App Store link&gt;"**. The ad-gen skill looks up your rivals with the
-[AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, works out how
-each one is built, and rebuilds that structure with your own product, words, numbers and look. Every ad comes as a
+[AppKittie MCP](https://www.appkittie.com), finds the image ads they have kept paying for over months, studies what
+makes people look at each one and how it is built, and makes your ads from those lessons, with your own product, words,
+numbers and look. Every ad comes as a
 **4:5 image**, a **9:16 image** and a **7–15 second video** that builds up to it, with copy,
 [translations](#your-ads-in-other-languages) and a launch plan. Where the long-running videos in your market aren't
 filmed, it also makes **video ads**: familiar screens cut together, a recording of your live product under
@@ -61,7 +62,8 @@ subtitles, a clip you filmed yourself with its sound.
 When it's done, Claude opens one page in your browser with all of it, each ad beside the ad it follows.
 
 There are no templates. Every run starts from the ads that are running in your market that week, so two people
-using this skill don't end up with the same ad.
+using this skill don't end up with the same ad. You can hand it ads and pictures of your own too: ads you like, ads that
+worked for you, your screenshots. It studies those first.
 
 <p align="center">
   <img src="docs/media/wall.png" alt="The twelve example ads as 4:5 stills, in three rows of four" width="100%">
@@ -131,7 +133,8 @@ non-game apps that had started 90 or more days earlier and were still being deli
 | **60,970 image ads and 63,437 video ads** had lasted that long | It makes image ads first, and each one also plays as a video |
 | In **54 image ads from 26 apps**: price posters, a headline over a phone, a big number, a grid, a route, a letter, a newspaper column, question cards, a customer's quote | It reads how each one is built and follows that, instead of drawing one format for everyone |
 | **36 of the 54** were type, graphics and a picture of the product | Those it can rebuild exactly, with your screenshots and your numbers |
-| The other 18 were built on a photo of people or places | It uses your own photo if you have one, moves the structure onto type, or leaves it out and says so |
+| In a closer look at **30 more from 16 apps** (22 Dec 2026), only **4** showed the app's own screen, and **7** looked like something else first: a receipt, a spreadsheet, a handwritten note, a phone notification | It asks what makes each ad worth a look, and what does the same job for your product, before it draws anything |
+| The other 18 of the 54 were built on a photo of people or places | It uses your own photo if you have one, moves the structure onto type, or leaves it out and says so |
 | **19 of 20 video ads** showed a person on camera or filmed footage | It doesn't pretend to film: you get the image ads in motion, video ads made of your real screens and recordings, a slot for a clip you film, and a script for what is worth shooting |
 | On 21 Dec 2026, **45,813** live non-game iOS apps had Apple ads, and the screenshot sets we looked at ran for up to **382 days** | It follows those sets for your App Store searches, one set per search |
 
@@ -184,15 +187,31 @@ Type `/ad-gen` (`/ad-gen:ad-gen` when installed as a plugin) or just ask:
 
 > Translate wave 1 into German and Spanish.
 
-Claude works through five steps and shows you its work as it goes:
+Claude works through six steps and shows you its work as it goes:
 
 ```
 1 Brief        your product, offer, audience, brand, and pictures of the product
-2 References   your rivals' ads (or App Store sets) that have run for months, looked at
-3 Ads          how each reference is built, then your ad on that structure, compared with it
-4 Videos       each Meta ad in motion, checked frame by frame, rendered with UI sounds
-5 Show         one page, opened in your browser, with everything on it
+2 References   your rivals' ads (or App Store sets) that have run for months, collected
+3 Study        every ad and every picture of yours: what holds the eye, what several ads share,
+               what does that job for your product, and the look of your set
+4 Ads          one lesson and one idea each, on the structure of the ad it follows, compared with it
+5 Videos       each Meta ad in motion, checked frame by frame, rendered with UI sounds
+6 Show         one page, opened in your browser, with everything on it
 ```
+
+### It learns from the ads it collects, and from yours
+
+Claude looks at each ad three ways: at full size, at a glance (small and out of focus, about what you see while
+scrolling), and by its measured colours.
+
+<p align="center">
+  <img src="docs/media/study.png" alt="Two pictures as Claude studies them, each large, then small and out of focus, with its colours and their shares. AppKittie's own page is 92% near-black and nothing of it is left at a glance. In the ad drawn from it, one white card with $2.0M on it still stands out" width="100%">
+</p>
+
+What it finds goes into `research/lessons.md`: what several of these ads do, which ones, and what does the same job for
+your product. Every ad then starts from one of those lessons, and the page shows you which
+([the example's lessons](examples/appkittie/research/lessons.md)). The file stays in your ads folder. Come back with
+results, or just say which ads you liked, and the next set starts from what you both learned.
 
 ## The page you get
 
@@ -205,7 +224,8 @@ Every job ends the same way: Claude builds `kit/index.html` and opens it.
 - **Every ad plays.** Its video runs once as you scroll to it. Click for a full-size viewer with sound, in 9:16 or
   4:5, video or image, with arrow keys to step through the set. An Apple set shows its screens in a row, and the
   viewer steps through them.
-- **Each ad names the ad it follows**: whose it is, how long it has run, how it is built, and a link to see it.
+- **Each ad names the ad it follows**: whose it is, how long it has run, how it is built, what it taught, and a link to
+  see it.
 - **Everything to launch.** The primary text, headline and URL to copy, every file a click away, and each
   translation behind a language chip.
 - **Why these ads.** What the research found, and a checklist of what only you can confirm before spending.
@@ -221,6 +241,7 @@ It's a plain HTML file next to your images and videos. No server, no account: zi
 | The skeleton: what sits where, and what is biggest | The picture, screenshot, photo or illustration |
 | What the headline does: asks, counts, offers, lists | The words |
 | What carries the proof: a screen, a number, a list | The logo, the colours, the style |
+| What makes you look: a thing you know with something odd on it, a number too exact to be a slogan | The very thing people know that brand by |
 
 Side by side, yours reads as the same kind of ad and as another company's. `ad-gen compare` puts them side by
 side so Claude checks exactly that.
@@ -236,11 +257,11 @@ ad-gen doctor               # check Node, Playwright, a browser, ffmpeg
 ad-gen new ads --example    # a folder with a finished example to learn from
 ad-gen shot <url> <file>    # a picture of a web page as a phone shows it
 ad-gen record <url> <f.mp4> # a smooth recording of your live site, for video ads
-ad-gen refs                 # the long-running ads you are following, on one sheet
+ad-gen refs                 # every ad you collected, and your own pictures: large, at a glance, with their colours
 ad-gen render               # kit/feed/*.png 1080×1350, kit/story/*.png 1080×1920,
                             # kit/appstore/<set>-1.png … 1290×2796 for an Apple set
 ad-gen serp                 # each Apple set inside an App Store search result
-ad-gen compare              # each ad beside the ad it follows
+ad-gen compare              # each ad beside the ad it follows, and both at a glance
 ad-gen strip A01            # frames every 0.5 s, to review motion
 ad-gen video --jobs 4       # kit/video/{feed,story}/*.mp4, 30 fps H.264 + UI sounds
 ad-gen all --jobs 4 --open  # everything, every language, then the page opens in your browser
@@ -249,9 +270,9 @@ ad-gen all --jobs 4 --open  # everything, every language, then the page opens in
 An ad is its own HTML. This is the first example ad, trimmed:
 
 ```html
+<link rel="stylesheet" href="look.css">  <!-- the set's fonts, shared by every ad -->
 <style>
-  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2); font-weight: 100 900 }
-  .ad { background: #04241a; color: #fff; font-family: Archivo }
+  .ad { background: #04241a; color: #fff }
   .col { height: 100%; display: flex; flex-direction: column; align-items: center;
          text-align: center; padding-top: calc(56px + var(--safe-top)) }
   h1 { margin-top: 36px; font-size: 118px; line-height: .96; font-weight: 800 }
@@ -281,9 +302,10 @@ The engine adds what is hard to draw by hand: `<ad-phone>` (an iPhone around you
 of thirteen native iOS screens drawn from data: a lock screen, iMessage, Notes, an AI chat, a search…),
 `<ad-browser>`, `<ad-clip>` (a video you filmed, with its sound) and `<ad-mark>`. `data-t` marks the words a
 translation replaces, `data-fit` refits a longer translation, `data-in` is the order things arrive in the video, and
-`<section data-scene>` turns an ad into a video ad of several scenes. `render` warns when words run off the canvas, are too small to read on a
-phone, or sit where Stories and Reels put their buttons. Details in
-[specs.md](skills/ad-gen/references/specs.md) and [motion.md](skills/ad-gen/references/motion.md).
+`<section data-scene>` turns an ad into a video ad of several scenes. `render` warns when words run off the canvas,
+are covered by something, run into other words, are too small to read on a phone, or sit where Stories and Reels put
+their buttons. Details in [specs.md](skills/ad-gen/references/specs.md) and
+[motion.md](skills/ad-gen/references/motion.md).
 
 ## Honest by design
 

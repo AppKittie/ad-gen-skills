@@ -6,18 +6,20 @@ writes `kit/feed/<id>.png` (1080×1350, 4:5) and `kit/story/<id>.png` (1080×192
 them before calling an ad done. An Apple Search Ads set is written the same way, as screens of 1290×2796: see
 apple-ads.md.
 
-There are no templates. Each ad's layout comes from the long-running ad it follows (remakes.md), so two sets made
-with this skill never look alike.
+There are no templates. Each ad's layout comes from the long-running ad it follows (remakes.md), and the set's look and
+ideas from what you learned (study.md), so two sets made with this skill never look alike.
 
 ## The ads folder
 
 ```
 ads/
   brand.json                name, domain, colour, icon
+  look.css                  the set's fonts and colours, linked by every ad (study.md)
   ads/A01.html              the picture: one file per ad
   specs/A01.json            the ad it follows, its idea, copy, translations, motion
+  motion/A01.css            optional: how things in this ad move in its video (motion.md)
   assets/                   icon or logo, screenshots, screen recordings, the user's own photos and fonts
-  research/                 BRIEF.md, facts.csv, references.json, ads/<id>/ (the ads you looked at)
+  research/                 BRIEF.md, facts.csv, references.json, lessons.md, ads/<id>/ (the ads you looked at)
   handover.json             what the page says besides the ads: research findings, what the user must check
   kit/                      what you hand over: index.html (the page the user opens), feed/, story/, video/, lang/, copy.csv
   out/                      review sheets and scratch
@@ -43,27 +45,27 @@ screenshots, its site. An ad should look like it came from that company.
 
 ## The picture: `ads/<id>.html`
 
-The file is a `<style>` and some markup. The engine puts it inside `<div class="ad" data-size="feed">` (or `story`):
+The file is a link to the set's look, a `<style>` and some markup. The engine puts it inside `<div class="ad"
+data-size="feed">` (or `story`). This one shows how the parts are written. It is not a layout to start from: what goes
+where comes from the reference, and what there is to look at from `research/lessons.md`.
 
 ```html
+<link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #06110d; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;
-         padding: calc(64px + var(--safe-top)) 72px 0 }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 42px; font-weight: 600 }
-  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance }
-  h1 em { font-style: normal; color: #34d399 }
-  .sub { margin-top: 26px; max-width: 800px; font-size: 40px; color: #b5c5bd; text-wrap: balance }
-  .go { margin-top: 38px; padding: 22px 46px; border-radius: 999px; background: #10b981; color: #03120c; font-size: 36px; font-weight: 700 }
-  .stage { margin-top: auto }
-  [data-size=story] h1 { font-size: 112px }
+  .ad { background: var(--sun) }
+  .page { height: 100%; display: flex; flex-direction: column; gap: 40px; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  h1 { font-size: 132px; line-height: .94; letter-spacing: -.045em; font-weight: 800; text-wrap: balance }
+  .month { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; padding: 34px; background: var(--paper); transform: rotate(-2deg) }
+  .month i { background: var(--brand-dark) }
+  .month i.missed { background: none; box-shadow: inset 0 0 0 5px var(--brand-dark) }
+  .foot { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 650 }
+  .foot b { margin-left: auto }
+  [data-size=story] h1 { font-size: 140px }
 </style>
-<div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
-  <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
-  <div class="go" data-in data-t="cta">Look up any app</div>
-  <ad-phone class="stage" data-in src="assets/cal-ai.png" bar="light" bg="#030a07" w="600" show=".56" w-story="720" show-story=".66">
+<div class="page">
+  <h1 data-in data-t="headline" data-fit="2">You missed one Tuesday.</h1>
+  <div data-in style="flex: 1; display: flex"><div class="month"><i></i><i></i><i class="missed"></i><!-- … 28 days --></div></div>
+  <div class="foot"><ad-mark w="60"> habitly <b data-t="count">27 of 28 days</b></div>
 </div>
 ```
 
@@ -80,11 +82,15 @@ The file is a `<style>` and some markup. The engine puts it inside `<div class="
   example, and keep words, logos and the proof between them. A background or the lower part of a phone may run
   into them.
 - **9:16 is taller but has no more room for words**: 1,270 px between the bands against 4:5's 1,350. The extra
-  height is for the picture and the background. Make the picture bigger there, not the type.
+  height is for the background and for a picture without words, which may run on into the bands. A picture that
+  carries words keeps them between the bands, so it stays the size it has in 4:5 or goes a little smaller.
 - Class names are yours, except the ones the engine styles: `ad`, `canvas`, `phone`, `phone-box`, `phone-edge`,
   `screen`, `screen-clip`, `island`, `statusbar`, `mark`, `browser` and `clip`. In your CSS you may still address
   what a tag becomes (`.phone-box`, `.browser`, `.clip`), to place it.
 - A path is a path in the ads folder: `<img src="assets/team.jpg">`, `url(assets/paper.png)`.
+- Draw with inline SVG and CSS. A `<script>` may draw what is too long to write out (thousands of squares, a halftone).
+  If it measures anything on the page, let it wait for the headline's font first, or its size depends on luck:
+  `document.fonts.load('800 132px Bricolage').then(() => { … })`.
 
 ### Tags for what is hard to draw
 
@@ -110,17 +116,18 @@ on a tag carry over to what it becomes.
 | `data-count` | In the video this number counts up to its value as the block it sits in arrives. |
 | `data-fine` | Small print: allowed under 24 px (a source line, a legal line). |
 | `data-bleed` | Text that runs off the canvas on purpose (a giant cropped numeral). |
-| `data-over` | Text that sits on top of a phone or a browser on purpose (a badge on the product). |
+| `data-over` | Text that meets something else on purpose: a badge on a phone or a browser, a word half behind a drawing. |
 | `data-scene="3"` | On a child of the ad: a scene of a video ad. Scenes fill the canvas one at a time and cut after their seconds (motion.md, Video ads). |
 | `data-still` | On a scene: the one the still shows (else the last). |
 
 ### What `render` tells you
 
 It warns when words run off the canvas or are cut off, come closer than 48 px to its sides or run into a phone or
-a browser, when text is under 24 px, when words sit in a 9:16 band the apps cover, when an image did not load, and
-when a translation is missing or names nothing; in a video ad it checks every scene. Fix every warning, or mark the
-text `data-fine`, `data-bleed` or `data-over` on purpose. It cannot see ugliness, text that overflows its own card,
-or one of your blocks covering another: open the PNGs.
+a browser, when something you drew covers their letters or two texts run into each other, when text is under 24 px,
+when words sit in a 9:16 band the apps cover, when an image did not load, and when a translation is missing or names
+nothing; in a video ad it checks every scene. Fix every warning, or mark the text `data-fine`, `data-bleed` or
+`data-over` on purpose. It cannot see ugliness, text that overflows its own card, the lines of one headline touching,
+or a label lying on a line you drew: open the PNGs.
 
 ## Type and layout that survive a phone
 
@@ -133,8 +140,9 @@ The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas
   grid, a list or a route, which are data. When the reference is itself a piece of writing (a letter, a column),
   its own length is the limit. One thing is biggest.
 - **Margins** of 64 px or more. Two or three colours and neutrals: the brand's, one accent at most.
-- **The product picture**, when the ad has one, takes 35–60% of the canvas and shows the proof (less when a
-  figure in type is the picture; an ad that is only type has none). If the number that proves the claim is small
+- **The picture**, the one thing they look at, takes 35–60% of the canvas (an ad that is only type has none). It need
+  not be a phone: only 4 of 30 long runners looked at in December 2026 showed the app's own screen (playbook.md). When it
+  is a screen of the product, it shows the proof. If the number that proves the claim is small
   in the screenshot, crop the screenshot to it, show the phone wider, or say the number in type as well.
 - **Where a phone is cut off** (`show`, or the canvas edge) should fall in a gap between rows of the screenshot,
   never through a line of text: nudge `show`, `offset` or the phone's width and look at the PNG.
@@ -142,9 +150,11 @@ The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas
 - **Fonts**: `.ad` starts in the system's own face (`system-ui`: SF Pro on a Mac). For a serif or a typewriter
   face name real fonts with fallbacks, `Georgia, 'Times New Roman', serif` or `Menlo, Consolas, monospace`: the
   `ui-serif`, `ui-monospace` and `ui-rounded` families do not render in Chrome. For any other face put its file in
-  `assets/fonts/` and declare `@font-face`; never count on a font that happens to be installed.
-- Flat colour and strong type beat effects: no glow, no glass blur, no dot grid, no gradient that is only
-  decoration. No arrows or circles pointing at things. No emoji unless the ads you follow use them.
+  `assets/fonts/` and declare `@font-face` in `look.css` (study.md has where to get one); never count on a font that
+  happens to be installed.
+- Leave out what says nothing: glows, glass blur, dot grids, sparkles, a gradient that is only decoration, arrows and
+  circles pointing at things. A reference may have them; take what it teaches and leave those. No emoji unless the ads
+  you follow use them.
 
 ## `specs/<id>.json`
 
@@ -186,8 +196,9 @@ The ad is seen about 390 pt wide, so 1080 px shrinks by 2.8: 28 px on the canvas
 - **An app's screens.** `get_app_detail` returns the store screenshots' URLs: download them into `assets/` and
   open each. Many are marketing panels (a caption above a drawn phone), not screens. Use a panel whole as an
   `<img>`, or cut the screen out of it (`ffmpeg -i panel.png -vf crop=w:h:x:y screen.png`) for `<ad-phone>`.
-  AppKittie's `search_onboarding_screens` holds real screens of many apps. Best of all, ask the user for raw
-  screenshots or a screen recording.
+  A panel often shows a screen only in part: crop to what is there, or draw that one card yourself with exactly what it
+  says. Never fill in the rest. AppKittie's `search_onboarding_screens` holds real screens of many apps. Best of all,
+  ask the user for raw screenshots or a screen recording.
 - **A product on the web.** `ad-gen shot https://habitly.app/pricing assets/pricing.png --scroll 300` takes the
   page as a phone shows it (add `--desk` for a browser-size picture, `--width 1440` for a wider one); `--scroll` is
   how far down, `--hide ".cookie-banner"` keeps something out. Show it in `<ad-phone bar="dark" bg="#fff">` or
@@ -231,9 +242,10 @@ For `app` and `recording`, crop out anything that is not the app (Control Center
 
 ## Rules every ad keeps
 
-- Every figure comes from `research/facts.csv` with its date and source. Estimates say "est." on the picture or in
-  the primary text. No invented customers, quotes, results or testimonials; a chat partner or a note is the
-  viewer's own world, never a named real person.
+- Every figure comes from `research/facts.csv`, which holds its date and source. A figure that changes (an estimate,
+  a rank, a count) carries its date in the primary text; on the picture only when there is room. Estimates say
+  "est." on the picture or in the primary text. No invented customers, quotes, results or testimonials; a chat
+  partner or a note is the viewer's own world, never a named real person.
 - Prices and offers exactly as the store or checkout charges them. A deadline only when there is one.
 - Plain words. No puns, no "not X but Y", no "unlock", "supercharge", "game-changer".
 - One idea per ad. Two ads that share a picture and differ only in text are one idea.

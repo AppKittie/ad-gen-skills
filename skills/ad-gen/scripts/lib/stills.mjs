@@ -2,7 +2,7 @@
 // product.
 import { readdirSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { SIZES, kit, out, project, skill, brand, fileUrl, launch, openAd, loadSpecs, wordsFor, references, refStill, ensure, isApple, sizesFor, shotFiles } from './page.mjs'
+import { SIZES, kit, out, project, skill, brand, fileUrl, dataUri, launch, openAd, loadSpecs, wordsFor, references, refStill, ensure, listDir, isApple, sizesFor, shotFiles } from './page.mjs'
 
 // Text on the screen that the thumb or a front prop paints over. Runs in the page: the hand's shapes are made
 // hit-testable, then each line of text is probed at its ends and middle.
@@ -35,6 +35,8 @@ const report = (where, warn) => {
   for (const s of warn.off) console.warn(`${where}: "${s}" runs off the canvas or is cut off`)
   for (const s of warn.edge ?? []) console.warn(`${where}: "${s}" is closer than 48 px to the canvas's side (keep 64 px, or mark it data-bleed)`)
   for (const s of warn.over) console.warn(`${where}: "${s}" runs into a phone or a browser (move it, or mark it data-over)`)
+  for (const s of warn.cover) console.warn(`${where}: something covers letters of "${s}" (move one of them, or mark the text data-over)`)
+  for (const s of warn.touch) console.warn(`${where}: "${s}" (give them room, or mark one data-over)`)
   for (const s of warn.small) console.warn(`${where}: "${s}" is too small to read on a phone (24 px at least, or mark it data-fine)`)
   for (const s of warn.zone) console.warn(`${where}: "${s}" sits where Stories and Reels put their buttons (pad with --safe-top and --safe-bottom)`)
   for (const s of warn.search ?? []) console.warn(`${where}: ${s}; a search result shows the screenshot at a quarter of its size (80 px at least)`)
@@ -112,19 +114,104 @@ const grid = (file, items, W, H, cols = 6, fit = 'cover') =>
     ${items.map(([src, cap]) => `<figure><img src="${address(src)}"><figcaption>${cap}</figcaption></figure>`).join('')}`,
   )
 
+// An ad the user handed over may come with no number of days.
+const named = r => r.app + (r.running_days ? `, ${r.running_days} days` : '')
+
 // A reference's picture: the copy saved in the project (a video as a sheet of its frames), else where AppKittie hosts it.
 export const refPicture = r => refStill(r) ?? r.media
 
-// The long-running ads this set follows, each with its id, to choose from and to look back at.
-export const refs = async () => {
-  const list = references()
-  if (!list.length) throw new Error('no research/references.json yet (references/research.md says what goes in it)')
-  ensure(out)
-  return grid(`${out}references.png`, list.map(r => [refPicture(r), `${r.id} · ${r.app} · ${r.running_days} days`]), 270, 338, 5, 'contain')
+const PICTURE = /\.(png|jpe?g|webp|gif|svg)$/i
+// Runs in a study sheet. Fills each figure's list of colours: what the picture is made of, biggest share first. Alike
+// colours count as one, and a small spot of strong colour (a button) is listed too.
+export const colours = () => {
+  const lab = rgb => {
+    const [r, g, b] = rgb.map(c => ((c /= 255) > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92))
+    const [x, y, z] = [(0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.0888].map(t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116))
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)]
+  }
+  for (const fig of document.querySelectorAll('figure')) {
+    const bins = new Map()
+    let all = 0
+    for (const img of fig.querySelectorAll('.whole img')) {
+      const pen = Object.assign(document.createElement('canvas'), { width: 140, height: Math.round((140 * img.height) / img.width) }).getContext('2d')
+      pen.drawImage(img, 0, 0, pen.canvas.width, pen.canvas.height)
+      const d = pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height).data
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 128) continue
+        const key = ((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4)
+        const bin = bins.get(key) ?? bins.set(key, [0, 0, 0, 0]).get(key)
+        for (const k of [0, 1, 2]) bin[k] += d[i + k]
+        bin[3]++
+        all++
+      }
+    }
+    const found = []
+    for (const [r, g, b, n] of [...bins.values()].sort((a, b) => b[3] - a[3])) {
+      const rgb = [r / n, g / n, b / n]
+      const at = lab(rgb)
+      const near = found.find(f => Math.hypot(...f.at.map((v, i) => v - at[i])) < 16)
+      if (near) near.n += n
+      else found.push({ rgb, at, n })
+    }
+    fig.querySelector('.colours').innerHTML = found
+      .map(f => ({ hex: '#' + f.rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''), share: f.n / all, strong: Math.hypot(f.at[1], f.at[2]) > 45 }))
+      .filter(f => f.share > (f.strong ? 0.006 : 0.03))
+      .sort((a, b) => b.share - a.share)
+      .slice(0, 6)
+      .map(f => `<div><i style="background:${f.hex};width:${Math.max(8, f.share * 120)}px"></i>${f.hex} ${Math.round(f.share * 100)}%</div>`)
+      .join('')
+  }
 }
 
-// Each ad beside the ad it follows. They should read as the same kind of ad and never as the same ad. An Apple set
-// is a row: the set it follows, then its own screens.
+// Pictures to study, four to a sheet (two, when they are sets of screenshots) so that their words can be read: each one
+// large, then at a glance (small and out of focus, which leaves only what catches the eye) with its colours. items:
+// [caption, pictures]. The pictures are written into the page, because a page may only read the colours of a picture it
+// carries.
+const study = async (name, items) => {
+  for (const f of listDir(out)) if (new RegExp(`^${name}-\\d+\\.(png|html)$`).test(f)) rmSync(out + f)
+  const carry = async src => (existsSync(src) ? dataUri(src) : `data:;base64,${Buffer.from(await (await fetch(src)).arrayBuffer()).toString('base64')}`)
+  const figures = await Promise.all(items.map(async ([caption, pictures]) => {
+    const row = (await Promise.all(pictures.map(carry))).map(src => `<img src="${src}">`).join('')
+    return `<figure><div class="whole">${row}</div><div class="low"><div class="glance">${row}</div><div class="colours"></div></div><figcaption>${caption}</figcaption></figure>`
+  }))
+  const cols = items.some(([, pictures]) => pictures.length > 1) ? 2 : 4
+  const sheets = figures.flatMap((_, i) => (i % cols ? [] : [figures.slice(i, i + cols)]))
+  return Promise.all(sheets.map((row, i) => snap(
+    `${out}${name}-${i + 1}.png`,
+    1620,
+    `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#e9ecf1;font:600 14px -apple-system,system-ui;display:grid;grid-template-columns:repeat(${cols},1fr);gap:20px;align-items:start}
+    figure{margin:0;min-width:0}figcaption{margin-top:8px;overflow-wrap:anywhere}.whole,.glance{display:flex;gap:6px}img{display:block;flex:1;min-width:0;width:0;align-self:start}.whole img{border-radius:6px;background:#fff}
+    .low{display:flex;gap:12px;margin-top:10px}.glance{width:120px;gap:2px;overflow:hidden;border-radius:4px;align-self:start}.glance img{filter:blur(3.5px)}
+    .colours div{display:flex;align-items:center;gap:7px;height:21px;font:500 13px Menlo,Consolas,monospace}.colours i{height:17px;border-radius:3px;box-shadow:inset 0 0 0 1px #0002}</style>
+    ${row.join('')}<script>addEventListener('load', ${colours})</script>`,
+  )))
+}
+
+// What there is to learn from: every ad saved in research/ads/ (the ones the set follows first), and the user's own
+// pictures in assets/.
+export const refs = async () => {
+  const list = references()
+  const dir = project + 'research/ads/'
+  const pictures = d => listDir(d).filter(f => PICTURE.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => d + f)
+  const ofFolder = name => {
+    const media = listDir(dir + name).find(f => f.startsWith('media.'))
+    return media ? [refStill({ file: `research/ads/${name}/${media}` })] : pictures(`${dir}${name}/`).slice(0, 3)
+  }
+  const kept = r => (r.files ? r.files.slice(0, 3).map(f => project + f).filter(existsSync) : [refStill(r)].filter(Boolean))
+  const items = list.map(r => [`${r.id} · ${named(r)}`, kept(r).length ? kept(r) : (r.screens ?? [r.media]).slice(0, 3)])
+  const listed = list.flatMap(r => r.files ?? [r.file ?? ''])
+  for (const name of listDir(dir)) if (!listed.some(f => f.startsWith(`research/ads/${name}/`)) && !name.startsWith('.')) items.push([name, ofFolder(name)])
+  const ads = items.filter(([, p]) => p.length)
+  if (!ads.length) throw new Error('no ads saved in research/ads/ yet (references/research.md says how to find them)')
+  ensure(out)
+  const made = await study('refs', ads)
+  const own = pictures(project + 'assets/').map(f => [f.slice(project.length), [f]])
+  return [...made, ...(await study('own', own))].join('\n')
+}
+
+// Each ad beside the ad it follows, and both at a glance (small, out of focus): they should read as the same kind of
+// ad, never as the same ad, and yours should hold as much of the eye. An Apple set is a row: the set it follows, then
+// its own screens.
 export const compare = async ids => {
   const byId = Object.fromEntries(references().map(r => [r.id, r]))
   const pairs = loadSpecs(ids).filter(a => byId[a.reference] && (isApple(a) ? shotFiles(`${kit}appstore/`, a.id).length : existsSync(`${kit}feed/${a.id}.png`)))
@@ -135,16 +222,17 @@ export const compare = async ids => {
   const row = a => {
     const r = byId[a.reference]
     const ours = shotFiles(`${kit}appstore/`, a.id).slice(0, 3).map(f => fileUrl(`${kit}appstore/${f}`))
-    return `<figure class="set"><div class="six">${refShots(r).slice(0, 3).map(src => `<img src="${address(src)}">`).join('')}<i></i>${ours.map(src => `<img src="${src}">`).join('')}</div><figcaption>${a.reference} ${r.app}, ${r.running_days} days → ${a.id}${a.search ? ` (search “${a.search}”)` : ''}</figcaption></figure>`
+    return `<figure class="set"><div class="six">${refShots(r).slice(0, 3).map(src => `<img src="${address(src)}">`).join('')}<i></i>${ours.map(src => `<img src="${src}">`).join('')}</div><figcaption>${a.reference} ${named(r)} → ${a.id}${a.search ? ` (search “${a.search}”)` : ''}</figcaption></figure>`
   }
+  const two = a => `<img src="${address(refPicture(byId[a.reference]))}"><img src="${fileUrl(`${kit}feed/${a.id}.png`)}">`
   // named after the ads asked for, so two people comparing different ads don't overwrite each other's sheet
   return snap(
     `${out}compare${ids.length ? `-${ids.join('-')}` : ''}.png`,
     3 * 580 + 2 * 24 + 40,
     `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#f2f4f8;font:600 14px -apple-system,system-ui;display:grid;grid-template-columns:repeat(3,580px);gap:24px}
-    figure{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}img{width:286px;height:358px;object-fit:contain;background:#fff;display:block;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}figcaption{margin-top:6px}
+    figure{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two i{width:110px;height:138px;overflow:hidden;border-radius:4px}.two i img{width:110px;height:138px;filter:blur(3px);box-shadow:none}img{width:286px;height:358px;object-fit:contain;background:#fff;display:block;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}figcaption{margin-top:6px}
     .set{grid-column:1/-1}.six{display:flex;gap:8px}.six img{width:268px;height:581px}.six i{width:24px}</style>
-    ${pairs.map(a => (isApple(a) ? row(a) : `<figure><div class="two"><img src="${address(refPicture(byId[a.reference]))}"><img src="${fileUrl(`${kit}feed/${a.id}.png`)}"></div><figcaption>${a.reference} ${byId[a.reference].app}, ${byId[a.reference].running_days} days → ${a.id}</figcaption></figure>`)).join('')}`,
+    ${pairs.map(a => (isApple(a) ? row(a) : `<figure><div class="two">${two(a)}${two(a).replace(/<img[^>]*>/g, '<i>$&</i>')}</div><figcaption>${a.reference} ${named(byId[a.reference])} → ${a.id}</figcaption></figure>`)).join('')}`,
   )
 }
 
