@@ -1,9 +1,9 @@
 {
   "id": "A07",
-  "format": "Price poster with the bill",
+  "format": "A price sticker on the cat",
   "reference": "R07",
   "headline": "$49 a month",
-  "idea": "One plan, at its real yearly price, with the bill beside it: every line is on the pricing page. No deadline, because there is none.",
+  "idea": "One plan at its real yearly price, stuck where nobody can miss it. No deadline, because there is none.",
   "wave": 1,
   "audience": "people who already know appkittie (retargeting)",
   "facts": [
@@ -20,38 +20,35 @@
   },
   "translations": {
     "de": {
-      "plan": "Ein Tarif.",
+      "plan": "Ein Tarif.<br>Alles drin.",
       "headline": "<b>$49</b>im Monat",
-      "save": "38 % günstiger<br>als monatlich",
-      "bill": "Alles dabei",
-      "i1": "Umsatzschätzungen",
-      "i2": "Downloadschätzungen",
-      "i3": "Meta- + TikTok-Ads",
-      "i4": "Werbeausgaben",
-      "i5": "Creator-Videos",
-      "i6": "Onboarding-Flows",
-      "i7": "Paywall-Screens",
-      "i8": "Keywords, Reviews",
-      "sum": "Im Monat",
-      "terms": "Jährlich abgerechnet.<br>Sonst $79 im Monat.",
-      "cta": "Tarif ansehen"
+      "terms": "Jährlich abgerechnet. Sonst $79 im Monat."
     },
     "es": {
-      "plan": "Un solo plan.",
+      "plan": "Un solo plan.<br>Todo incluido.",
       "headline": "<b>$49</b>al mes",
-      "save": "38% menos que<br>el plan mensual",
-      "bill": "Qué incluye",
-      "i1": "Ingresos estimados",
-      "i2": "Descargas estimadas",
-      "i3": "Meta + TikTok Ads",
-      "i4": "Gasto en anuncios",
-      "i5": "Vídeos de creadores",
-      "i6": "Flujos de onboarding",
-      "i7": "Pantallas de pago",
-      "i8": "Keywords, reseñas",
-      "sum": "Al mes",
-      "terms": "Facturación anual.<br>$79 mes a mes.",
-      "cta": "Ver el plan"
+      "terms": "Facturación anual. $79 mes a mes."
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".sticker",
+        "at": 1.1,
+        "dur": 0.01,
+        "sound": "pop"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".terms span",
+        "fx": "rise",
+        "at": 2.2,
+        "sound": false
+      }
+    ],
+    "hold": 4
   }
 }

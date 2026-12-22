@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/hero.webp" alt="A wall of generated ads playing, one tall and six smaller: a cat holding up a letter that says Our bad, a headline over a phone with a revenue chart, a route drawn as a long cat with seven stops, a newspaper front page, a question over two green eyes, a $49 price poster with its bill, and a typed question answered by three circles. Each gives way to another ad" width="100%">
+  <img src="docs/media/hero.webp" alt="A wall of generated ads playing, one tall and six smaller: a cat pulling a card with $2.0M on it out of a phone, a cereal box whose label is App Facts, a wedge of cheese stamped Aged 181 days, a sardine tin with 974 on it, a vending machine of apps priced in monthly revenue, a bag of crisps marked Do not open before a meeting, and a cat with a $49 sticker on its forehead. Most give way to another ad" width="100%">
 </p>
 
 <h1 align="center">Ad Gen Skills</h1>
@@ -69,10 +69,11 @@ worked for you, your screenshots. It studies those first.
   <img src="docs/media/wall.png" alt="The twelve example ads as 4:5 stills, in three rows of four" width="100%">
 </p>
 
-<p align="center"><sub>Twelve ads Claude made with this skill for AppKittie itself (research from 18 Dec 2026, 76
-credits). Each follows an image ad another app has kept running for three to five months: Cronometer's, Pocket's, Sewpal's, Google
-Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
-every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
+<p align="center"><sub>Twelve ads Claude made with this skill for AppKittie itself (research from 18 and 22 Dec 2026,
+107 credits). Each follows an image ad another app has kept running for three to six months: Cronometer's, ATC's,
+Sewpal's, Google Gemini's, EWA's, Cloaked's, Deepstash's, Elevate's, Spark's, Manychat's, Paired's and
+Campercontact's. Specs, research and every output are in <a
+href="examples/appkittie">examples/appkittie</a>.</sub></p>
 
 ## Apple Search Ads
 
@@ -110,7 +111,7 @@ Ask for the languages you sell in, while the ads are being made or any time afte
 > Make these in French and Portuguese too.
 
 <p align="center">
-  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: a cat holding up a letter headed Our bad, Unser Fehler and Culpa nuestra" width="100%">
+  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: an app idea handwritten on a napkin, with Nobody does this yet crossed out in red and an app that already does it written under it" width="100%">
 </p>
 
 <p align="center"><sub>A08 from the example, in English, German and Spanish.</sub></p>
@@ -205,7 +206,7 @@ Claude looks at each ad three ways: at full size, at a glance (small and out of 
 scrolling), and by its measured colours.
 
 <p align="center">
-  <img src="docs/media/study.png" alt="Two pictures as Claude studies them, each large, then small and out of focus, with its colours and their shares. AppKittie's own page is 92% near-black and nothing of it is left at a glance. In the ad drawn from it, one white card with $2.0M on it still stands out" width="100%">
+  <img src="docs/media/study.png" alt="Two pictures as Claude studies them, each large, then small and out of focus, with its colours and their shares. AppKittie's own page is 92% near-black and nothing of it is left at a glance. In the ad drawn from it, a white card with $2.0M on it and a white cat still stand out" width="100%">
 </p>
 
 What it finds goes into `research/lessons.md`: what several of these ads do, which ones, and what does the same job for
@@ -270,28 +271,24 @@ ad-gen all --jobs 4 --open  # everything, every language, then the page opens in
 An ad is its own HTML. This is the first example ad, trimmed:
 
 ```html
-<link rel="stylesheet" href="look.css">  <!-- the set's fonts, shared by every ad -->
+<link rel="stylesheet" href="look.css">  <!-- the set's fonts, colours and headline, shared by every ad -->
 <style>
-  .ad { background: #04241a; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: center;
-         text-align: center; padding-top: calc(56px + var(--safe-top)) }
-  h1 { margin-top: 36px; font-size: 118px; line-height: .96; font-weight: 800 }
-  h1 em { font-style: normal; color: #0dc784 }
-  .stage { position: relative; align-self: stretch; height: 716px; margin-top: auto }
-  .card { position: absolute; left: 76px; right: 76px; top: 186px; background: #fff }
+  .ad { background: var(--mint) }
+  .device { position: absolute; left: 84px; top: 338px }
+  .card { position: absolute; left: 214px; top: 636px; width: 640px; padding: 32px 38px 28px;
+          background: var(--white); border-radius: 34px; transform: rotate(-7deg) }
 </style>
-<div class="col">
-  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="2">How much does<br><em>that app</em> make?</h1>
-  <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
-  <div class="go" data-in data-t="cta">Look up any app</div>
-  <div class="stage">
-    <ad-phone data-in src="assets/cal-ai-revenue.png" bar="light" w="640" show=".42">
-    <div class="card" data-in data-over>
-      <b data-count>$2.0M</b> <span data-t="unit">a month</span>
-      …
-    </div>
+<div class="all">
+  <h1 data-in data-fit="2" data-t="headline">How much does<br>that app make?</h1>
+  <ad-phone class="device" src="assets/cal-ai-revenue.png" w="510" bar="light" bg="#060d0c"></ad-phone>
+  <svg class="art behind">…</svg>  <!-- the cat, drawn -->
+  <div class="card" data-over>
+    <header>Cal AI <span data-t="store">App Store, estimated</span></header>
+    <b data-count>$2.0M</b> <span data-t="unit">a month</span>
+    …
   </div>
+  <svg class="art arm">…</svg>     <!-- its claw, in front of the card -->
+  <div class="foot"><ad-mark w="84"></ad-mark><span data-in data-t="sub">Look up any of 4.5M+ apps.</span></div>
 </div>
 ```
 
@@ -321,7 +318,7 @@ their buttons. Details in [specs.md](skills/ad-gen/references/specs.md) and
 **Do I need AppKittie?** Yes: it's where your rivals' long-running ads, the estimates and the hooks come from.
 
 **What does it cost?** The skill is free and MIT licensed. The research step spends AppKittie credits: the Meta
-example above used 76, the Apple one 66.
+example above used 107, the Apple one 66.
 
 **Isn't this copying?** It copies how an ad is built, the way a marketer studies what works: a headline over a
 phone, a big number beside the product. It never copies the ad: your picture, words, numbers and look are your own.

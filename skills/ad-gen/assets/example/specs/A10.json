@@ -1,9 +1,9 @@
 {
   "id": "A10",
-  "format": "A customer's words on one colour",
+  "format": "A customer’s words on a cinema sign",
   "reference": "R10",
   "headline": "“Insane database of millions of apps, winning ads and viral content”",
-  "idea": "A founder who uses it says what it is, in their own words from appkittie.com.",
+  "idea": "A founder who uses it says what it is, in their own words from appkittie.com, set where reviews go.",
   "wave": 2,
   "audience": "app founders",
   "facts": [
@@ -18,24 +18,35 @@
   },
   "translations": {
     "de": {
-      "headline": "<span style=\"font-size: 189px; font-stretch: 81.5%\">„Wahnsinns-</span><span style=\"font-size: 189px; font-stretch: 69.5%\">Datenbank mit</span><span style=\"font-size: 190px; font-stretch: 65.2%\">Millionen Apps,</span><span style=\"font-size: 190px; font-stretch: 76.2%\">erfolgreichen</span><span style=\"font-size: 190px; font-stretch: 76.2%\">Anzeigen und</span><span style=\"font-size: 185px; font-stretch: 62%\">viralen Inhalten“</span>",
-      "role": "Gründer von Prayer Lock"
+      "headline": "<span style=\"font-size: 80px; line-height: 0\">„<i>Wahnsinns</i>-Datenbank<br>mit Millionen Apps,<br>erfolgreichen Ads<br>und viralen Inhalten“</span>",
+      "role": "Mau Baron, Prayer Lock"
     },
     "es": {
-      "headline": "<span style=\"font-size: 190px; font-stretch: 67.2%\">“Increíble base</span><span style=\"font-size: 189px; font-stretch: 82%\">de datos con</span><span style=\"font-size: 179px; font-stretch: 62%\">millones de apps,</span><span style=\"font-size: 189px; font-stretch: 114.5%\">anuncios</span><span style=\"font-size: 190px; font-stretch: 84.7%\">ganadores y</span><span style=\"font-size: 190px; font-stretch: 63.7%\">contenido viral”</span>",
-      "role": "Fundador de Prayer Lock"
+      "headline": "<span style=\"font-size: 76px; line-height: 0\">“<i>Increíble</i> base de datos<br>con millones de apps,<br>anuncios ganadores<br>y contenido viral”</span>",
+      "role": "Mau Baron, Prayer Lock"
     }
   },
   "video": {
     "beats": [
       {
+        "do": "type",
+        "scope": "page",
+        "sel": "h1",
+        "at": 0.1,
+        "unit": "word",
+        "wps": 4.5,
+        "caret": false,
+        "sound": "tick"
+      },
+      {
         "do": "show",
         "scope": "page",
-        "sel": ".who",
+        "sel": ".by",
         "fx": "rise",
-        "at": 2.5
+        "at": 3.0,
+        "sound": "pop"
       }
     ],
-    "hold": 4.2
+    "hold": 3.8
   }
 }

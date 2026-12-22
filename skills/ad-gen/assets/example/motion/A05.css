@@ -1,5 +1,3 @@
-/* The body is drawn from the tail down, and the eyes go down it with the answers. */
-.body { animation: down 3.5s .2s linear both }
-@keyframes down { from { clip-path: inset(-60px -60px 100% -60px) } to { clip-path: inset(-60px -60px -400px -60px) } }
-.head .eyes { animation: follow 4.6s both }
-@keyframes follow { 0%, 12% { transform: translate(0, -210px) } 80% { transform: translate(90px, -120px) } 92%, 100% { transform: none } }
+/* The box is set down and the label fills in line by line. */
+.box { animation: down .7s -.1s cubic-bezier(.25, 1.2, .4, 1) both }
+@keyframes down { from { transform: translateY(520px) rotate(5deg) } }

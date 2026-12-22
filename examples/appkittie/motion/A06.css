@@ -1,5 +1,11 @@
-/* The eyes read the three lines, blink, and stay on the question. */
-.look { animation: read 3.6s both }
-@keyframes read { 0% { transform: translate(-46px, -8px) } 24% { transform: translate(46px, -8px) } 31% { transform: translate(-46px, 8px) } 53% { transform: translate(46px, 8px) } 60% { transform: translate(-46px, 26px) } 82% { transform: translate(40px, 26px) } 94%, 100% { transform: none } }
-.lid { transform-box: fill-box; transform-origin: center; animation: blink 7s both }
-@keyframes blink { 0%, 56% { transform: none } 57.4% { transform: scaleY(.04) } 59.4%, 82% { transform: none } 83.4% { transform: scaleY(.04) } 85.4%, 100% { transform: none } }
+/* The cat comes up behind the cheese, and the stamp lands. */
+.cat { transform-box: fill-box; transform-origin: center; animation: peek .55s .4s cubic-bezier(.25, 1.35, .5, 1) both }
+@keyframes peek { from { transform: translateY(340px) scale(.8) } }
+.paws { transform-box: fill-box; transform-origin: center bottom; animation: grab .3s .95s cubic-bezier(.3, 1.8, .5, 1) both }
+@keyframes grab { from { transform: translateY(-30px) scale(.8) } }
+.stamp { animation: stamp .28s 1.62s cubic-bezier(.5, 0, .9, .6) both }
+@keyframes stamp { from { transform: matrix(1, .1, 0, 1, 0, 0) scale(1.9) } }
+.cheese { animation: hit .3s 1.9s both }
+@keyframes hit { 30% { transform: translateY(9px) } }
+.cat .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s both }
+@keyframes blink { 0%, 55% { transform: none } 56.5% { transform: scaleY(.05) } 58.5%, 100% { transform: none } }

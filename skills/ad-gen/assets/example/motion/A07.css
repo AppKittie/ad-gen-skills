@@ -1,13 +1,8 @@
-/* The bill comes up from below and is ticked off line by line. */
-.bill { animation: up .8s 1.1s cubic-bezier(.2, .9, .3, 1) both }
-@keyframes up { from { transform: translateY(1250px) rotate(10deg) } }
-.paper p:not(.sum)::after { animation: tick .3s cubic-bezier(.3, 1.8, .5, 1) both }
-.paper p:nth-child(2)::after { animation-delay: 1.95s }
-.paper p:nth-child(3)::after { animation-delay: 2.15s }
-.paper p:nth-child(4)::after { animation-delay: 2.35s }
-.paper p:nth-child(5)::after { animation-delay: 2.55s }
-.paper p:nth-child(6)::after { animation-delay: 2.75s }
-.paper p:nth-child(7)::after { animation-delay: 2.95s }
-.paper p:nth-child(8)::after { animation-delay: 3.15s }
-.paper p:nth-child(9)::after { animation-delay: 3.35s }
-@keyframes tick { from { opacity: 0; transform: rotate(42deg) scale(.2) } }
+/* Somebody slaps a price on the cat. It looks up at it. */
+.sticker { animation: slap .22s .95s cubic-bezier(.5, 0, .9, .6) both }
+@keyframes slap { from { transform: rotate(14deg) scale(2) } }
+.face { transform-box: fill-box; transform-origin: center bottom; animation: squash .45s 1.14s both }
+@keyframes squash { 25% { transform: scaleY(.965) } 60% { transform: scaleY(1.008) } }
+.eyes g { transform-box: fill-box; transform-origin: center }
+.eyes { transform-box: fill-box; transform-origin: center; animation: look 5s both }
+@keyframes look { 0%, 23% { transform: translateY(64px) } 24.5% { transform: translateY(64px) scaleY(.05) } 29% { transform: translateY(40px) scaleY(.05) } 35%, 70% { transform: none } 71.5% { transform: scaleY(.05) } 73.5%, 100% { transform: none } }

@@ -1,10 +1,7 @@
-/* The quote is set line by line. */
-h1 span { animation: set .32s cubic-bezier(.2, .9, .3, 1) both }
-h1 span:nth-child(1) { animation-delay: -0.40s }
-h1 span:nth-child(2) { animation-delay: -0.04s }
-h1 span:nth-child(3) { animation-delay: 0.32s }
-h1 span:nth-child(4) { animation-delay: 0.68s }
-h1 span:nth-child(5) { animation-delay: 1.04s }
-h1 span:nth-child(6) { animation-delay: 1.40s }
-h1 span:nth-child(7) { animation-delay: 1.76s }
-@keyframes set { from { opacity: 0; transform: translateY(36px) } }
+/* The bulbs run round the sign while the letters go up; the queue shuffles. */
+.bulbs circle { animation: bulb .6s 7 linear both }
+.bulbs circle:nth-child(2n) { animation-delay: .3s }
+@keyframes bulb { 0%, 45%, 100% { opacity: 1 } 50%, 95% { opacity: .35 } }
+.queue .back { animation: hop 1.2s 3 both }
+.queue .back:nth-of-type(2n) { animation-delay: .35s } .queue .back:nth-of-type(3n) { animation-delay: .7s }
+@keyframes hop { 0%, 40%, 100% { transform: none } 20% { transform: translateY(-16px) } }

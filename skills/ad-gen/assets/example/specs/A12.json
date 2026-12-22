@@ -1,44 +1,44 @@
 {
   "id": "A12",
-  "format": "Headline over two screens",
+  "format": "One app’s ads, packed in a tin",
   "reference": "R12",
-  "headline": "Every app. One page.",
-  "idea": "The whole picture of an app on one page, shown as the real page on a desktop and a phone.",
+  "headline": "One app. 974 ads.",
+  "idea": "All the ads of one rival, side by side in one place you can open.",
   "wave": 2,
-  "audience": "growth teams researching a market",
+  "audience": "founders about to start paid ads",
   "facts": [
-    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)",
-    "F01 Cal AI: est. $2.0M a month on the App Store (18 Dec 2026)",
-    "F06 Cal AI: #10 in US Top Grossing Health & Fitness (18 Dec 2026)"
+    "F04 Cal AI: 974 Meta ads tracked (appkittie.com/apps/cal-ai, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "Revenue and download estimates, chart ranks, ads and prices for 4.5M+ iOS and Android apps, each on one page.",
-    "headline": "Every app. One page.",
-    "description": "Estimates for 4.5M+ apps",
+    "primary_text": "Cal AI has 974 Meta ads tracked on appkittie (18 Dec 2026). Open any app and see the ads it runs and how long each has been live.",
+    "headline": "One app. 974 ads.",
+    "description": "See the ads any app runs",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a12"
   },
   "translations": {
     "de": {
-      "headline": "Jede App.<br><em>Eine Seite.</em>",
-      "sub": "Umsatz, Downloads, Rankings, Anzeigen und Preise für 4.5M+ Apps."
+      "headline": "Eine App.<br>974 Ads.",
+      "band": "erfasste Meta-Ads,<br>18. Dez. 2026",
+      "sub": "Öffne eine App in appkittie und sieh ihre Meta-Ads."
     },
     "es": {
-      "headline": "Cada app.<br><em>Una página.</em>",
-      "sub": "Ingresos, descargas, rankings, anuncios y precios de 4.5M+ apps."
+      "headline": "Una app.<br>974 anuncios.",
+      "band": "anuncios de Meta,<br>18 dic 2026",
+      "sub": "Abre cualquier app en appkittie y mira sus anuncios de Meta."
     }
   },
   "video": {
     "beats": [
       {
-        "do": "arrive",
+        "do": "show",
         "scope": "page",
-        "at": 0.1,
-        "stagger": 0.25,
-        "sel": ".ad [data-in]",
-        "fx": "rise"
+        "sel": ".foot span",
+        "fx": "rise",
+        "at": 2.4,
+        "sound": "pop"
       }
     ],
-    "hold": 5
+    "hold": 4.2
   }
 }

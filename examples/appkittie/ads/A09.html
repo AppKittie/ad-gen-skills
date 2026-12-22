@@ -1,57 +1,29 @@
 <link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #efe8d6; color: #14120c; font-family: 'Source Serif 4', Georgia, serif }
-  .col { height: 100%; display: flex; flex-direction: column; padding: calc(44px + var(--safe-top)) 56px calc(52px + var(--safe-bottom)) }
-  .plate { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 7px solid #14120c; font-size: 30px; line-height: 1; font-weight: 600 }
-  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
-  .name img { width: 62px }
-  .name { font-family: Archivo, sans-serif }
-  /* The photograph is dots: the script below prints the scene as a halftone, the way a newspaper does. */
-  .photo { flex: 1; min-height: 0; margin-top: 10px; border-top: 2px solid #14120c }
-  .photo canvas { display: block; width: 100%; height: 100% }
-  h1 { margin-top: 26px; font-size: 112px; line-height: .92; font-weight: 900; letter-spacing: -0.035em; word-spacing: .09em }
-  .column { margin-top: 26px; padding-top: 24px; border-top: 2px solid #14120c; column-count: 2; column-gap: 48px; column-rule: 2px solid #14120c; font-size: 33px; line-height: 1.2; font-weight: 480; text-wrap: pretty }
-  .foot { margin-top: 30px; display: flex }
-  .go { flex: 1; padding: 24px; background: #14120c; color: #efe8d6; font: 750 38px/1 Archivo, sans-serif; letter-spacing: -0.02em; word-spacing: .09em; text-align: center }
-  [data-size=story] .col { padding-top: calc(16px + var(--safe-top)); padding-bottom: calc(16px + var(--safe-bottom)) }
+  .ad { background: var(--sky) }
+  h1 { font-size: 115px }
+  .print { position: absolute; left: 240px; top: 616px; width: 600px; text-align: center; color: var(--white); transform: rotate(-3deg) }
+  .print .name { font: 400 104px/1 Caprasimo; letter-spacing: -.04em }
+  .print p { margin: 0 }
+  .print .fl { display: inline-block; margin-top: 356px; padding: 10px 26px 12px; background: var(--yellow); color: var(--ink); border-radius: 12px; font-size: 40px; line-height: 1.02; font-weight: 800; letter-spacing: -.02em; transform: rotate(-2deg) }
+  .foot { bottom: 72px; justify-content: center; font: 400 58px/1 Caprasimo; letter-spacing: -.025em; white-space: nowrap }
 </style>
-<div class="col">
-  <div class="plate"><div class="name"><img src="assets/cat.svg" alt=""> appkittie</div><span>appkittie.com</span></div>
-  <div class="photo"><canvas></canvas></div>
-  <h1 data-in data-t="headline" data-fit="3">Do not look up your rival’s revenue before a meeting.</h1>
-  <p class="column" data-in data-t="column">You will open one app’s page for a minute. It shows what the app earns in a month, how many people download it, the ads it runs and what it charges. Then you will open another.</p>
-  <div class="foot" data-in><div class="go" data-t="cta">Look one up</div></div>
+<div class="all">
+  <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+    <ellipse cx="560" cy="1160" rx="360" ry="34" fill="#6fc0e0"/>
+    <g class="bag" transform="translate(0 -74) rotate(-3 540 900)">
+      <path d="M232 600L254 574L276 600L298 574L320 600L342 574L364 600L386 574L408 600L430 574L452 600L474 574L496 600L518 574L540 600L562 574L584 600L606 574L628 600L650 574L672 600L694 574L716 600L738 574L760 600L782 574L804 600L826 574L848 600L836 700H244Z" fill="#a32a11"/>
+      <g class="chips"><g transform="translate(372 520) rotate(-18) scale(1.4)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#eea41f"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(520 486) rotate(12) scale(1.5)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#eea41f"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(668 500) rotate(-6) scale(1.46)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#eea41f"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(780 532) rotate(22) scale(1.3)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#eea41f"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(312 560) rotate(30) scale(1.2)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(446 540) rotate(-10) scale(1.5)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(604 536) rotate(16) scale(1.56)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g><g transform="translate(738 566) rotate(-20) scale(1.4)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g>
+      <path d="M232 640L254 614L276 640L298 614L320 640L342 614L364 640L386 614L408 640L430 614L452 640L474 614L496 640L518 614L540 640L562 614L584 640L606 614L628 640L650 614L672 640L694 614L716 640L738 614L760 640L782 614L804 640L826 614L848 640C828 800 832 1040 860 1210L220 1210C248 1040 252 800 232 640Z" fill="#ee4b2b"/>
+      <path d="M786 640L804 614L826 640L848 614V640C828 800 832 1040 860 1210H752C800 1030 806 800 786 640Z" fill="#c23417"/>
+      <path d="M276 690C296 860 286 1020 270 1150" stroke="#ff9a82" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M318 684C328 740 330 780 330 812" stroke="#ff9a82" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M222 1190H858L862 1236L842 1252L822 1236L802 1252L782 1236L761 1252L741 1236L721 1252L701 1236L681 1252L661 1236L641 1252L620 1236L600 1252L580 1236L560 1252L540 1236L520 1252L500 1236L480 1252L460 1236L439 1252L419 1236L399 1252L379 1236L359 1252L339 1236L319 1252L298 1236L278 1252L258 1236L238 1252L218 1236Z" fill="#c23417"/><path d="M226 1206H856" stroke="#a32a11" stroke-width="5"/>
+      <circle cx="540" cy="958" r="172" fill="#ffc93c"/>
+      <g class="face"><g transform="translate(540 956) rotate(0) scale(0.3424) translate(-571 -586)"><clipPath id="h1"><path d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/></clipPath><path fill="#cfe0d5" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g clip-path="url(#h1)"><path fill="#fffdf6" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z" transform="translate(-40 -52)"/></g><g class="eyes"><g transform="translate(570 590)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g><g transform="translate(751 501)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g></g></g></g>
+    </g>
+    <g class="fly"><g><g transform="translate(918 392) rotate(28) scale(1.2)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g><g><g transform="translate(972 600) rotate(-22) scale(1.04)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g><g><g transform="translate(146 500) rotate(18) scale(1.12)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g><g><g transform="translate(116 930) rotate(-30) scale(0.96)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g><g><g transform="translate(986 1010) rotate(14) scale(1.2)"><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26Q40-8 48 8T46 34Q44 48 26 48Q8 40-8 48T-34 46Q-48 44-48 26Q-40 8-48-8Z" fill="#ffd766"/><path d="M-46-30Q-46-48-28-48Q-10-40 6-48T34-46Q48-44 48-26C30-34-20-34-46-30Z" fill="#fff1b8"/><g fill="#d98e12"><circle cx="-16" cy="-6" r="4"/><circle cx="14" cy="12" r="5"/><circle cx="22" cy="-14" r="3.5"/><circle cx="-10" cy="24" r="4"/></g></g></g></g>
+  </svg>
+  <h1 data-in data-fit="2" data-t="headline">Do not open<br>before a meeting.</h1>
+  <div class="print"><p class="name">appkittie</p><p class="fl" data-t="flavour">4.5M+ apps inside</p></div>
+  <div class="foot"><span data-in data-t="sub">You look up one. Then another.</span></div>
 </div>
-<script>
-  // drawn once the headline's font is there, because the photo takes the height the words leave
-  document.fonts.load("900 112px 'Source Serif 4'").then(() => {
-  // The scene in grey: a meeting that has started, and one cat reading a phone under the table's edge.
-  const paper = document.querySelector('.photo canvas'), W = 968, H = Math.round(paper.parentElement.clientHeight)
-  const outline = new Path2D('M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z'), face = new Path2D('M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z')
-  const grey = document.createElement('canvas'); grey.width = W; grey.height = H
-  const g = grey.getContext('2d')
-  const fade = (x0, y0, r0, x1, y1, r1, stops) => { const f = g.createRadialGradient(x0, y0, r0, x1, y1, r1); stops.forEach(([at, c]) => f.addColorStop(at, c)); return f }
-  g.fillStyle = fade(W * .5, H * .2, 40, W * .5, H * .4, W * .7, [[0, '#d8d8d8'], [1, '#8a8a8a']]); g.fillRect(0, 0, W, H)
-  const eyes = (list, ink) => list.forEach(([x, y, dx, dy]) => { g.save(); g.translate(x, y); g.fillStyle = ink; g.beginPath(); g.ellipse(0, 0, 79, 104, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(dx, dy, 30, 0, 7); g.fill(); g.restore() })
-  const cat = (x, y, s, coat, ink, look) => { g.save(); g.translate(x, y); g.scale(s, s); g.translate(-571, -632); g.fillStyle = ink; g.fill(outline); g.fillStyle = coat; g.fill(face); look(); g.restore() }
-  // the others, all looking at the one in the middle
-  cat(W * .13, H * .62, .3, '#a9a9a9', '#4a4a4a', () => eyes([[620, 560, 34, 12], [800, 560, 34, 12]], '#3a3a3a'))
-  cat(W * .87, H * .62, .3, '#a9a9a9', '#4a4a4a', () => eyes([[342, 560, -34, 12], [522, 560, -34, 12]], '#3a3a3a'))
-  const s = H * .92 / 1000
-  const coat = (() => { const f = g.createLinearGradient(0, 200, 0, 1010); f.addColorStop(0, '#b9b9b9'); f.addColorStop(.55, '#f4f4f4'); f.addColorStop(1, '#ffffff'); return f })()
-  cat(W * .5, H * .5, s, coat, '#000', () => eyes([[478, 640, 14, 52], [664, 640, -14, 52]], '#000'))
-  // the table, and the lit phone the eyes are on
-  g.fillStyle = '#2b2b2b'; g.fillRect(0, H * .86, W, H)
-  g.save(); g.translate(W * .5, H * .9); g.fillStyle = '#000'; g.beginPath(); g.roundRect(-H * .185, -H * .16, H * .37, H * .5, H * .06); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-H * .145, -H * .12, H * .29, H * .5, H * .03); g.fill(); g.restore()
-  // the print: a grid of dots turned 45 degrees, each as big as its spot is dark
-  paper.width = W * 2; paper.height = H * 2
-  const px = g.getImageData(0, 0, W, H).data, p = paper.getContext('2d'), step = 7.4
-  p.scale(2, 2); p.fillStyle = '#14120c'
-  for (let i = -H / step; i < (W + H) / step; i++) for (let j = -W / step; j < (W + H) / step; j++) {
-    const x = (i - j) * step * Math.SQRT1_2, y = (i + j) * step * Math.SQRT1_2
-    if (x < 0 || y < 0 || x >= W || y >= H) continue
-    const dark = 1 - px[(Math.floor(y) * W + Math.floor(x)) * 4] / 255
-    p.beginPath(); p.arc(x, y, Math.sqrt(dark) * step * .72, 0, 7); p.fill()
-  }
-  })
-</script>

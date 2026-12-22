@@ -1,16 +1,17 @@
 {
   "found": [
     "Meta holds about as many long-running image ads as video ads from non-game apps: **60,970** images and **63,437** videos that started 90 or more days earlier and were still being delivered (AppKittie, 18 Dec 2026).",
-    "In 54 of those image ads, from 26 apps, the layouts differ from one advertiser to the next. Each ad here follows one that lasted: Cronometer's, **171 days** (A01), Pocket's, 122 (A02), Sewpal's, 181 (A03), Google Gemini's, 97 (A04), EWA's, 92 (A05), Natural Cycles', 114 (A06), Deepstash's, 113 (A07), Manychat's, 153 and 152 (A08, A10), Spark's, 152 (A09), Paired's, 154 (A11) and Land id's, 154 (A12).",
+    "Those ads differ from one advertiser to the next, and the ones worth a second look are often something else first: a spreadsheet, a handwritten note, a map. Each ad here follows one that lasted: Cronometer's, **171 days** (A01), ATC's, 140 (A02), Sewpal's, 181 (A03), Google Gemini's, 97 (A04), EWA's, 90 (A05), Cloaked's, 102 (A06), Deepstash's, 113 (A07), Elevate's, 89 (A08), Spark's, 152 (A09), Manychat's, 152 (A10), Paired's, 154 (A11) and Campercontact's, 133 (A12).",
+    "Most of these ads are one everyday object with AppKittie's facts on it: a vending machine priced in monthly revenue, the label on a cereal box, a tin of 974 ads. AppKittie's own screens are nearly black and disappear at a glance, so only A01 shows one, behind the number.",
     "Left out, because they cannot be rebuilt honestly: quotes and headlines over people's photos (PredictWind, 165 days; Scroll The Bible, 155), selfies and portraits (Disney+, 105; Luxy, 155), cover art (Audioteka, 312), an award badge (Speechify, 153) and last-chance offers (Pocket, up to 143). AppKittie has no deadline to announce, so A07 states the price with none.",
     "**19 of 20** long-running video ads showed a person on camera or filmed footage. The videos in this kit are the image ads in motion. A founder talking through one real lookup on camera is the format worth shooting."
   ],
   "todo": [
-    "Every estimate on these ads was read from appkittie.com on 17-18 Dec 2026. If you launch later, take the pictures again with `ad-gen shot` and update `research/facts.csv`: Cal AI's ad count read 974 and 971 on the same day.",
-    "A10 quotes **Mau Baron** by name, with the words on appkittie.com. Ask him before those words run as a paid ad, and have him approve the German and Spanish wording, which is a translation of what he said.",
+    "Every estimate on these ads was read from appkittie.com on 17-18 Dec 2026, and A05, A11 and A12 print that date. If you launch later, look the figures up again and update `research/facts.csv`: Cal AI's ad count read 974 and 971 on the same day.",
+    "A10 quotes **Mau Baron** by name, with the words on appkittie.com. Ask for permission before those words run as a paid ad, and get approval for the German and Spanish wording, which is a translation of the original.",
     "A07 states the price. Confirm that **$49 a month billed yearly** and **$79 month to month** are what checkout charges on the day you launch.",
     "A07 shows `$49` in Spanish too. In much of Latin America that reads as pesos: write US$ there, or keep Spanish to Spain.",
-    "A03, A04 and A05 name other companies' apps with AppKittie's estimates for them. Decide whether you want those names in paid ads.",
+    "A03 names **eleven other companies' apps** with AppKittie's estimates for them, and A01, A05, A08, A11 and A12 name Cal AI. Decide whether you want those names in paid ads.",
     "Record each visitor's `utm_content` with their purchase before day one, so the results sheet can be filled in."
   ]
 }
