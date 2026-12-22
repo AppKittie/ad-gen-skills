@@ -1,0 +1,12 @@
+/* Each answer is blacked out as its page lands. */
+.ink i { transform-origin: left; animation: ink .28s ease-out both }
+.slot:nth-of-type(2) .ink i:nth-of-type(1) { animation-delay: 0.75s }
+.slot:nth-of-type(2) .ink i:nth-of-type(2) { animation-delay: 0.91s }
+.slot:nth-of-type(2) .ink i:nth-of-type(3) { animation-delay: 1.07s }
+.slot:nth-of-type(3) .ink i:nth-of-type(1) { animation-delay: 1.50s }
+.slot:nth-of-type(3) .ink i:nth-of-type(2) { animation-delay: 1.66s }
+.slot:nth-of-type(3) .ink i:nth-of-type(3) { animation-delay: 1.82s }
+.slot:nth-of-type(4) .ink i:nth-of-type(1) { animation-delay: 2.25s }
+.slot:nth-of-type(4) .ink i:nth-of-type(2) { animation-delay: 2.41s }
+.slot:nth-of-type(4) .ink i:nth-of-type(3) { animation-delay: 2.57s }
+@keyframes ink { from { transform: scaleX(0) } }

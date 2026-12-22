@@ -1,17 +1,29 @@
 <style>
-  .ad { background: #0dc784; color: #03120c }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(84px + var(--safe-top)) 64px calc(84px + var(--safe-bottom)) 120px }
-  /* The quote comes first in the page, so it is on screen from the first frame of the video; the chip that says
-     whose words they are sits above it. */
-  .who { order: -1; display: flex; align-items: center; gap: 14px; padding: 18px 34px 20px; border-radius: 999px; background: #03120c; color: #fff; font-size: 34px; line-height: 1.2; font-weight: 500 }
-  .who b { font-weight: 700 }
-  .who i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #0dc784 }
-  /* The opening mark hangs in the margin, so the six lines share one left edge. */
-  h1 { margin: auto 0; font-size: 126px; line-height: .98; font-weight: 800; letter-spacing: -0.035em; word-spacing: .04em; text-indent: -0.47em }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #0dc784; color: #04140d; font-family: Archivo, sans-serif }
+  .col { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: calc(60px + var(--safe-top)) 60px calc(56px + var(--safe-bottom)) }
+  /* Every line fills the column: it is set wider or narrower (Archivo has a width axis), then larger if that is not enough. */
+  h1 { font-weight: 850 }
+  h1 span { display: block; line-height: .8; letter-spacing: -0.035em; white-space: nowrap }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 32px }
+  .who { font-size: 36px; line-height: 1.12; font-weight: 550; letter-spacing: -0.025em; word-spacing: .09em }
+  .who b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; word-spacing: .09em }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  [data-size=story] .col { padding-top: calc(48px + var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom)) }
 </style>
 <div class="col">
-  <h1 data-in data-t="headline" data-fit="6">“Insane<br>database of<br>millions of apps,<br>winning ads<br>and viral<br>content”</h1>
-  <p class="who" data-in><b>Mau Baron</b><i></i><span data-t="role">Founder of Prayer Lock</span></p>
-  <div class="name"><ad-mark w="64"> appkittie</div>
+  <h1 data-in data-t="headline">
+    <span style="font-size: 209px; font-stretch: 125%">“Insane</span>
+    <span style="font-size: 189px; font-stretch: 110.5%">database</span>
+    <span style="font-size: 189px; font-stretch: 103.5%">of millions</span>
+    <span style="font-size: 201px; font-stretch: 125%">of apps,</span>
+    <span style="font-size: 189px; font-stretch: 86.5%">winning ads</span>
+    <span style="font-size: 192px; font-stretch: 125%">and viral</span>
+    <span style="font-size: 189px; font-stretch: 119.5%">content”</span>
+  </h1>
+  <div class="foot">
+    <p class="who" data-in><b>Mau Baron</b> <span data-t="role">Founder of Prayer Lock</span></p>
+    <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
+  </div>
 </div>

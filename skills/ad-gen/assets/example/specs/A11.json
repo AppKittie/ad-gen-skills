@@ -1,9 +1,9 @@
 {
   "id": "A11",
-  "format": "Three question cards",
+  "format": "Three questions in a file",
   "reference": "R11",
   "headline": "How well do you know your rival?",
-  "idea": "Three questions a founder cannot answer about a competitor, and one place that answers them.",
+  "idea": "Three things a founder cannot answer about a rival, blacked out in its file, and one place that answers them.",
   "wave": 2,
   "audience": "founders with a clear competitor",
   "facts": [
@@ -19,17 +19,39 @@
   "translations": {
     "de": {
       "headline": "Wie gut kennst du<br>deine Konkurrenz?",
-      "q1": "Was <b>verdient</b> sie im Monat?",
-      "q2": "Welche <b>Anzeigen</b> laufen noch?",
-      "q3": "Was <b>verlangt</b> sie?",
+      "tab": "Dein Rivale",
+      "q1": "Was verdient er im Monat?",
+      "q2": "Welche Ads laufen noch?",
+      "q3": "Was verlangt er?",
       "cta": "Antworten ansehen"
     },
     "es": {
       "headline": "¿Conoces bien<br>a tu rival?",
-      "q1": "¿Cuánto <b>gana</b> al mes?",
-      "q2": "¿Qué <b>anuncios</b> mantiene activos?",
-      "q3": "¿Cuánto <b>cobra</b>?",
+      "tab": "Tu rival",
+      "q1": "¿Cuánto gana al mes?",
+      "q2": "¿Qué anuncios mantiene?",
+      "q3": "¿Cuánto cobra?",
       "cta": "Ver las respuestas"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".slot",
+        "fx": "rise",
+        "at": 0.25,
+        "stagger": 0.75
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".go",
+        "fx": "pop",
+        "gap": 0.7
+      }
+    ],
+    "hold": 3.4
   }
 }

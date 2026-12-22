@@ -3,14 +3,15 @@
   "format": "A typed question over its answer",
   "reference": "R04",
   "headline": "Ask your AI about any app",
-  "idea": "appkittie plugs into an AI assistant: type a market question, get real numbers back.",
+  "idea": "appkittie plugs into an AI assistant: type a market question, see the real sizes side by side.",
   "wave": 1,
   "audience": "founders who already research with an AI assistant",
   "facts": [
     "F11 MyFitnessPal: est. $10.0M a month on the App Store (18 Dec 2026)",
     "F01 Cal AI: est. $2.0M (18 Dec 2026)",
     "F16 Noom: est. $620.0K (18 Dec 2026)",
-    "F21 the plan includes an MCP connection for AI assistants (appkittie.com/pricing)"
+    "F21 the plan includes an MCP connection for AI assistants (appkittie.com/pricing)",
+    "The circles are to scale: their areas are 10.0 : 2.0 : 0.62"
   ],
   "copy": {
     "primary_text": "Connect appkittie to your AI assistant and ask it about any app or market. It answers with estimated revenue, downloads, ads and more, straight from appkittie.",
@@ -22,26 +23,12 @@
   "translations": {
     "de": {
       "question": "Wie viel verdienen die<br>großen Kalorien-Apps?",
-      "label": "Geschätzter App-Store-Umsatz pro Monat",
-      "app1": "MyFitnessPal",
-      "rev1": "$10.0M",
-      "app2": "Cal AI",
-      "rev2": "$2.0M",
-      "app3": "Noom",
-      "rev3": "$620.0K",
-      "source": "appkittie, 18. Dez. 2026",
+      "source": "App-Store-Umsatz im Monat, Schätzung von appkittie, 18. Dez. 2026",
       "headline": "Frag <em>deine KI</em><br>nach jeder App"
     },
     "es": {
       "question": "¿Cuánto ganan las grandes<br>apps de calorías?",
-      "label": "Ingresos estimados al mes en el App Store",
-      "app1": "MyFitnessPal",
-      "rev1": "$10.0M",
-      "app2": "Cal AI",
-      "rev2": "$2.0M",
-      "app3": "Noom",
-      "rev3": "$620.0K",
-      "source": "appkittie, 18 dic 2026",
+      "source": "Ingresos al mes en el App Store, estimados por appkittie, 18 dic 2026",
       "headline": "Pregunta a <em>tu IA</em><br>por cualquier app"
     }
   },
@@ -58,18 +45,19 @@
       {
         "do": "show",
         "scope": "page",
-        "sel": ".card",
-        "fx": "rise",
+        "sel": ".ball",
+        "fx": "pop",
         "gap": 0.2,
-        "sound": false
+        "stagger": 0.42
       },
       {
-        "do": "arrive",
+        "do": "show",
         "scope": "page",
-        "sel": ".bubble, .card [data-in], h1, .name",
+        "sel": ".low [data-in]",
         "fx": "rise",
-        "gap": 0.1,
-        "stagger": 0.35
+        "gap": 0.2,
+        "stagger": 0.35,
+        "sound": false
       }
     ],
     "hold": 3

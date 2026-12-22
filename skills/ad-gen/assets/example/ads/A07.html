@@ -1,24 +1,47 @@
 <style>
-  .ad { background: #f8f8f8; color: #06110d }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
-  .plan, h1 { font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; word-spacing: .05em }
-  .plan { margin-top: 44px }
-  h1 b { display: block; margin: 28px 0 36px -20px; font-size: 420px; line-height: .8; font-weight: 900; letter-spacing: -0.055em }
-  .save { margin-top: 34px; max-width: 430px; font-size: 56px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em; word-spacing: .05em; color: #069461 }
-  .terms { margin-top: auto; max-width: 430px; font-size: 38px; line-height: 1.25; font-weight: 500; color: #4b5a54 }
-  .go { margin-top: 28px; padding: 22px 44px; border-radius: 999px; background: #069461; color: #fff; font-size: 36px; font-weight: 700 }
-  .ad .stage { position: absolute; right: 40px; top: 666px }
-  [data-size=story] .col { padding-top: calc(48px + var(--safe-top)); padding-bottom: calc(56px + var(--safe-bottom)) }
-  [data-size=story] .save, [data-size=story] .terms { max-width: 380px }
-  [data-size=story] .stage { top: 924px }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Regular.woff2) format('woff2'); font-weight: 400 }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Bold.woff2) format('woff2'); font-weight: 700 }
+  .ad { background: #0a7d53; color: #fff; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(60px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  .plan { margin-top: 30px; font-size: 92px; line-height: .95; font-weight: 800; letter-spacing: -0.05em; word-spacing: .07em }
+  h1 { font-size: 92px; line-height: .95; font-weight: 800; letter-spacing: -0.05em; word-spacing: .07em }
+  h1 b { display: block; margin: 44px 0 46px -18px; font-size: 440px; line-height: .74; font-weight: 850; letter-spacing: -0.04em; color: #d9ff66 }
+  .save { margin-top: 30px; max-width: 400px; font-size: 50px; line-height: 1; font-weight: 750; letter-spacing: -0.04em; word-spacing: .09em; color: #d9ff66 }
+  .terms { margin-top: auto; max-width: 420px; font-size: 36px; line-height: 1.22; font-weight: 550; letter-spacing: -0.02em; word-spacing: .09em; color: #c9efde }
+  .go { margin-top: 28px; padding: 26px 48px 28px; border-radius: 999px; background: #fff; color: #04241a; font-size: 40px; line-height: 1; font-weight: 750; letter-spacing: -0.03em; word-spacing: .09em }
+  /* The product picture is the bill: what the plan includes, line by line, as the pricing page lists it. */
+  .bill { position: absolute; right: 44px; top: calc(648px + var(--safe-top)); width: 474px; transform: rotate(3.5deg); transform-origin: 100% 0; filter: drop-shadow(0 34px 34px rgba(2, 30, 20, .45)) }
+  .paper { padding: 46px 34px 50px; background: #fffdf5; color: #07130e; font: 400 29px/1 'Courier Prime', monospace;
+    clip-path: polygon(0% 14px, 5% 0, 10% 14px, 15% 0, 20% 14px, 25% 0, 30% 14px, 35% 0, 40% 14px, 45% 0, 50% 14px, 55% 0, 60% 14px, 65% 0, 70% 14px, 75% 0, 80% 14px, 85% 0, 90% 14px, 95% 0, 100% 14px, 100% calc(100% - 14px), 95% 100%, 90% calc(100% - 14px), 85% 100%, 80% calc(100% - 14px), 75% 100%, 70% calc(100% - 14px), 65% 100%, 60% calc(100% - 14px), 55% 100%, 50% calc(100% - 14px), 45% 100%, 40% calc(100% - 14px), 35% 100%, 30% calc(100% - 14px), 25% 100%, 20% calc(100% - 14px), 15% 100%, 10% calc(100% - 14px), 5% 100%, 0% calc(100% - 14px)) }
+  .paper h2 { padding-bottom: 22px; border-bottom: 3px dashed #07130e; font-size: 34px; line-height: 1; font-weight: 700; text-align: center }
+  .paper p { display: flex; justify-content: space-between; margin-top: 20px }
+  .paper p:not(.sum)::after { content: ''; width: 12px; height: 22px; margin-right: 8px; border: solid #0a7d53; border-width: 0 5px 5px 0; transform: rotate(42deg) }
+  .paper .sum { margin-top: 26px; padding-top: 26px; border-top: 3px dashed #07130e; font-size: 38px; font-weight: 700 }
+  [data-size=story] .col { padding-top: calc(28px + var(--safe-top)); padding-bottom: calc(40px + var(--safe-bottom)) }
+  [data-size=story] .bill { top: calc(612px + var(--safe-top)) }
 </style>
 <div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
+  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
   <p class="plan" data-in data-t="plan">One plan.</p>
-  <h1 data-in data-t="headline"><b>$49</b> a month</h1>
+  <h1 data-in data-t="headline"><b>$49</b>a month</h1>
   <p class="save" data-in data-t="save" data-fit="2">38% less<br>than monthly</p>
-  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="465" w-story="530">
+  <div class="bill">
+    <div class="paper">
+      <h2 data-t="bill">What’s in it</h2>
+      <p><span data-t="i1">Revenue estimates</span></p>
+      <p><span data-t="i2">Download estimates</span></p>
+      <p><span data-t="i3">Meta + TikTok ads</span></p>
+      <p><span data-t="i4">Ad spend estimates</span></p>
+      <p><span data-t="i5">Creator videos</span></p>
+      <p><span data-t="i6">Onboarding flows</span></p>
+      <p><span data-t="i7">Paywall screens</span></p>
+      <p><span data-t="i8">Keywords, reviews</span></p>
+      <p class="sum"><span data-t="sum">A month</span><span>$49</span></p>
+    </div>
+  </div>
   <p class="terms" data-in data-t="terms" data-fit="2">Billed yearly.<br>$79 month to month.</p>
   <div class="go" data-in data-t="cta">See the plan</div>
 </div>

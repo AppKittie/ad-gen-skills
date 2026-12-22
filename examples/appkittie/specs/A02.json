@@ -1,9 +1,9 @@
 {
   "id": "A02",
-  "format": "Big number beside the product",
+  "format": "Big number over the crowd it counts",
   "reference": "R02",
   "headline": "4.5M+ apps. Yours is in here.",
-  "idea": "The size of the catalogue: whatever app you compete with, its numbers are already there.",
+  "idea": "The size of the catalogue, drawn: 4,500 squares, one per thousand apps, and yours is one of them.",
   "wave": 1,
   "audience": "founders sizing up a niche",
   "facts": [
@@ -18,12 +18,25 @@
   },
   "translations": {
     "de": {
-      "headline": "<b>4.5M+</b> <em>Apps.</em> Deine ist dabei.",
-      "sub": "Umsatz- und Download-Schätzungen für jede einzelne, täglich aktualisiert."
+      "key": "1 Quadrat = 1.000 Apps",
+      "headline": "<b>4.5M+</b><span>Apps. <em>Deine</em> ist dabei.</span>"
     },
     "es": {
-      "headline": "<b>4.5M+</b> <em>apps.</em> Incluida la tuya.",
-      "sub": "Estimaciones de ingresos y descargas de cada una, actualizadas a diario."
+      "key": "1 cuadrado = 1.000 apps",
+      "headline": "<b>4.5M+</b><span>apps. La <em>tuya</em> está.</span>"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".field .yours",
+        "dur": 0.01,
+        "at": 2.5,
+        "sound": "ding"
+      }
+    ],
+    "hold": 4.6
   }
 }

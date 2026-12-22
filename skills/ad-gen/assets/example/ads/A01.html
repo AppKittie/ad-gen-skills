@@ -1,19 +1,44 @@
 <style>
-  .ad { background: #020908; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: calc(64px + var(--safe-top)) 72px 0 }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 42px; font-weight: 600; letter-spacing: -0.02em }
-  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #04241a; color: #fff; font-family: Archivo, sans-serif }
+  .col { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: calc(56px + var(--safe-top)) }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  h1 { margin-top: 36px; font-size: 118px; line-height: .96; letter-spacing: -0.045em; word-spacing: .06em; font-weight: 800; text-wrap: balance }
   h1 em { font-style: normal; color: #0dc784 }
-  .sub { margin-top: 26px; max-width: 800px; font-size: 40px; line-height: 1.25; color: #b5c5bd; text-wrap: balance }
-  .go { margin-top: 38px; padding: 22px 46px; border-radius: 999px; background: #0dc784; color: #03120c; font-size: 36px; font-weight: 700 }
-  .stage { margin-top: auto }
-  [data-size=story] h1 { font-size: 112px }
-  [data-size=story] .sub { font-size: 46px }
+  .sub { margin-top: 24px; max-width: 940px; font-size: 40px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 450; color: #a7cdbd; text-wrap: balance }
+  .go { margin-top: 32px; padding: 24px 48px 26px; border-radius: 999px; background: #0dc784; color: #04140d; font-size: 38px; line-height: 1; font-weight: 750; letter-spacing: -0.02em; word-spacing: .09em }
+  /* The phone rises from the bottom edge; the one card that answers the headline sits in front, wider than it. */
+  .stage { position: relative; align-self: stretch; height: 716px; margin-top: auto }
+  .stage .rise { position: absolute; left: 50%; top: 0; margin-left: -320px }
+  .card { position: absolute; left: 76px; right: 76px; top: 186px; padding: 38px 48px 34px; border-radius: 48px; background: #fff; color: #07130e; text-align: left; box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .7) }
+  .app { display: flex; align-items: baseline; justify-content: space-between; font-size: 32px; line-height: 1; font-weight: 550; letter-spacing: -0.02em; word-spacing: .09em; color: #5c6f66 }
+  .app b { font-size: 46px; font-weight: 750; letter-spacing: -0.035em; word-spacing: .09em; color: #07130e }
+  .fig { display: flex; align-items: baseline; gap: 18px; margin-top: 22px }
+  .fig b { margin-left: -8px; font-size: 196px; line-height: .84; font-weight: 850; letter-spacing: -0.065em; font-variant-numeric: tabular-nums lining-nums }
+  .fig span { font-size: 38px; line-height: 1; font-weight: 600; letter-spacing: -0.025em; word-spacing: .09em; color: #5c6f66 }
+  /* Thirteen months, drawn from zero. --v is the month's estimate in millions, read off the chart on the app's page. */
+  .bars { display: flex; align-items: flex-end; gap: 14px; height: 112px; margin-top: 28px }
+  .bars i { flex: 1; height: calc(var(--v) / 2.17 * 100%); border-radius: 9px 9px 0 0; background: #c3ecd8 }
+  .bars i:last-child { background: #0dc784 }
+  .when { display: flex; justify-content: space-between; margin-top: 14px; font-size: 26px; line-height: 1; font-weight: 550; color: #5c6f66 }
+  [data-size=story] .stage { height: 1040px }
+  [data-size=story] .stage .rise { margin-left: -350px }
+  [data-size=story] .card { top: 180px }
+  [data-size=story] .bars { height: 118px }
 </style>
 <div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
+  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="2">How much does<br><em>that app</em> make?</h1>
   <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
   <div class="go" data-in data-t="cta">Look up any app</div>
-  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="600" show=".56" w-story="720" show-story=".66">
+  <div class="stage">
+    <ad-phone class="rise" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="640" show=".42" w-story="700" show-story="1">
+    <div class="card" data-in data-over>
+      <p class="app"><b>Cal AI</b> <span data-t="store">App Store, estimated</span></p>
+      <p class="fig"><b data-count>$2.0M</b> <span data-t="unit">a month</span></p>
+      <div class="bars"><i style="--v:1.41"></i><i style="--v:1.54"></i><i style="--v:1.66"></i><i style="--v:1.75"></i><i style="--v:1.82"></i><i style="--v:1.89"></i><i style="--v:1.97"></i><i style="--v:2.05"></i><i style="--v:2.13"></i><i style="--v:2.17"></i><i style="--v:1.98"></i><i style="--v:2"></i><i style="--v:1.97"></i></div>
+      <p class="when"><span data-t="from">Dec 2025</span><span data-t="to">Dec 2026</span></p>
+    </div>
+  </div>
 </div>

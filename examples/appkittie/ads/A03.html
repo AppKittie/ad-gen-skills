@@ -1,53 +1,62 @@
 <style>
-  .ad { background: #f8f8f8; color: #06110d }
-  .col { height: 100%; display: flex; flex-direction: column; padding-top: calc(64px + var(--safe-top)) }
-  .head { padding: 0 64px }
-  h1 { margin-left: -4px; font-size: 124px; line-height: .98; letter-spacing: -0.05em; font-weight: 800; text-wrap: balance; overflow-wrap: break-word }
-  .sub { margin: 20px 0 0 -2px; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: #069461 }
-  .grid { flex: 1; margin: 30px 64px 0; display: flex; flex-direction: column; gap: 12px }
-  .row { flex: 1; display: flex; gap: 12px }
-  /* A card hides what overflows it, so render reports a name or figure that is too long for it. */
-  .card { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px 16px; border: 2px solid #e1e7e4; border-radius: 26px; background: #fff }
-  .card span { font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: break-word }
-  .card b { font-size: 66px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; color: #069461; white-space: nowrap }
-  .card.you { padding: 17px 19px 15px; border: 3px dashed #069461; background: #e6f7ef }
-  /* The dark footer runs through the bottom band of 9:16; its words stay above the band. */
-  .foot { margin-top: 28px; height: calc(112px + var(--safe-bottom)); padding: 0 64px var(--safe-bottom); display: flex; align-items: center; justify-content: space-between; gap: 32px; background: #020908; color: #fff }
-  .src { font-size: 28px; line-height: 1.3; color: #9fb3aa }
-  .name { display: flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 600; letter-spacing: -0.02em }
-  [data-size=story] .col { padding-top: calc(32px + var(--safe-top)) }
-  [data-size=story] h1 { font-size: 136px }
-  [data-size=story] .foot { height: calc(96px + var(--safe-bottom)) }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #f6f2e7; color: #07130e; font-family: Archivo, sans-serif }
+  .col { height: 100%; display: flex; flex-direction: column; padding: calc(52px + var(--safe-top)) 52px calc(48px + var(--safe-bottom)) }
+  h1 { margin-left: -2px; font-size: 128px; line-height: .92; letter-spacing: -0.05em; word-spacing: .06em; font-weight: 800 }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px }
+  .sub { font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; word-spacing: .09em; color: #3c4d45 }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  .name { font-size: 38px; gap: 12px }
+  .name img { width: 52px }
+  .grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; margin-top: 28px }
+  .card { position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 0 22px 22px; border-radius: 30px; background: var(--bg); color: var(--ink, #07130e) }
+  .card span { position: relative; font-size: 31px; line-height: 1.05; font-weight: 650; letter-spacing: -0.03em; word-spacing: .09em }
+  .card b { position: relative; margin-left: -3px; font-size: 78px; line-height: .74; font-weight: 850; font-stretch: 92%; letter-spacing: -0.055em; white-space: nowrap }
+  .card svg { position: absolute; right: 10px; top: 10px; width: 114px; height: 114px; stroke: #07130e; stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; fill: #fff }
+  .card.you { box-shadow: inset 0 0 0 6px #07130e }
+  .card.you svg { right: 14px; top: 16px; width: 142px; height: 150px; stroke: none }
+  [data-size=story] .col { padding-top: calc(20px + var(--safe-top)); padding-bottom: calc(20px + var(--safe-bottom)) }
 </style>
 <div class="col">
-  <div class="head">
-    <h1 data-in data-t="headline" data-fit="2">How much do top apps make?</h1>
-    <p class="sub" data-in data-t="sub" data-fit="1">Estimated App Store revenue a month</p>
-  </div>
+  <h1 data-in data-t="headline" data-fit="2">How much do<br>top apps make?</h1>
+  <div class="line"><p class="sub" data-t="sub" data-fit="1">App Store revenue a month, est. Dec 2026</p><div class="name"><img src="assets/cat.svg" alt=""> appkittie</div></div>
   <div class="grid">
-    <div class="row" data-in>
-      <div class="card"><span data-t="app1">Duolingo</span><b data-t="rev1">$48.0M</b></div>
-      <div class="card"><span data-t="app2">Hinge</span><b data-t="rev2">$24.0M</b></div>
-      <div class="card"><span data-t="app3">Strava</span><b data-t="rev3">$13.0M</b></div>
-    </div>
-    <div class="row" data-in>
-      <div class="card"><span data-t="app4">MyFitnessPal</span><b data-t="rev4">$10.0M</b></div>
-      <div class="card"><span data-t="app5">Quizlet</span><b data-t="rev5">$4.0M</b></div>
-      <div class="card"><span data-t="app6">Calm</span><b data-t="rev6">$3.0M</b></div>
-    </div>
-    <div class="row" data-in>
-      <div class="card"><span data-t="app7">Cal AI</span><b data-t="rev7">$2.0M</b></div>
-      <div class="card"><span data-t="app8">Headspace</span><b data-t="rev8">$2.0M</b></div>
-      <div class="card"><span data-t="app9">Speechify</span><b data-t="rev9">$2.0M</b></div>
-    </div>
-    <div class="row" data-in>
-      <div class="card"><span data-t="app10">Noom</span><b data-t="rev10">$620.0K</b></div>
-      <div class="card"><span data-t="app11">Character AI</span><b data-t="rev11">$570.0K</b></div>
-      <div class="card you"><span data-t="you" data-fit="1">Your competitor</span><b data-t="yours">$?</b></div>
-    </div>
-  </div>
-  <div class="foot">
-    <p class="src" data-fine data-t="source">appkittie estimates, 17-18 Dec 2026</p>
-    <div class="name"><ad-mark w="48"> appkittie</div>
+    <div class="card" data-in style="--bg:#0dc784">
+      <svg viewBox="0 0 120 120"><path d="M50 14h46a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H84L70 82V68H50a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14Z" fill="#d9ff66"/><path d="M24 48h40a13 13 0 0 1 13 13v23a13 13 0 0 1-13 13H46L32 110V97h-8a13 13 0 0 1-13-13V61a13 13 0 0 1 13-13Z"/><path d="M28 67h32M28 79h20" fill="none"/></svg>
+      <span>Duolingo</span><b>$48M</b></div>
+    <div class="card" data-in style="--bg:#ff9fc4">
+      <svg viewBox="0 0 120 120"><path d="M78 84C52 66 46 54 46 42a16 16 0 0 1 32-6 16 16 0 0 1 32 6c0 12-6 24-32 42Z" fill="#07130e"/><path d="M44 106C18 88 10 76 10 62a17 17 0 0 1 34-6 17 17 0 0 1 34 6c0 14-8 26-34 44Z"/></svg>
+      <span>Hinge</span><b>$24M</b></div>
+    <div class="card" data-in style="--bg:#04241a;--ink:#fff">
+      <svg viewBox="0 0 120 120"><path d="M10 48c10 5 20 2 26-9l10-5c8 16 24 22 44 27 12 3 18 9 19 20v7H10Z" fill="#ff9fc4"/><path d="M8 82h103v5c0 7-4 11-11 11H20C12 98 8 93 8 86Z"/><path d="M50 50l9-7M60 57l9-7M71 62l8-7" stroke="#07130e" fill="none"/></svg>
+      <span>Strava</span><b>$13M</b></div>
+    <div class="card" data-in style="--bg:#d9ff66">
+      <svg viewBox="0 0 120 120"><path d="M62 10c13 0 17 14 21 28 4 13 17 20 17 40a38 38 0 0 1-76 0c0-20 13-27 17-40 4-14 8-28 21-28Z" fill="#0a7d53"/><path d="M62 26c7 0 9 10 12 20 4 13 13 18 13 33a25 25 0 0 1-50 0c0-15 9-20 13-33 3-10 5-20 12-20Z" fill="#f3ffd0"/><circle cx="62" cy="80" r="14" fill="#ff9fc4"/></svg>
+      <span>MyFitnessPal</span><b>$10M</b></div>
+    <div class="card" data-in style="--bg:#fff">
+      <svg viewBox="0 0 120 120"><rect x="38" y="22" width="66" height="78" rx="11" transform="rotate(12 71 61)" fill="#0dc784"/><rect x="16" y="22" width="66" height="78" rx="11" transform="rotate(-7 49 61)" fill="#fff"/><path d="m39 78 11-34 13 32M42 67l17-1" fill="none"/></svg>
+      <span>Quizlet</span><b>$4M</b></div>
+    <div class="card" data-in style="--bg:#bfe9ff">
+      <svg viewBox="0 0 120 120"><path d="M82 62A34 34 0 1 1 52 16a27 27 0 0 0 30 46Z" fill="#fff7c9"/><path d="M8 92c9-10 17-10 26 0s17 10 26 0 17-10 26 0 17 10 26 0M20 109c8-8 15-8 23 0s15 8 23 0 15-8 23 0" fill="none"/></svg>
+      <span>Calm</span><b>$3M</b></div>
+    <div class="card" data-in style="--bg:#ff9fc4">
+      <svg viewBox="0 0 120 120"><path d="M60 34c14-7 34 0 36 18 2 14-8 17-12 28-5 12-22 16-34 8-9-6-20-8-20-23 0-17 17-24 30-31Z"/><circle cx="62" cy="62" r="14" fill="#ffd34d"/><path d="M12 36V22a10 10 0 0 1 10-10h14M84 12h14a10 10 0 0 1 10 10v14M108 86v14a10 10 0 0 1-10 10H84M36 110H22a10 10 0 0 1-10-10V86" fill="none"/></svg>
+      <span>Cal AI</span><b>$2M</b></div>
+    <div class="card" data-in style="--bg:#ffd34d">
+      <svg viewBox="0 0 120 120"><path d="M26 84a34 34 0 0 1 68 0Z" fill="#ff8a5c"/><path d="M8 84h104M24 100h72M60 34V16M31 46 19 33M89 46l12-13M44 104" fill="none"/><path d="M49 70c2 4 7 4 9 0M66 70c2 4 7 4 9 0" fill="none" stroke-width="4.5"/></svg>
+      <span>Headspace</span><b>$2M</b></div>
+    <div class="card" data-in style="--bg:#04241a;--ink:#fff">
+      <svg viewBox="0 0 120 120"><path d="M20 74V62a40 40 0 0 1 80 0v12" fill="none" stroke="#fff" stroke-width="9"/><rect x="10" y="66" width="26" height="42" rx="12" fill="#0dc784"/><rect x="84" y="66" width="26" height="42" rx="12" fill="#0dc784"/></svg>
+      <span>Speechify</span><b>$2M</b></div>
+    <div class="card" data-in style="--bg:#fff">
+      <svg viewBox="0 0 120 120"><rect x="12" y="16" width="96" height="92" rx="20" fill="#d9ff66"/><path d="M30 58a30 30 0 0 1 60 0Z"/><path d="m60 56 12-16" fill="none"/></svg>
+      <span>Noom</span><b>$620K</b></div>
+    <div class="card" data-in style="--bg:#bfe9ff">
+      <svg viewBox="0 0 120 120"><path d="M26 18h68a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16H62l-20 17V94H26a16 16 0 0 1-16-16V34a16 16 0 0 1 16-16Z" fill="#ff9fc4"/><path d="M42 42v8M78 42v8M38 64c10 14 34 14 44 0" fill="none" stroke-width="7"/></svg>
+      <span>Character AI</span><b>$570K</b></div>
+    <div class="card you" data-in style="--bg:#0dc784">
+      <svg class="cat" viewBox="98 106 946 1000" aria-hidden="true"><path fill="#07130e" d="M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z"/><path fill="#fff" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g fill="#07130e"><g class="eyes"><g transform="translate(570 590)"><ellipse rx="79" ry="109" transform="rotate(-22)"/><circle cx="-58" cy="19" r="34" fill="#fff"/></g><g transform="translate(751 501)"><ellipse rx="79" ry="109" transform="rotate(-22)"/><circle cx="-58" cy="19" r="34" fill="#fff"/></g></g></g></svg>
+      <span data-t="you" data-fit="2">Your rival</span><b>$?</b></div>
   </div>
 </div>

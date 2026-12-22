@@ -3,7 +3,7 @@
   "format": "Route with labelled stops",
   "reference": "R05",
   "headline": "One app. Seven answers.",
-  "idea": "Everything appkittie knows about one well-known app, laid out as a route: the depth on any single app.",
+  "idea": "Everything appkittie knows about one well-known app, as stops down one very long cat.",
   "wave": 1,
   "audience": "founders researching one competitor",
   "facts": [
@@ -26,45 +26,41 @@
   "translations": {
     "de": {
       "headline": "Eine App.<br>Sieben Antworten.",
-      "sub": "Was appkittie über <b>Cal AI</b> zeigt",
-      "note1": "Im App Store,<br>18. Dez. 2026",
+      "sub": "Was appkittie zu <b>Cal AI</b> zeigt, 18. Dez. 2026",
       "k1": "Umsatz",
-      "v1": "<b>$2.0M</b> pro Monat (geschätzt)",
+      "v1": "<b>$2.0M</b> im Monat, gesch.",
       "k2": "Downloads",
-      "v2": "<b>310.0K</b> pro Monat (geschätzt)",
+      "v2": "<b>310K</b> im Monat, gesch.",
       "k3": "Bewertung",
       "v3": "<b>4.8</b> bei 379.8K Bewertungen",
       "k4": "Umsatz-Charts (USA)",
       "v4": "<b>#10</b> in Gesundheit &amp; Fitness",
       "k5": "Meta-Anzeigen",
       "v5": "<b>974</b> erfasst",
-      "note2": "Alles auf<br>einer Seite",
       "k6": "Creator-Videos",
       "v6": "<b>112</b> erfasst",
       "k7": "Jahresabos",
       "v7": "<b>$19.99</b> und <b>$29.99</b>",
-      "cta": "Jetzt deine Konkurrenz ansehen"
+      "cta": "Rivalen ansehen"
     },
     "es": {
       "headline": "Una app.<br>Siete respuestas.",
-      "sub": "Lo que appkittie muestra de <b>Cal AI</b>",
-      "note1": "En el App Store,<br>18 dic 2026",
+      "sub": "Lo que appkittie muestra de <b>Cal AI</b>, 18 dic 2026",
       "k1": "Ingresos",
-      "v1": "<b>$2.0M</b> al mes (est.)",
+      "v1": "<b>$2.0M</b> al mes, est.",
       "k2": "Descargas",
-      "v2": "<b>310.0K</b> al mes (est.)",
+      "v2": "<b>310K</b> al mes, est.",
       "k3": "Valoración",
       "v3": "<b>4.8</b> con 379.8K valoraciones",
       "k4": "Ranking de ingresos (EE. UU.)",
       "v4": "<b>#10</b> en Salud y forma física",
       "k5": "Anuncios en Meta",
       "v5": "<b>974</b> rastreados",
-      "note2": "Todo en<br>una página",
       "k6": "Vídeos de creadores",
       "v6": "<b>112</b> rastreados",
       "k7": "Planes anuales",
       "v7": "<b>$19.99</b> y <b>$29.99</b>",
-      "cta": "Ahora busca a tu rival"
+      "cta": "Busca a tu rival"
     }
   }
 }

@@ -9,6 +9,7 @@
   "facts": [
     "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)",
     "F02 Cal AI: est. 310.0K App Store downloads a month (18 Dec 2026)",
+    "F30 Cal AI: the thirteen monthly estimates behind the bars (chart on the same page, 18 Dec 2026)",
     "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
@@ -20,14 +21,51 @@
   },
   "translations": {
     "de": {
-      "headline": "Wie viel verdient <em>diese App</em>?",
+      "headline": "Wie viel verdient<br><em>diese App</em>?",
       "sub": "Umsatz- und Download-Schätzungen für über 4,5 Mio. Apps.",
-      "cta": "App nachschlagen"
+      "cta": "App nachschlagen",
+      "store": "App Store, geschätzt",
+      "unit": "im Monat",
+      "from": "Dez. 2025",
+      "to": "Dez. 2026"
     },
     "es": {
-      "headline": "¿Cuánto gana <em>esa app</em>?",
+      "headline": "¿Cuánto gana<br><em>esa app</em>?",
       "sub": "Estimaciones de ingresos y descargas de más de 4,5 millones de apps.",
-      "cta": "Busca cualquier app"
+      "cta": "Busca cualquier app",
+      "store": "App Store, estimado",
+      "unit": "al mes",
+      "from": "Dic 2025",
+      "to": "Dic 2026"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "arrive",
+        "scope": "page",
+        "sel": "h1, .sub, .go, .rise",
+        "fx": "rise",
+        "at": 0.15,
+        "stagger": 0.22
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".card",
+        "fx": "rise",
+        "at": 0.8,
+        "dur": 0.45,
+        "sound": false
+      },
+      {
+        "do": "count",
+        "scope": "page",
+        "sel": ".fig b",
+        "at": 0.85,
+        "dur": 1.2
+      }
+    ],
+    "hold": 4.4
   }
 }

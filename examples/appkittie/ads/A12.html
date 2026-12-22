@@ -1,27 +1,26 @@
 <style>
-  .ad { background: #fff; color: #06110d }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px 0 }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
-  h1 { margin: 36px 0 0 -5px; font-size: 140px; line-height: .95; letter-spacing: -0.05em; font-weight: 800 }
-  h1 em { font-style: normal; color: #069461 }
-  .sub { margin-top: 26px; max-width: 900px; font-size: 44px; line-height: 1.22; font-weight: 500; color: #4b5a54; text-wrap: balance }
-  .sub b { font-weight: 700; color: #06110d }
-  /* The two screens: the app's page in a browser that runs off the right edge, and its chart ranks on a phone in
-     front of it. At 1262 px wide the page's "Log in" stays whole at the canvas edge and everything the phone
-     covers ends behind it. The phone hangs from the bottom edge, so it is cut between two rows whatever the
-     words above it measure: under the United States row in 4:5, under the chart's first line in 9:16. */
-  .stage { position: relative; flex: 1; align-self: stretch; margin-top: 46px }
-  .stage .desktop { position: absolute; left: 0; top: 0 }
-  .stage .mobile { position: absolute; right: -24px; bottom: -458px }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #cff5e3; color: #04140d; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100%; padding: calc(60px + var(--safe-top)) 64px 0 }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  h1 { margin: 36px 0 0 -6px; font-size: 164px; line-height: .88; letter-spacing: -0.055em; word-spacing: .05em; font-weight: 800 }
+  h1 em { font-style: normal; color: #0a7d53 }
+  .sub { margin-top: 28px; font-size: 40px; line-height: 1.2; font-weight: 550; letter-spacing: -0.02em; word-spacing: .09em; color: #1d5a43; text-wrap: balance }
+  /* The app's page in a browser, close enough to read, and its charts on a phone in front. The pair leans a little
+     and runs off the right and bottom edges. */
+  .lean { position: absolute; left: 0; top: calc(606px + var(--safe-top)); transform: rotate(-6deg); transform-origin: 0 0 }
+  .lean .desk { --bar: #12211b; --dots: #2f463c; --url: #0a1510; --url-ink: #9fc4b5; --shadow: 0 60px 90px -30px rgba(4, 36, 26, .6); position: absolute; left: 34px; top: 62px }
+  .lean .hand-held { position: absolute; left: 610px; top: 206px }
   [data-size=story] .col { padding-top: calc(24px + var(--safe-top)) }
-  [data-size=story] .stage .mobile { bottom: -61px }
+  [data-size=story] .lean .hand-held { left: 560px; top: 250px }
 </style>
 <div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
+  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
   <h1 data-in data-t="headline" data-fit="2">Every app.<br><em>One page.</em></h1>
-  <p class="sub" data-in data-t="sub" data-fit="2">Revenue, downloads, ranks, ads and prices for <b>4.5M+ apps</b>.</p>
-  <div class="stage">
-    <ad-browser class="desktop" data-in src="assets/cal-ai-desk.png" url="appkittie.com/apps/cal-ai" w="1262" h-story="700">
-    <ad-phone class="mobile" data-in src="assets/cal-ai-ranks.png" bar="light" bg="#020908" offset="80" frame="#d9d9de" w="460" w-story="440">
-  </div>
+  <p class="sub" data-in data-t="sub" data-fit="2" data-over>Revenue, downloads, ranks, ads and prices for 4.5M+ apps.</p>
+</div>
+<div class="lean">
+  <ad-browser class="desk" data-in src="assets/cal-ai-desk.png" url="appkittie.com/apps/cal-ai" w="1240" h="1100" zoom="1.4" left="62" offset="104">
+  <ad-phone class="hand-held" data-in src="assets/cal-ai-chart.png" bar="light" bg="#020908" offset="136" frame="#33433c" w="470" w-story="560">
 </div>

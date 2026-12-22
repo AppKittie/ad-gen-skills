@@ -9,8 +9,12 @@
   states a price.
 - **Audience**: app founders, indie developers, growth marketers. English first; German and Spanish translations.
 - **URL**: `https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=<id>`
-- **Brand**: near-black with one green, a lowercase wordmark, the cat icon. The product pictures are screenshots of
-  AppKittie's public page for Cal AI, taken with `ad-gen shot` on 18 Dec 2026.
+- **Brand**: deep green and mint, a lowercase wordmark and the cat, which is drawn as a shape (`assets/cat.svg`) from
+  AppKittie's icon so an ad can use it at any size. Lime, pink and cream give each ad its own ground, so twelve ads in
+  one feed don't look like one ad. Type: Archivo for every ad, Courier Prime for the letter, the bill and the folder,
+  Source Serif for the newspaper (`assets/fonts/`, all under the SIL Open Font License).
+- **Product pictures**: screenshots of AppKittie's public page for Cal AI, taken with `ad-gen shot` on 18 Dec 2026
+  (A01, A12). Everything else on the ads is drawn in their HTML.
 
 ## 2. What lasts on Meta, and what these ads follow
 
@@ -53,7 +57,7 @@ frame. None is remade here; the kit's videos are the image ads in motion.
 
 ## 4. Facts
 
-Every figure and quote on an ad is in `research/facts.csv` (F01–F29), with its source and date. Estimates say "est.".
+Every figure and quote on an ad is in `research/facts.csv` (F01–F30), with its source and date. Estimates say "est.".
 The estimates are live: Cal AI's Meta ad count read 974 and 971 on the same day.
 
 ## 5. Credits used

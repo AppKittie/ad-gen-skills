@@ -1,28 +1,40 @@
 <style>
-  .ad { background: #f8f8f8; color: #06110d }
-  /* The page stretches by its two gaps, 48 px each at least: one share of the spare room goes under the headline
-     and two go above the signature. */
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: calc(80px + var(--safe-top)) 72px calc(84px + var(--safe-bottom)) }
-  h1 { margin-left: -.04em; font-size: 236px; line-height: .9; font-weight: 900; letter-spacing: -0.04em; word-spacing: .08em }
-  /* Chrome does not know ui-monospace: Menlo, which every Mac has, is what it draws. */
-  .letter, .sign p { font-family: ui-monospace, Menlo, monospace }
-  /* A typewriter's letters are all one width: 35 of them fill a line at this size. */
-  .letter { margin: auto 0; font-size: 44px; line-height: 1.48; text-wrap: balance }
-  .letter p + p { margin-top: 1.05em }
-  .letter b { font-weight: 700; color: #069461 }
-  .sign { margin-top: auto }
-  .sign p { font-size: 36px; color: #4b5a54 }
-  .name { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Regular.woff2) format('woff2'); font-weight: 400 }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Bold.woff2) format('woff2'); font-weight: 700 }
+  .ad { background: #d9ff66; color: #07130e; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100% }
+  /* The cat holds the letter up and cannot look at you. */
+  .cat { position: absolute; left: 270px; top: calc(44px + var(--safe-top)); width: 540px }
+  .sheet { position: absolute; left: 62px; right: 62px; top: calc(396px + var(--safe-top)); bottom: -60px; transform: rotate(-1.6deg); background: #fffdf5; border: 9px solid #07130e; border-radius: 14px }
+  .paw { position: absolute; top: calc(342px + var(--safe-top)); width: 116px }
+  .words { position: absolute; left: 136px; right: 120px; top: calc(494px + var(--safe-top)); bottom: calc(48px + var(--safe-bottom)); display: flex; flex-direction: column }
+  h1 { margin-left: -8px; font-size: 196px; line-height: .86; font-weight: 850; letter-spacing: -0.05em; word-spacing: .12em }
+  .letter { margin: auto 0; font: 400 41px/1.2 'Courier Prime', monospace }
+  .letter p { text-wrap: pretty }
+  .letter p + p { margin-top: .8em }
+  .letter b { font-weight: 700 }
+  .sign { display: flex; align-items: center; justify-content: space-between }
+  .sign p { font: 400 36px/1 'Courier Prime', monospace }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  [data-size=story] .cat { top: calc(6px + var(--safe-top)) }
+  [data-size=story] .sheet { top: calc(336px + var(--safe-top)) }
+  [data-size=story] .paw { top: calc(282px + var(--safe-top)) }
+  [data-size=story] .words { top: calc(430px + var(--safe-top)); bottom: calc(12px + var(--safe-bottom)) }
 </style>
 <div class="col">
-  <h1 data-in data-t="headline" data-fit="1">Our bad.</h1>
-  <div class="letter">
-    <p data-in data-t="p1">We thought you knew. You don't have to guess what an app makes.</p>
-    <p data-in data-t="p2"><b>appkittie</b> shows estimated revenue and downloads for 4.5M+&nbsp;apps, the ads they run and what they charge.</p>
-    <p data-in data-t="p3">Look one up before you build yours.</p>
-  </div>
-  <div class="sign">
-    <p data-in data-t="sign">The appkittie team</p>
-    <div class="name"><ad-mark w="64"> appkittie</div>
+  <svg class="cat" viewBox="98 106 946 1000" aria-hidden="true"><path fill="#07130e" d="M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z"/><path fill="#fff" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g fill="#07130e"><g class="eyes"><g transform="translate(570 590)"><ellipse rx="79" ry="109" transform="rotate(-22)"/><circle cx="-58" cy="19" r="34" fill="#fff"/></g><g transform="translate(751 501)"><ellipse rx="79" ry="109" transform="rotate(-22)"/><circle cx="-58" cy="19" r="34" fill="#fff"/></g></g></g></svg>
+  <div class="sheet"></div>
+  <svg class="paw" style="left:196px" viewBox="0 0 116 122" aria-hidden="true"><path d="M8 58a50 50 0 0 1 100 0v22a34 34 0 0 1-34 34H42A34 34 0 0 1 8 80Z" fill="#fff" stroke="#07130e" stroke-width="13"/><path d="M42 84v28M74 84v28" stroke="#07130e" stroke-width="10" stroke-linecap="round"/></svg>
+  <svg class="paw" style="left:768px" viewBox="0 0 116 122" aria-hidden="true"><path d="M8 58a50 50 0 0 1 100 0v22a34 34 0 0 1-34 34H42A34 34 0 0 1 8 80Z" fill="#fff" stroke="#07130e" stroke-width="13"/><path d="M42 84v28M74 84v28" stroke="#07130e" stroke-width="10" stroke-linecap="round"/></svg>
+  <div class="words">
+    <h1 data-in data-t="headline" data-fit="1">Our bad.</h1>
+    <div class="letter">
+      <p data-in data-t="p1">We thought you knew. You don’t have to guess what an app makes.</p>
+      <p data-in data-t="p2"><b>appkittie</b> shows estimated revenue and downloads for 4.5M+ apps, the ads they run and what they charge.</p>
+      <p data-in data-t="p3">Look one up before you build&nbsp;yours.</p>
+    </div>
+    <div class="sign"><p data-in data-t="sign">The appkittie team</p><div class="name"><img src="assets/cat.svg" alt=""> appkittie</div></div>
   </div>
 </div>

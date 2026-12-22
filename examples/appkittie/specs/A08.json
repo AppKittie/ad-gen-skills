@@ -1,6 +1,6 @@
 {
   "id": "A08",
-  "format": "A letter from the team",
+  "format": "A letter, held up by a guilty cat",
   "reference": "R08",
   "headline": "Our bad.",
   "idea": "An apology for not saying it sooner: nobody has to guess what a competing app earns.",
@@ -20,17 +20,48 @@
   "translations": {
     "de": {
       "headline": "Unser Fehler.",
-      "p1": "Wir dachten, du wüsstest es.<br>Du musst nicht raten,<br>was eine App verdient.",
-      "p2": "<b>appkittie</b> zeigt geschätzte Umsätze und Downloads für 4.5M+&nbsp;Apps, welche Anzeigen sie schalten und was sie kosten.",
+      "p1": "Wir dachten, du wüsstest es. Du musst nicht raten, was eine App verdient.",
+      "p2": "<b>appkittie</b> zeigt geschätzte Umsätze und Downloads für 4.5M+ Apps, welche Anzeigen sie schalten und was sie kosten.",
       "p3": "Schlag eine nach, bevor du deine baust.",
       "sign": "Dein appkittie-Team"
     },
     "es": {
       "headline": "Culpa nuestra.",
       "p1": "Creíamos que lo sabías. No hace falta adivinar cuánto gana una app.",
-      "p2": "<b>appkittie</b> muestra ingresos y descargas estimados de 4.5M+&nbsp;apps, los anuncios que publican y lo que cobran.",
+      "p2": "<b>appkittie</b> muestra ingresos y descargas estimados de 4.5M+ apps, los anuncios que publican y lo que cobran.",
       "p3": "Busca una antes de crear la tuya.",
       "sign": "El equipo de appkittie"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".paw",
+        "dur": 0.01,
+        "at": 0.35,
+        "stagger": 0,
+        "sound": false
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".col > .cat",
+        "dur": 0.01,
+        "at": 0.6,
+        "sound": "pop"
+      },
+      {
+        "do": "arrive",
+        "scope": "page",
+        "sel": "[data-in]",
+        "fx": "rise",
+        "at": 2.3,
+        "stagger": 0.6,
+        "sound": false
+      }
+    ],
+    "hold": 3.4
   }
 }

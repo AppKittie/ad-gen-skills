@@ -1,0 +1,3 @@
+/* The photograph is printed top to bottom. */
+.photo canvas { animation: print 1.1s -.25s linear both }
+@keyframes print { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0 0 0 0) } }

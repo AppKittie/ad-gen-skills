@@ -1,0 +1,16 @@
+/* The bars grow once the card has landed. */
+.bars i { transform-origin: bottom; animation: grow .55s cubic-bezier(.2, .9, .3, 1) both }
+.bars i:nth-child(1) { animation-delay: 1.15s }
+.bars i:nth-child(2) { animation-delay: 1.20s }
+.bars i:nth-child(3) { animation-delay: 1.25s }
+.bars i:nth-child(4) { animation-delay: 1.30s }
+.bars i:nth-child(5) { animation-delay: 1.35s }
+.bars i:nth-child(6) { animation-delay: 1.40s }
+.bars i:nth-child(7) { animation-delay: 1.45s }
+.bars i:nth-child(8) { animation-delay: 1.50s }
+.bars i:nth-child(9) { animation-delay: 1.55s }
+.bars i:nth-child(10) { animation-delay: 1.60s }
+.bars i:nth-child(11) { animation-delay: 1.65s }
+.bars i:nth-child(12) { animation-delay: 1.70s }
+.bars i:nth-child(13) { animation-delay: 1.75s }
+@keyframes grow { from { transform: scaleY(0) } }

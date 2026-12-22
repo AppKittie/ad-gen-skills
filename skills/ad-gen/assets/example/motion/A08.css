@@ -1,0 +1,7 @@
+/* The paws take the sheet, the cat comes up behind it, looks at you, then looks away. */
+.paw { transform-box: fill-box; transform-origin: center bottom; animation: grab .35s .35s cubic-bezier(.3, 1.8, .5, 1) both }
+@keyframes grab { from { opacity: 0; transform: translateY(-34px) scale(.5) } }
+.col > .cat { animation: up .6s .6s cubic-bezier(.25, 1.35, .5, 1) both }
+@keyframes up { from { transform: translateY(400px) } }
+.col > .cat .eyes { animation: away 2.3s both }
+@keyframes away { 0%, 76% { transform: translate(-90px, 24px) } 90%, 100% { transform: none } }

@@ -1,0 +1,13 @@
+/* The bill comes up from below and is ticked off line by line. */
+.bill { animation: up .8s 1.1s cubic-bezier(.2, .9, .3, 1) both }
+@keyframes up { from { transform: translateY(1250px) rotate(10deg) } }
+.paper p:not(.sum)::after { animation: tick .3s cubic-bezier(.3, 1.8, .5, 1) both }
+.paper p:nth-child(2)::after { animation-delay: 1.95s }
+.paper p:nth-child(3)::after { animation-delay: 2.15s }
+.paper p:nth-child(4)::after { animation-delay: 2.35s }
+.paper p:nth-child(5)::after { animation-delay: 2.55s }
+.paper p:nth-child(6)::after { animation-delay: 2.75s }
+.paper p:nth-child(7)::after { animation-delay: 2.95s }
+.paper p:nth-child(8)::after { animation-delay: 3.15s }
+.paper p:nth-child(9)::after { animation-delay: 3.35s }
+@keyframes tick { from { opacity: 0; transform: rotate(42deg) scale(.2) } }

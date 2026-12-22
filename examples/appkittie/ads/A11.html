@@ -1,32 +1,38 @@
 <style>
-  .ad { background: #032a1f; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; padding: calc(72px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  h1 { margin-left: -4px; font-size: 122px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
-  /* Three cards of one size, dealt in a loose pile: each lies a little over the one before it. The turns alternate
-     so that each overlap falls on a corner of the card below that has no words in it. */
-  .deck { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 44px 0 40px }
-  .slot { width: 760px; height: 278px; margin-left: var(--x) }
-  .slot + .slot { margin-top: -22px }
-  /* The turn is on the card, not on the slot that arrives in the video. Keep it at 3° or less: data-fit counts
-     lines from the turned box, and a steeper turn makes two lines count as three. */
-  .q { height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 44px 12px; border-radius: 36px; background: #0dc784; color: #03120c; box-shadow: 0 0 0 10px #032a1f; transform: rotate(var(--turn)) }
-  .q p { width: 100%; text-align: center; font-size: 78px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 800; text-wrap: balance }
-  /* The word each question turns on, cut out of the card. Its box is no taller than the line it sits in. */
-  .q b { display: inline-block; margin: 0 -2px -10px; padding: 0 18px 10px; border-radius: 18px; background: #032a1f; color: #0dc784; font-weight: inherit; line-height: .92 }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Regular.woff2) format('woff2'); font-weight: 400 }
+  @font-face { font-family: 'Courier Prime'; src: url(assets/fonts/CourierPrime-Bold.woff2) format('woff2'); font-weight: 700 }
+  .ad { background: #04241a; color: #fff; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100%; display: flex; flex-direction: column; padding: calc(60px + var(--safe-top)) 64px calc(56px + var(--safe-bottom)) }
+  h1 { margin-left: -4px; font-size: 124px; line-height: .92; letter-spacing: -0.05em; word-spacing: .06em; font-weight: 800 }
+  /* A file on the rival: three pages with the answers blacked out, lying on their folder. */
+  .file { position: relative; flex: 1; margin: 40px 0 40px }
+  .folder { position: absolute; left: -22px; right: -22px; top: 0; bottom: 0 }
+  .folder svg { width: 100%; height: 100%; overflow: visible }
+  .tab { position: absolute; left: 34px; top: 20px; color: #07130e; font: 700 32px/1 'Courier Prime', monospace }
+  .slot { position: absolute; left: var(--x); top: var(--y); width: 852px; height: 27.6% }
+  .q { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 0 46px; background: #fffdf5; color: #07130e; box-shadow: 0 16px 26px -10px rgba(20, 14, 0, .5); transform: rotate(var(--turn)) }
+  .q p { font-size: 55px; line-height: 1; letter-spacing: -0.045em; word-spacing: .05em; font-weight: 750 }
+  .ink { display: flex; gap: 16px; height: 66px }
+  .ink i { height: 100%; width: var(--w); background: #07130e }
+  .ink b { font: 700 70px/74px 'Courier Prime', monospace }
   .foot { display: flex; align-items: center; justify-content: space-between }
-  .go { padding: 24px 54px; border-radius: 999px; background: #fff; color: #032a1f; font-size: 40px; font-weight: 700; letter-spacing: -0.01em }
-  .name { display: flex; align-items: center; gap: 14px; font-size: 42px; font-weight: 600; letter-spacing: -0.02em }
-  [data-size=story] .col { padding-top: calc(28px + var(--safe-top)); padding-bottom: calc(28px + var(--safe-bottom)) }
+  .go { padding: 28px 54px 30px; border-radius: 999px; background: #0dc784; color: #04140d; font-size: 44px; line-height: 1; font-weight: 750; letter-spacing: -0.03em; word-spacing: .09em }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  [data-size=story] .col { padding-top: calc(20px + var(--safe-top)); padding-bottom: calc(16px + var(--safe-bottom)) }
 </style>
 <div class="col">
   <h1 data-in data-t="headline" data-fit="2">How well do you<br>know your rival?</h1>
-  <div class="deck">
-    <div class="slot" data-in style="--x:0px;--turn:3deg"><div class="q"><p data-t="q1" data-fit="2">What does it <b>earn</b> in a month?</p></div></div>
-    <div class="slot" data-in style="--x:192px;--turn:-2.2deg"><div class="q"><p data-t="q2" data-fit="2">Which <b>ads</b> has it kept running?</p></div></div>
-    <div class="slot" data-in style="--x:72px;--turn:1.4deg"><div class="q"><p data-t="q3" data-fit="2">What does it <b>charge</b>?</p></div></div>
+  <div class="file">
+    <div class="folder"><svg viewBox="0 0 996 760" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9b566" d="M0 26Q0 0 26 0H340Q362 0 372 20L392 56H970Q996 56 996 82V734Q996 760 970 760H26Q0 760 0 734Z"/><path fill="#ecca80" d="M0 98Q0 74 26 74H970Q996 74 996 98V734Q996 760 970 760H26Q0 760 0 734Z"/></svg></div>
+    <p class="tab" data-t="tab">Your rival</p>
+    <div class="slot" data-in style="--x:28px;--y:12.5%;--turn:-1.8deg"><div class="q"><p data-t="q1" data-fit="2">What does it earn in a month?</p><div class="ink"><b>$</b><i style="--w:250px"></i><i style="--w:120px"></i></div></div></div>
+    <div class="slot" data-in style="--x:84px;--y:40.5%;--turn:1.5deg"><div class="q"><p data-t="q2" data-fit="2">Which ads has it kept running?</p><div class="ink"><i style="--w:190px"></i><i style="--w:300px"></i><i style="--w:96px"></i></div></div></div>
+    <div class="slot" data-in style="--x:44px;--y:68.5%;--turn:-1deg"><div class="q"><p data-t="q3" data-fit="2">What does it charge?</p><div class="ink"><b>$</b><i style="--w:110px"></i><i style="--w:220px"></i></div></div></div>
   </div>
   <div class="foot">
     <div class="go" data-in data-t="cta">See the answers</div>
-    <div class="name"><ad-mark w="56"> appkittie</div>
+    <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
   </div>
 </div>

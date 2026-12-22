@@ -1,0 +1,5 @@
+/* The eyes read the three lines, blink, and stay on the question. */
+.look { animation: read 3.6s both }
+@keyframes read { 0% { transform: translate(-46px, -8px) } 24% { transform: translate(46px, -8px) } 31% { transform: translate(-46px, 8px) } 53% { transform: translate(46px, 8px) } 60% { transform: translate(-46px, 26px) } 82% { transform: translate(40px, 26px) } 94%, 100% { transform: none } }
+.lid { transform-box: fill-box; transform-origin: center; animation: blink 7s both }
+@keyframes blink { 0%, 56% { transform: none } 57.4% { transform: scaleY(.04) } 59.4%, 82% { transform: none } 83.4% { transform: scaleY(.04) } 85.4%, 100% { transform: none } }

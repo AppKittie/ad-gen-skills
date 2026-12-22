@@ -1,20 +1,43 @@
 <style>
-  .ad { background: #020908; color: #fff }
-  .col { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)); --text: 372px }
-  .name { display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 600; letter-spacing: -0.02em }
-  h1 { position: relative; width: var(--text); margin-top: 326px; font-size: 108px; line-height: 1; letter-spacing: -0.04em; font-weight: 800; overflow-wrap: break-word }
-  /* The number hangs above the three lines, out of the flow, so a longer translation steps down only the lines. */
-  h1 b { position: absolute; left: -12px; bottom: calc(100% + 18px); white-space: nowrap; font-size: 340px; line-height: .8; letter-spacing: -0.06em; font-weight: 900; color: #0dc784 }
-  h1 em { display: block; font-style: normal; color: #0dc784 }
-  .note { margin-top: auto; width: var(--text); padding-top: 28px; border-top: 2px solid #1f2b27 }
-  .note p { font-size: 40px; line-height: 1.25; color: #9fb3aa }
-  .stage { position: absolute; left: 484px; top: calc(var(--safe-top) + 452px) }
-  /* The page is scrolled inside the phone: without a background the status bar shows the page through it. */
-  .stage .statusbar { background: #020908 }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #04140d; color: #fff; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100%; padding: calc(52px + var(--safe-top)) 56px 0 }
+  .top { display: flex; align-items: center; justify-content: space-between }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  .key { font-size: 30px; line-height: 1; font-weight: 550; letter-spacing: -0.015em; color: #8fb5a5 }
+  h1 b { display: block; margin: 34px 0 0 -14px; font-size: 336px; line-height: .8; font-weight: 850; letter-spacing: -0.07em; white-space: nowrap }
+  h1 span { display: block; margin-top: 30px; font-size: 84px; line-height: 1; font-weight: 750; letter-spacing: -0.045em; word-spacing: .06em; white-space: nowrap }
+  h1 em { font-style: normal; color: #ff9fc4 }
+  .field { position: absolute; left: 0; bottom: 0; width: 1080px; height: 804px }
+  [data-size=story] h1 b { margin-top: 196px }
 </style>
 <div class="col">
-  <div class="name"><ad-mark w="52"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="3"><b>4.5M+</b> <em>apps.</em> Yours is in here.</h1>
-  <div class="note" data-in><p data-t="sub" data-fit="6">Revenue and download estimates for every one, updated daily.</p></div>
-  <ad-phone class="stage" data-in src="assets/cal-ai-chart.png" bar="light" bg="#020908" w="780" offset="139">
+  <div class="top"><div class="name"><img src="assets/cat.svg" alt=""> appkittie</div><p class="key" data-t="key">1 square = 1,000 apps</p></div>
+  <h1 data-in data-t="headline"><b>4.5M+</b><span>apps. <em>Yours</em> is in here.</span></h1>
 </div>
+<svg class="field" viewBox="0 0 78 58" preserveAspectRatio="none" aria-hidden="true"></svg>
+<script>
+  // 4,500 squares, one for every thousand apps: a grid of 78 by 58 with a 5 by 5 hole for yours (78 x 58 - 25 + 1).
+  // A square inside the cat's outline takes the cat's colour, so the crowd is also a picture of who is looking.
+  const outline = new Path2D('M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z'), face = new Path2D('M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z')
+  const pen = document.createElement('canvas').getContext('2d')
+  const eye = (x, y, cx, cy) => { const a = -22 * Math.PI / 180, dx = x - cx, dy = y - cy, u = dx * Math.cos(a) + dy * Math.sin(a), v = -dx * Math.sin(a) + dy * Math.cos(a); return (u / 79) ** 2 + (v / 109) ** 2 < 1 && Math.hypot(dx + 58, dy - 19) > 36 }
+  const chance = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x) }
+  const YOURS = { x: 5, y: 27, n: 5 }
+  const waves = Array.from({ length: 12 }, () => ({}))
+  let squares = 0
+  for (let row = 0; row < 58; row++) for (let col = 0; col < 78; col++) {
+    if (col >= YOURS.x && col < YOURS.x + YOURS.n && row >= YOURS.y && row < YOURS.y + YOURS.n) continue
+    const x = (col - 42.5) * 17.4 + 571, y = row * 17.4 + 30, r = chance(row * 78 + col)
+    const colour = eye(x, y, 570, 590) || eye(x, y, 751, 501) ? '#0a2b1f'
+      : pen.isPointInPath(face, x, y) ? ['#ffffff', '#f3fbf7', '#dff3e9'][Math.floor(r * 3)]
+      : pen.isPointInPath(outline, x, y) ? ['#0dc784', '#0bb377', '#12d892'][Math.floor(r * 3)]
+      : ['#0b3325', '#0d3d2c', '#0a2b1f', '#115039'][Math.floor(r * 4)]
+    const wave = waves[Math.min(11, Math.floor((57 - row) / 58 * 8 + chance(row * 78 + col + 9999) * 4))]
+    wave[colour] = (wave[colour] ?? '') + `M${col + .13} ${row + .13}h.74v.74h-.74z`
+    squares++
+  }
+  document.querySelector('.field').innerHTML = waves.map(w => `<g>${Object.entries(w).map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('')}</g>`).join('')
+    + `<rect class="yours" x="${YOURS.x + .13}" y="${YOURS.y + .13}" width="4.74" height="4.74" rx="1.06" fill="#ff9fc4"/>`
+</script>

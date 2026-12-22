@@ -1,6 +1,6 @@
 {
   "id": "A06",
-  "format": "One question on a field of colour",
+  "format": "One question over a pair of eyes",
   "reference": "R06",
   "headline": "Which of your rival's ads are still running?",
   "idea": "An ad that a rival keeps paying for is the one worth studying; appkittie shows how long each has run.",
@@ -18,11 +18,11 @@
   },
   "translations": {
     "de": {
-      "headline": "Welche<br>Anzeigen<br>der Konkurrenz<br>laufen noch?",
+      "headline": "Welche Ads<br>der Konkurrenz<br>laufen noch?",
       "sub": "Jede Anzeige einer App und wie lange sie schon läuft."
     },
     "es": {
-      "headline": "¿Qué anuncios<br>de tu rival<br>siguen<br>activos?",
+      "headline": "¿Qué anuncios<br>de tu rival<br>siguen activos?",
       "sub": "Mira cada anuncio de una app y cuánto tiempo lleva activo."
     }
   }

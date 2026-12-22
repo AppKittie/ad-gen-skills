@@ -1,31 +1,33 @@
 <style>
-  .ad { background: #020908; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  .bubble { position: relative; z-index: 1; align-self: flex-end; max-width: 860px; padding: 34px 46px 40px; border-radius: 52px 52px 14px 52px; background: #0dc784; color: #03120c }
-  .bubble p { font-size: 76px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700 }
-  .card { flex: 1; display: flex; flex-direction: column; margin: -40px 72px 0 0; padding: 84px 44px 28px; border: 2px solid #1f2b27; border-radius: 44px; background: #101716 }
-  .label { font-size: 32px; font-weight: 500; color: #9fb3aa }
-  .rows { flex: 1; display: flex; flex-direction: column; margin-top: 12px }
-  .row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 2px solid #1f2b27 }
-  .row span { font-size: 56px; font-weight: 600; letter-spacing: -0.025em }
-  .row b { font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.045em }
-  .src { margin-top: 20px; font-size: 26px; color: #9fb3aa }
-  h1 { margin-top: 44px; font-size: 120px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
-  h1 em { font-style: normal; color: #0dc784 }
-  .name { align-self: flex-end; margin-top: 40px; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
-  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom)) }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #0dc784; color: #04140d; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100% }
+  /* Three circles whose areas are to scale: 10.0, 2.0 and 0.62 million give radii of 341, 152 and 85. */
+  .ball { position: absolute; left: var(--x); top: calc(var(--y) + var(--shift, 0px)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin: calc(-1 * var(--r)) 0 0 calc(-1 * var(--r)) }
+  .ball > div { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--bg); color: var(--ink) }
+  .ball b { font-size: var(--f); line-height: .84; font-weight: 850; letter-spacing: -0.06em; white-space: nowrap }
+  .ball span { margin-top: .5em; font-size: var(--n); line-height: 1; font-weight: 650; letter-spacing: -0.03em; word-spacing: .09em; white-space: nowrap }
+  .bubble { position: absolute; z-index: 2; right: 56px; top: calc(56px + var(--safe-top)); max-width: 880px; padding: 34px 46px 40px; border-radius: 54px 54px 14px 54px; background: #fff; box-shadow: 0 26px 50px -22px rgba(4, 36, 26, .55) }
+  .bubble p { font-size: 76px; line-height: 1.02; letter-spacing: -0.045em; word-spacing: .05em; font-weight: 700 }
+  .low { position: absolute; left: 64px; right: 64px; bottom: calc(56px + var(--safe-bottom)) }
+  .src { max-width: 480px; font-size: 28px; line-height: 1.25; font-weight: 550; letter-spacing: -0.015em; color: #04382a }
+  h1 { margin: 22px 0 0 -5px; font-size: 126px; line-height: .92; letter-spacing: -0.05em; word-spacing: .06em; font-weight: 800 }
+  h1 em { font-style: normal; color: #fff }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  .name { position: absolute; right: 0; top: 6px }
+  [data-size=story] .col { --shift: 262px }
+  [data-size=story] .bubble { top: calc(20px + var(--safe-top)) }
+  [data-size=story] .low { bottom: calc(16px + var(--safe-bottom)) }
 </style>
 <div class="col">
   <div class="bubble" data-in><p data-t="question" data-fit="2">How much do the big<br>calorie apps make?</p></div>
-  <div class="card">
-    <p class="label" data-in data-t="label">Estimated App Store revenue a month</p>
-    <div class="rows">
-      <div class="row" data-in><span data-t="app1">MyFitnessPal</span><b data-count data-t="rev1">$10.0M</b></div>
-      <div class="row" data-in><span data-t="app2">Cal AI</span><b data-count data-t="rev2">$2.0M</b></div>
-      <div class="row" data-in><span data-t="app3">Noom</span><b data-count data-t="rev3">$620.0K</b></div>
-    </div>
-    <p class="src" data-in data-fine data-t="source">appkittie, 18 Dec 2026</p>
+  <div class="ball" data-in style="--r:341px;--x:395px;--y:584px;--bg:#04241a;--ink:#fff;--f:206px;--n:52px"><div><b>$10M</b><span>MyFitnessPal</span></div></div>
+  <div class="ball" data-in style="--r:152px;--x:884px;--y:474px;--bg:#ff9fc4;--ink:#04140d;--f:112px;--n:38px"><div><b>$2M</b><span>Cal AI</span></div></div>
+  <div class="ball" data-in style="--r:85px;--x:812px;--y:722px;--bg:#fff;--ink:#04140d;--f:47px;--n:29px"><div><b>$620K</b><span>Noom</span></div></div>
+  <div class="low">
+    <p class="src" data-in data-t="source">App Store revenue a month, estimated by appkittie, 18 Dec 2026</p>
+    <h1 data-in data-t="headline" data-fit="2">Ask <em>your AI</em><br>about any app</h1>
+    <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
   </div>
-  <h1 data-in data-t="headline" data-fit="2">Ask <em>your AI</em><br>about any app</h1>
-  <div class="name" data-in><ad-mark w="52"> appkittie</div>
 </div>

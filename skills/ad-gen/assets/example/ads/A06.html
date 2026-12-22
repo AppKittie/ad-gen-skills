@@ -1,13 +1,25 @@
 <style>
-  .ad { background: #069461; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(88px + var(--safe-top)) 88px calc(92px + var(--safe-bottom)) }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
-  h1 { margin: auto 0 auto -4px; font-size: 140px; line-height: 0.98; letter-spacing: -0.045em; word-spacing: .05em; font-weight: 800 }
-  .sub { max-width: 820px; font-size: 46px; line-height: 1.26; font-weight: 600; text-wrap: balance }
-  [data-size=story] .col { padding-top: calc(108px + var(--safe-top)); padding-bottom: calc(76px + var(--safe-bottom)) }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+  .ad { background: #04140d; color: #fff; font-family: Archivo, sans-serif }
+  .col { position: relative; height: 100%; padding: calc(64px + var(--safe-top)) 72px 0 }
+  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
+  .name img { width: 62px }
+  h1 { margin: 52px 0 0 -6px; font-size: 146px; line-height: .93; letter-spacing: -0.05em; word-spacing: .07em; font-weight: 800 }
+  .sub { margin-top: 32px; max-width: 800px; font-size: 40px; line-height: 1.22; letter-spacing: -0.015em; font-weight: 500; color: #9fc4b5; text-wrap: balance }
+  /* Somebody in the dark is reading the question too. */
+  .dark { position: absolute; left: 50%; bottom: -560px; width: 1180px; margin-left: -590px }
+  [data-size=story] .dark { bottom: -256px }
+  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)) }
 </style>
+<svg class="dark" viewBox="98 106 946 1000" aria-hidden="true">
+  <path fill="#0a2c20" d="M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z"/>
+  <g class="eyes" fill="#d9ff66">
+    <g class="lid"><ellipse cx="438" cy="520" rx="108" ry="128"/><ellipse class="look" cx="438" cy="466" rx="50" ry="70" fill="#04140d"/><circle class="look" cx="458" cy="436" r="17"/></g>
+    <g class="lid"><ellipse cx="704" cy="520" rx="108" ry="128"/><ellipse class="look" cx="704" cy="466" rx="50" ry="70" fill="#04140d"/><circle class="look" cx="724" cy="436" r="17"/></g>
+  </g>
+</svg>
 <div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="4">Which of your<br>rival’s ads<br>are still<br>running?</h1>
-  <p class="sub" data-in data-t="sub" data-fit="2">See every ad an app runs, and how long each has been live.</p>
+  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="3">Which of your<br>rival’s ads are<br>still running?</h1>
+  <p class="sub" data-in data-t="sub" data-fit="3">See every ad an app runs, and how long each has been live.</p>
 </div>
