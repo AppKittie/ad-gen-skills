@@ -42,6 +42,8 @@ ad set with the video in every placement, same budget, 7 days.
   give it 3 more days, then kill (rule 5). The page's results sheet does this arithmetic.
 - No budget change more often than every 12 hours (rule 3).
 - Each kill frees a slot for the next idea in the queue.
+- When the results are in, write them under the lessons they tested in `research/lessons.md` (study.md, section 7). The
+  next job starts from that file.
 
 ## Winners
 
