@@ -32,7 +32,8 @@ const blank = async (width, height, html) => {
   await page.setContent(html)
   await loaded()
 }
-const FONT = `@font-face{font-family:Archivo;src:url(${fileUrl(root + 'examples/appkittie/assets/fonts/Archivo.woff2')});font-weight:100 900;font-stretch:62% 125%}`
+const FONT = `@font-face{font-family:Archivo;src:url(${fileUrl(root + 'examples/appkittie/assets/fonts/Archivo.woff2')});font-weight:100 900;font-stretch:62% 125%}
+  @font-face{font-family:Caprasimo;src:url(${fileUrl(root + 'examples/appkittie/assets/fonts/Caprasimo.woff2')})}`
 
 // Draws window.frame(t) of the page `frames` times and writes them as one looping WebP: every colour, clear corners.
 const animate = async (file, frames, fps, quality) => {
@@ -47,18 +48,18 @@ const animate = async (file, frames, fps, quality) => {
 
 // Hero: seven places, one 9:16 and six 4:5. Five show an ad play and finish, then the next one pushes it up; two keep
 // their ad (skip: where its video is joined). The places change one after another, and every ad is finished at the
-// moment the loop starts, so the first frame is a good still.
+// moment the loop starts, so the first frame is a good still: it shows the last ad of each place.
 if (make('hero')) {
   const FPS = 12, TURN = 7, F = [350, 437], S = [501, 890], GAP = 16
   const x = [0, F[0] + GAP, F[0] + S[0] + 2 * GAP, 2 * F[0] + S[0] + 3 * GAP], low = F[1] + GAP
   const places = [
-    { at: [x[0], 0], size: 'feed', ads: ['A08', 'A10'], from: 0 },
-    { at: [x[2], low], size: 'feed', ads: ['A07', 'A03'], from: 0.7 },
+    { at: [x[0], 0], size: 'feed', ads: ['A11', 'A05'], from: 0 },
+    { at: [x[2], low], size: 'feed', ads: ['A08', 'A03'], from: 0.7 },
     { at: [x[3], 0], size: 'feed', ads: ['A09'], from: 0, skip: 6 },
-    { at: [x[1], 0], size: 'story', ads: ['A01', 'A12'], from: 1.4 },
-    { at: [x[3], low], size: 'feed', ads: ['A04', 'A11'], from: 2.1 },
+    { at: [x[1], 0], size: 'story', ads: ['A02', 'A01'], from: 1.4 },
+    { at: [x[3], low], size: 'feed', ads: ['A04', 'A07'], from: 2.1 },
     { at: [x[0], low], size: 'feed', ads: ['A06'], from: 0, skip: 1.5 },
-    { at: [x[2], 0], size: 'feed', ads: ['A05', 'A02'], from: 2.8 },
+    { at: [x[2], 0], size: 'feed', ads: ['A10', 'A12'], from: 2.8 },
   ]
   const clips = mkdtempSync(tmpdir() + '/ad-gen-hero-')
   for (const p of places) {
@@ -122,15 +123,15 @@ if (make('languages')) await board('languages.png', 3, 520, 24, ['feed/A08.png',
 if (make('study')) {
   const two = [
     [root + 'examples/appkittie/assets/cal-ai-revenue.png', 'AppKittie’s own page', 'Almost all of it is black. At a glance nothing is left, and the same goes for any ad it is dropped into.'],
-    [kit + 'feed/A01.png', 'The ad drawn from that', 'Cronometer’s ad lifts one card of numbers off the phone. Here that card holds the one figure people come for. It is still there at a glance.'],
+    [kit + 'feed/A01.png', 'The ad drawn from that', 'Cronometer’s ad lifts one card of numbers off the phone. Here the cat pulls out the one figure people come for. It is still there at a glance.'],
   ]
   await blank(1440, 400, `<!doctype html><style>${FONT}
     html,body{margin:0;background:transparent}body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-family:Archivo,sans-serif;color:#07130e}
-    figure{margin:0;padding:32px;border-radius:28px;background:#f6f2e7;display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px}
+    figure{margin:0;padding:32px;border-radius:28px;background:#fff1d6;display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px}
     .whole,.glance{overflow:hidden;border-radius:14px}.whole{height:400px}img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
     .glance{width:136px;height:170px;border-radius:8px}.glance img{filter:blur(4px)}small{display:block;margin:0 0 8px;font-size:17px;font-weight:600;color:#5d6b62}
     .side{display:flex;gap:16px}.colours div{display:flex;align-items:center;gap:8px;height:27px;font:500 14px Menlo,monospace;white-space:nowrap}.colours i{height:20px;max-width:34px;border-radius:4px;box-shadow:inset 0 0 0 1px #0002}
-    h2{margin:22px 0 0;font-size:27px;line-height:1.05;font-weight:800;letter-spacing:-.03em}p{margin:10px 0 0;font-size:20px;line-height:1.32;font-weight:450}</style>
+    h2{margin:22px 0 0;font:400 25px/1.1 Caprasimo;letter-spacing:-.02em}p{margin:10px 0 0;font-size:20px;line-height:1.32;font-weight:450}</style>
     ${two.map(([file, title, text]) => `<figure><div class="whole"><img src="${dataUri(file)}"></div><div><div class="side"><div><small>At a glance</small><div class="glance"><img src="${dataUri(file)}"></div></div><div><small>Colours</small><div class="colours"></div></div></div><h2>${title}</h2><p>${text}</p></div></figure>`).join('')}`)
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(colours)
@@ -139,12 +140,12 @@ if (make('study')) {
 
 // Social preview (GitHub → Settings → Social preview): the name, the promise, and two columns of ads running off the edge.
 if (make('social')) {
-  const cols = [['A05', 'A08', 'A04'], ['A03', 'A02', 'A10']]
+  const cols = [['A05', 'A12', 'A09'], ['A03', 'A01', 'A10']]
   await blank(1280, 640, `<!doctype html><style>${FONT}
-    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#04241a;font-family:Archivo,sans-serif;color:#fff}
+    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#0b2e24;font-family:Archivo,sans-serif;color:#fffdf6}
     .t{position:absolute;left:72px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
-    h1{font-size:138px;line-height:.86;letter-spacing:-.045em;margin:0;font-weight:900;font-stretch:108%}h1 em{font-style:normal;color:#d9ff66}
-    p{font-size:33px;line-height:1.22;letter-spacing:-.015em;margin:38px 0 0;color:#cff5e3;font-weight:500}
+    h1{font:400 140px/.92 Caprasimo;letter-spacing:-.03em;margin:0}h1 em{font-style:normal;color:#ffc93c}
+    p{font-size:33px;line-height:1.22;letter-spacing:-.015em;margin:34px 0 0;color:#cfe0d5;font-weight:500}
     .c{position:absolute;width:272px;display:grid;gap:18px}.c img{width:272px;border-radius:18px;display:block}
   </style><div class="t"><h1>Ad Gen<br><em>Skills</em></h1><p>Claude Code finds the ads that keep running in your market, and remakes them for your app.</p></div>
   ${cols.map((c, i) => `<div class="c" style="left:${676 + i * 290}px;top:${[-190, -76][i]}px">${c.map(id => `<img src="${fileUrl(`${kit}feed/${id}.png`)}">`).join('')}</div>`).join('')}`)

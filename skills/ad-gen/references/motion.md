@@ -187,6 +187,8 @@ file is used by the video only, on top of the beats, and is moved frame by frame
 
 - **Write only `from`** (and steps on the way), with `both`: the animation then ends on the ad as it is drawn, which is
   the still. `video` warns when its last frame is not the still.
+- **One that repeats a set number of times** (bulbs, a blink) stops on its first step in the video, so its `0%` and its
+  `100%` are both the ad as it is drawn.
 - Times count from the start of the video. Everything has landed by about 4 s, and the hold is quiet.
 - Leave `data-in` off an element that moves here, or put it on a plain wrapper: both would drive its transform.
 - It plays together with the default motion or with your beats: the headline and the other `data-in` blocks still arrive.
