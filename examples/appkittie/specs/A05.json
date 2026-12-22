@@ -1,66 +1,78 @@
 {
   "id": "A05",
-  "format": "Route with labelled stops",
+  "format": "The label on the box",
   "reference": "R05",
-  "headline": "One app. Seven answers.",
-  "idea": "Everything appkittie knows about one well-known app, as stops down one very long cat.",
+  "headline": "Read the label before you build.",
+  "idea": "Seven answers from one app’s page, set as the label people read before they buy.",
   "wave": 1,
-  "audience": "founders researching one competitor",
+  "audience": "indie founders",
   "facts": [
-    "F01 revenue $2.0M a month (est.)",
-    "F02 downloads 310.0K a month (est.)",
-    "F03 rating 4.8 from 379.8K ratings",
-    "F06 #10 in US Top Grossing Health & Fitness",
-    "F04 974 Meta ads tracked",
+    "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)",
+    "F02 est. 310.0K App Store downloads a month",
+    "F03 rated 4.8",
+    "F04 Cal AI: 974 Meta ads tracked (appkittie.com/apps/cal-ai, 18 Dec 2026)",
     "F05 112 creator videos tracked",
-    "F07 annual plans at $19.99 and $29.99",
-    "All: appkittie.com/apps/cal-ai, 18 Dec 2026"
+    "F06 #10 in the US App Store Top Grossing Health & Fitness chart",
+    "F07 annual plans from $19.99 (the other is $29.99)",
+    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "What appkittie shows for Cal AI on 18 Dec 2026: an estimated $2.0M a month on the App Store, 310.0K downloads, 974 Meta ads tracked, 112 creator videos and its prices. Now look up the app you compete with.",
-    "headline": "One app. Seven answers.",
-    "description": "Look up your competitor",
+    "primary_text": "Cal AI on one label: an estimated $2.0M a month, 310K downloads, 974 Meta ads, 112 creator videos (appkittie, 18 Dec 2026). appkittie has one for 4.5M+ apps. Read your rival’s before you build.",
+    "headline": "Read the label before you build",
+    "description": "One page for every app",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a05"
   },
   "translations": {
     "de": {
-      "headline": "Eine App.<br>Sieben Antworten.",
-      "sub": "Was appkittie zu <b>Cal AI</b> zeigt, 18. Dez. 2026",
-      "k1": "Umsatz",
-      "v1": "<b>$2.0M</b> im Monat, gesch.",
-      "k2": "Downloads",
-      "v2": "<b>310K</b> im Monat, gesch.",
-      "k3": "Bewertung",
-      "v3": "<b>4.8</b> bei 379.8K Bewertungen",
-      "k4": "Umsatz-Charts (USA)",
-      "v4": "<b>#10</b> in Gesundheit &amp; Fitness",
-      "k5": "Meta-Anzeigen",
-      "v5": "<b>974</b> erfasst",
-      "k6": "Creator-Videos",
-      "v6": "<b>112</b> erfasst",
-      "k7": "Jahresabos",
-      "v7": "<b>$19.99</b> und <b>$29.99</b>",
-      "cta": "Rivalen ansehen"
+      "headline": "Lies das Etikett,<br>bevor du baust.",
+      "facts": "<span style=\"font-stretch: 72%\">App-Fakten</span>",
+      "serving": "Portion: 1 Monat",
+      "r1": "Umsatz, gesch.",
+      "r2": "Downloads, gesch.",
+      "r3": "Bewertung",
+      "r4": "Meta-Ads",
+      "r5": "Creator-Videos",
+      "r6": "Umsatzrang, USA",
+      "r7": "Jahresabo, ab",
+      "src": "<span style=\"font-stretch: 80%\">App Store; Rang in Gesundheit &amp; Fitness. appkittie, 18. Dez. 2026</span>",
+      "sub": "appkittie hat eins<br>für 4.5M+ Apps"
     },
     "es": {
-      "headline": "Una app.<br>Siete respuestas.",
-      "sub": "Lo que appkittie muestra de <b>Cal AI</b>, 18 dic 2026",
-      "k1": "Ingresos",
-      "v1": "<b>$2.0M</b> al mes, est.",
-      "k2": "Descargas",
-      "v2": "<b>310K</b> al mes, est.",
-      "k3": "Valoración",
-      "v3": "<b>4.8</b> con 379.8K valoraciones",
-      "k4": "Ranking de ingresos (EE. UU.)",
-      "v4": "<b>#10</b> en Salud y forma física",
-      "k5": "Anuncios en Meta",
-      "v5": "<b>974</b> rastreados",
-      "k6": "Vídeos de creadores",
-      "v6": "<b>112</b> rastreados",
-      "k7": "Planes anuales",
-      "v7": "<b>$19.99</b> y <b>$29.99</b>",
-      "cta": "Busca a tu rival"
+      "headline": "Lee la etiqueta<br>antes de crear.",
+      "facts": "<span style=\"font-stretch: 68%\">Datos de app</span>",
+      "serving": "Porción: 1 mes",
+      "r1": "Ingresos, est.",
+      "r2": "Descargas, est.",
+      "r3": "Valoración",
+      "r4": "Anuncios en Meta",
+      "r5": "Vídeos de creadores",
+      "r6": "Puesto en ingresos, EE. UU.",
+      "r7": "Plan anual, desde",
+      "src": "App Store; puesto en Salud y forma física. appkittie, 18 dic 2026",
+      "sub": "appkittie tiene una<br>para 4.5M+ apps"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".label p",
+        "fx": "fade",
+        "at": 0.7,
+        "stagger": 0.36,
+        "sound": "tick"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".box .name",
+        "fx": "rise",
+        "at": 3.7,
+        "sound": false
+      }
+    ],
+    "hold": 3.6
   }
 }

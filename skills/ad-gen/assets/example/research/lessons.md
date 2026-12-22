@@ -1,43 +1,49 @@
 # What the twelve references teach
 
-Read from the twelve ads in `references.json` (`ad-gen refs` puts them on three sheets) and from AppKittie's own
-pictures in `assets/`. Written on 22 Dec 2026, after the ads were redrawn, to record what they stand on; on a new job
-this file comes first.
+Read from the twelve ads in `references.json` (`ad-gen refs` puts them on three sheets), 25 more from ten categories
+that are not followed, and AppKittie's own pictures in `assets/`. 22 Dec 2026. On a new job this file comes before the
+first ad.
 
 ## Without them
 
-The logo, a headline and AppKittie's dark page on a phone: the first versions of A01, A07 and A12 were just that. Of the
-twelve references two are built that way (R01, R12). The other ten put something else first.
+A headline over AppKittie's dark page on a phone. That is what the first versions of A01, A07 and A12 were. One of the
+twelve references is built that way (R01), and there the phone is not what you look at.
 
 ## Lessons
 
-1. **The proof is lifted out of the screen.** R01 (1 advertiser, a hunch, and a strong one here): its card of numbers sits
-   in front of the phone, light on dark. AppKittie's own screens are over 90% near-black (`out/own-1.png`): at a glance
-   nothing is left of them. Here: the one figure people come for, on a white card drawn from the same data. → A01
-2. **It looks like something people read.** R08, R09 (2 advertisers): a letter that says sorry, a newspaper column that tells
-   you not to. You are reading before you know it is an ad. Here: a letter from the team, a front page, the bill for the
-   plan, the file on a rival. → A07, A08, A09, A11
-3. **The amount is the picture.** R02, R07, R10 (3 advertisers): one figure as large as the canvas allows, one loud colour.
-   Here: 4.5M+ over the crowd it counts, $49, and a customer's sentence from edge to edge. → A02, A07, A10
-4. **Many small things to look through.** R03, R05 (2 advertisers): twelve toys, eighteen stops. You look for yours. Here:
-   twelve well-known apps with what they earn, and one app's seven answers. → A03, A05
-5. **A question somebody would really ask.** R04, R06, R11 (3 advertisers): typed, asked out loud, printed on the pillows
-   it is about. Here: the question a founder asks about a rival. → A01, A04, A06, A11
-6. **It leaves things out.** R06 has no product and no button, R10 only a colour and a sentence. Here: two eyes in the dark,
-   one quote. → A06, A10
+1. **A thing you already know how to read.** R05, R08, R06, R09 (4 advertisers): a spreadsheet, a corrected note,
+   parcels on a doormat, a newspaper column. You read it before you know it is an ad. Here: the label on a cereal box,
+   an idea on a napkin, a wedge of cheese with its age on it, a bag of crisps, a cinema sign. → A05, A06, A08, A09, A10
+2. **Many of one thing, to look through.** R02, R03, R12 (3 advertisers): airport codes, toys, parked campers. You look
+   for yours, and the amount is seen before it is read. Here: a crowd of cats with one that is not like the others, a
+   vending machine of well-known apps priced in what they earn, a full tin. → A02, A03, A12
+3. **It says something against itself.** R09 tells you not to, R08 strikes its own words out (2 advertisers). Here: a
+   fortune ball that doesn't know, "do not open", an idea crossed out by the app that already does it. → A04, A08, A09
+4. **The question is printed on the thing it is about.** R04, R11 (2 advertisers): in the bubble you would type it in,
+   on the pillows it asks about. Here: asked of a fortune ball, and on a scratch card with the answer under the foil. →
+   A04, A11
+5. **The proof is lifted out of the screen.** R01 (1 advertiser, a hunch, and a strong one here): its card of numbers
+   sits in front of the phone, light on dark. AppKittie's own screens are over 90% near-black (`out/own-1.png`), and at
+   a glance nothing is left of them. Here: one white card with the figure people come for, pulled out of the phone. →
+   A01
+6. **The amount is the picture.** R07, R10 (2 advertisers): one sum or one sentence as large as the canvas allows. Here:
+   $49 on a price sticker, a customer's sentence that fills the sign. → A07, A10
 
 ## The look of this set
 
-- **The cat.** The one thing only AppKittie has. It is drawn as a flat shape from the icon (`assets/cat.svg`), and it does
-  something in each ad: it is the crowd, holds the letter, reads the phone under the table, waits in the dark, is the route.
-- **Grounds**: deep green `#04241a`, near-black green `#04140d`, mint `#0dc784`, green `#0a7d53`, pale mint `#cff5e3`, and
-  four that are not the product's: pink `#ff9fc4`, lime `#d9ff66`, cream `#f6f2e7`, newsprint `#efe8d6`. Neighbours in the
-  set never share one.
-- **Type**: Archivo, very heavy and tight, in every ad. Courier Prime only on paper (the letter, the bill, the file),
-  Source Serif only in the newspaper. All three are open fonts; `look.css` loads them.
-- **Drawing**: flat shapes with one thick outline, paper with a soft shadow.
+- **The cat.** The one thing only AppKittie has. It is drawn as a flat shape from the icon (`assets/cat.svg`), and it
+  does something in six of the twelve ads: hooks the number out, is the crowd, hides behind the cheese, wears the price,
+  queues for the film, scratches the card.
+- **Grounds**: mint `#11c98a`, sky `#9fdcf5`, pink `#ffb3cf`, yellow `#ffc93c`, coral `#ff7a5c`, deep green `#0b2e24`,
+  and a night blue for the cinema. Neighbours in the set never share one. Eight of the twelve references stand on a dark
+  or a white ground, so these are loud.
+- **Ink** is one deep green, `#0b2e24`, on every ground; the accent is tomato `#ee4b2b`.
+- **Type**: Caprasimo, a fat soft serif, for every headline: none of the twelve references uses one like it. Archivo for
+  labels and small lines. Covered By Your Grace only on the napkin. All three are open fonts; `look.css` loads them.
+- **Drawing**: flat shapes in two tones with a hard shadow and no blur. One large object per ad, near the full width.
 
 ## Left out
 
-- Photos of people and places (R06, and 18 of the 54 ads in BRIEF.md): AppKittie has none of its own.
+- Photos of people and places (R04, R06, R12, and 18 of the 54 ads in BRIEF.md): AppKittie has none of its own.
+- A wall of words (R05 has well over a hundred): the label holds seven rows, because an ad in a feed is read on a phone.
 - A deadline on the offer (R07): there is none.

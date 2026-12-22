@@ -1,9 +1,9 @@
 {
   "id": "A03",
-  "format": "Grid of cards under a question",
+  "format": "A vending machine priced in revenue",
   "reference": "R03",
-  "headline": "How much do top apps make?",
-  "idea": "A wall of well-known apps, each with what it earns in a month: the catalogue at a glance.",
+  "headline": "What are people paying for?",
+  "idea": "Twelve slots to look through. The price under each snack is what that app earns in a month; the last slot is empty.",
   "wave": 1,
   "audience": "app founders and growth marketers",
   "facts": [
@@ -22,21 +22,21 @@
   ],
   "copy": {
     "primary_text": "Duolingo: an estimated $48.0M a month on the App Store. Strava: $13.0M. Calm: $3.0M. appkittie estimates, 30 days to 17-18 Dec 2026. See what the apps in your category earn.",
-    "headline": "How much do top apps make?",
+    "headline": "What are people paying for?",
     "description": "Estimated App Store revenue",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a03"
   },
   "translations": {
     "de": {
-      "headline": "Wie viel verdienen<br>Top-Apps?",
-      "sub": "App-Store-Umsatz im Monat, geschätzt, Dez. 2026",
-      "you": "Rivale"
+      "headline": "Wofür zahlen<br>die Leute?",
+      "sub": "App-Store-Umsatz im Monat, von appkittie geschätzt, Dez. 2026",
+      "you": "Deine"
     },
     "es": {
-      "headline": "¿Cuánto ganan<br>las mejores apps?",
-      "sub": "Ingresos al mes en el App Store, est., dic 2026",
-      "you": "Tu rival"
+      "headline": "¿Por qué apps<br>paga la gente?",
+      "sub": "Ingresos al mes en el App Store, estimados por appkittie, dic 2026",
+      "you": "La tuya"
     }
   },
   "video": {
@@ -44,17 +44,18 @@
       {
         "do": "show",
         "scope": "page",
-        "sel": ".card",
-        "fx": "pop",
-        "at": -0.3,
-        "stagger": 0.24
+        "sel": ".strip p",
+        "fx": "fade",
+        "at": -0.25,
+        "stagger": 0.22,
+        "sound": "tick"
       },
       {
         "do": "pulse",
         "scope": "page",
-        "sel": ".card.you",
-        "amp": 0.06,
-        "gap": 0.5
+        "sel": ".strip .you",
+        "amp": 0.16,
+        "at": 3.0
       }
     ],
     "hold": 3.8

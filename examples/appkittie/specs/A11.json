@@ -1,37 +1,40 @@
 {
   "id": "A11",
-  "format": "Three questions in a file",
+  "format": "A scratch card, scratched by a claw",
   "reference": "R11",
-  "headline": "How well do you know your rival?",
-  "idea": "Three things a founder cannot answer about a rival, blacked out in its file, and one place that answers them.",
+  "headline": "What does your rival make?",
+  "idea": "Three things a founder cannot answer about a rival, under foil. One is already half open.",
   "wave": 2,
   "audience": "founders with a clear competitor",
   "facts": [
+    "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)",
+    "F04 Cal AI: 974 Meta ads tracked (appkittie.com/apps/cal-ai, 18 Dec 2026)",
+    "F07 annual plans from $19.99",
     "F21 the plan includes revenue estimates, the ads apps run and their prices (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "What does the app you compete with earn in a month? Which of its ads has it kept running? What does it charge? appkittie answers all three.",
-    "headline": "How well do you know your rival?",
+    "primary_text": "What does the app you compete with earn in a month? How many ads does it run? What does it charge? appkittie answers all three.",
+    "headline": "What does your rival make?",
     "description": "Revenue, ads and prices",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a11"
   },
   "translations": {
     "de": {
-      "headline": "Wie gut kennst du<br>deine Konkurrenz?",
-      "tab": "Dein Rivale",
-      "q1": "Was verdient er im Monat?",
-      "q2": "Welche Ads laufen noch?",
-      "q3": "Was verlangt er?",
-      "cta": "Antworten ansehen"
+      "headline": "Was verdient<br>dein Rivale?",
+      "q1": "Umsatz im Monat, gesch.",
+      "q2": "Meta-Ads",
+      "q3": "Jahresabo, ab",
+      "sub": "Schlag jede App nach",
+      "src": "Gezeigt: Cal AI,<br>18. Dez. 2026"
     },
     "es": {
-      "headline": "¿Conoces bien<br>a tu rival?",
-      "tab": "Tu rival",
-      "q1": "¿Cuánto gana al mes?",
-      "q2": "¿Qué anuncios mantiene?",
-      "q3": "¿Cuánto cobra?",
-      "cta": "Ver las respuestas"
+      "headline": "¿Cuánto gana<br>tu rival?",
+      "q1": "Ingresos al mes, est.",
+      "q2": "Anuncios en Meta",
+      "q3": "Plan anual, desde",
+      "sub": "Busca cualquier app",
+      "src": "Ejemplo: Cal AI,<br>18 dic 2026"
     }
   },
   "video": {
@@ -39,19 +42,20 @@
       {
         "do": "show",
         "scope": "page",
-        "sel": ".slot",
-        "fx": "rise",
-        "at": 0.25,
-        "stagger": 0.75
+        "sel": ".arm",
+        "at": 0.5,
+        "dur": 0.01,
+        "sound": false
       },
       {
         "do": "show",
         "scope": "page",
-        "sel": ".go",
-        "fx": "pop",
-        "gap": 0.7
+        "sel": ".crumbs",
+        "at": 1.5,
+        "dur": 0.01,
+        "sound": "tick"
       }
     ],
-    "hold": 3.4
+    "hold": 5
   }
 }

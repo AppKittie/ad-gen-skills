@@ -1,25 +1,26 @@
 <link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #04140d; color: #fff }
-  .col { position: relative; height: 100%; padding: calc(64px + var(--safe-top)) 72px 0 }
-  .name { display: flex; align-items: center; gap: 14px; font-size: 44px; line-height: 1; font-weight: 650; letter-spacing: -0.03em }
-  .name img { width: 62px }
-  h1 { margin: 52px 0 0 -6px; font-size: 146px; line-height: .93; letter-spacing: -0.05em; word-spacing: .07em; font-weight: 800 }
-  .sub { margin-top: 32px; max-width: 800px; font-size: 40px; line-height: 1.22; letter-spacing: -0.015em; font-weight: 500; color: #9fc4b5; text-wrap: balance }
-  /* Somebody in the dark is reading the question too. */
-  .dark { position: absolute; left: 50%; bottom: -560px; width: 1180px; margin-left: -590px }
-  [data-size=story] .dark { bottom: -256px }
-  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)) }
+  .ad { background: var(--ink) }
+  h1 { font-size: 158px; color: var(--cream) }
+  /* branded into the cut side, along its slope */
+  .stamp { position: absolute; left: 336px; top: 838px; width: 440px; text-align: center; color: var(--tomato-lo); transform: matrix(1, .1, 0, 1, 0, 0); font-size: 46px; line-height: 1; font-weight: 850; letter-spacing: .05em; text-transform: uppercase }
+  .stamp b { display: block; margin: 2px 0 6px; font: 400 214px/.8 Caprasimo; letter-spacing: -.05em }
+  .foot { color: var(--cream); bottom: 54px }
+  .foot .mark { box-shadow: none }
 </style>
-<svg class="dark" viewBox="98 106 946 1000" aria-hidden="true">
-  <path fill="#0a2c20" d="M392 241C500 200 620 200 714 230C790 160 860 110 908 110C970 110 1005 240 991 443C1025 505 1041 570 1041 632C1041 892 830 1103 571 1103C311 1103 100 892 100 632C100 580 110 530 130 487C112 380 112 134 197 134C250 134 320 178 392 241Z"/>
-  <g class="eyes" fill="#d9ff66">
-    <g class="lid"><ellipse cx="438" cy="520" rx="108" ry="128"/><ellipse class="look" cx="438" cy="466" rx="50" ry="70" fill="#04140d"/><circle class="look" cx="458" cy="436" r="17"/></g>
-    <g class="lid"><ellipse cx="704" cy="520" rx="108" ry="128"/><ellipse class="look" cx="704" cy="466" rx="50" ry="70" fill="#04140d"/><circle class="look" cx="724" cy="436" r="17"/></g>
-  </g>
-</svg>
-<div class="col">
-  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="3">Which of your<br>rival’s ads are<br>still running?</h1>
-  <p class="sub" data-in data-t="sub" data-fit="3">See every ad an app runs, and how long each has been live.</p>
+<div class="all">
+  <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+    <ellipse cx="560" cy="1120" rx="520" ry="56" fill="#061c15"/>
+    <g class="cat"><g transform="translate(770 560) rotate(-4) scale(0.5077) translate(-571 -586)"><clipPath id="h1"><path d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/></clipPath><path fill="#cfe0d5" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g clip-path="url(#h1)"><path fill="#fffdf6" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z" transform="translate(-40 -52)"/></g><g class="eyes"><g transform="translate(570 590)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g><g transform="translate(751 501)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g></g></g></g>
+    <g class="cheese">
+      <path d="M62 790C340 720 640 660 906 626Q1004 700 1010 838L930 880Z" fill="#ffdf85"/><g transform="translate(520 716) rotate(-4)"><ellipse rx="46" ry="15" fill="#eea41f"/><ellipse cy="4" rx="39" ry="10" fill="#f7b72a"/></g><g transform="translate(706 700) rotate(-4)"><ellipse rx="34" ry="12" fill="#eea41f"/><ellipse cy="3" rx="29" ry="8" fill="#f7b72a"/></g><g transform="translate(642 764) rotate(-4)"><ellipse rx="58" ry="17" fill="#eea41f"/><ellipse cy="4" rx="49" ry="12" fill="#f7b72a"/></g><g transform="translate(840 762) rotate(-4)"><ellipse rx="50" ry="17" fill="#eea41f"/><ellipse cy="4" rx="42" ry="12" fill="#f7b72a"/></g><g transform="translate(372 752) rotate(-4)"><ellipse rx="28" ry="9" fill="#eea41f"/><ellipse cy="2" rx="24" ry="6" fill="#f7b72a"/></g><g transform="translate(868 672) rotate(-4)"><ellipse rx="26" ry="9" fill="#eea41f"/><ellipse cy="2" rx="22" ry="6" fill="#f7b72a"/></g>
+      <path d="M906 626Q1024 700 1024 846V1090Q1010 1130 930 1172V880Q1000 760 906 626Z" fill="#c23417"/><path d="M906 626Q1024 700 1024 846V1090Q1018 1110 990 1134V850Q990 730 906 626Z" fill="#ee4b2b"/>
+      <path d="M62 790L930 880V1172L62 1040Z" fill="#ffc93c"/><path d="M62 790L930 880V892L62 802Z" fill="#ffe9ad"/>
+      <g transform="translate(196 884)"><ellipse rx="40" ry="30" fill="#d98e12"/><ellipse cx="6" cy="6" rx="32" ry="23" fill="#eea41f"/></g><g transform="translate(150 972)"><ellipse rx="20" ry="16" fill="#d98e12"/><ellipse cx="3" cy="3" rx="16" ry="12" fill="#eea41f"/></g><g transform="translate(300 1010)"><ellipse rx="30" ry="24" fill="#d98e12"/><ellipse cx="5" cy="5" rx="24" ry="18" fill="#eea41f"/></g><g transform="translate(836 930)"><ellipse rx="34" ry="40" fill="#d98e12"/><ellipse cx="5" cy="8" rx="27" ry="30" fill="#eea41f"/></g><g transform="translate(872 1066)"><ellipse rx="24" ry="24" fill="#d98e12"/><ellipse cx="4" cy="5" rx="19" ry="18" fill="#eea41f"/></g><g transform="translate(742 1088)"><ellipse rx="34" ry="24" fill="#d98e12"/><ellipse cx="5" cy="5" rx="27" ry="18" fill="#eea41f"/></g><g transform="translate(270 812)"><ellipse rx="20" ry="14" fill="#d98e12"/><ellipse cx="3" cy="3" rx="16" ry="11" fill="#eea41f"/></g>
+    </g>
+    <g class="paws" fill="#fffdf6"><path d="M548 668c-6-54 74-66 84-14l6 40c4 40-72 54-80 14Z"/><path d="M842 628c-6-54 74-66 84-14l6 40c4 40-72 54-80 14Z"/><path d="M582 690l4 22M606 686l4 22M876 650l4 22M900 646l4 22" stroke="#0b2e24" stroke-width="8" stroke-linecap="round"/></g>
+  </svg>
+  <h1 data-in data-fit="2" data-t="headline">Good ads<br>get old.</h1>
+  <div class="stamp"><span data-t="aged">Aged</span><b>181</b><span data-t="days">days</span></div>
+  <div class="foot"><ad-mark w="92"></ad-mark><span data-in data-t="sub">One real Meta ad was still running after 181 days. See how long your rival’s have.</span></div>
 </div>

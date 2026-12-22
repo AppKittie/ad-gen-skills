@@ -1,14 +1,13 @@
 {
   "id": "A01",
-  "format": "Headline over a phone",
+  "format": "The card of numbers, pulled out of the phone",
   "reference": "R01",
   "headline": "How much does that app make?",
-  "idea": "The question every founder asks about a hit app, answered on the real page for it.",
+  "idea": "The question every founder asks about a hit app. The cat hooks the answer out of the real page for it.",
   "wave": 1,
   "audience": "indie founders",
   "facts": [
     "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)",
-    "F02 Cal AI: est. 310.0K App Store downloads a month (18 Dec 2026)",
     "F30 Cal AI: the thirteen monthly estimates behind the bars (chart on the same page, 18 Dec 2026)",
     "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
@@ -21,51 +20,49 @@
   },
   "translations": {
     "de": {
-      "headline": "Wie viel verdient<br><em>diese App</em>?",
-      "sub": "Umsatz- und Download-Schätzungen für über 4,5 Mio. Apps.",
-      "cta": "App nachschlagen",
+      "headline": "Wie viel verdient<br>diese App?",
       "store": "App Store, geschätzt",
-      "unit": "im Monat",
+      "unit": "<small style=\"font-size: 31px\">im Monat</small>",
       "from": "Dez. 2025",
-      "to": "Dez. 2026"
+      "to": "Dez. 2026",
+      "sub": "Schlag jede von 4.5M+ Apps nach."
     },
     "es": {
-      "headline": "¿Cuánto gana<br><em>esa app</em>?",
-      "sub": "Estimaciones de ingresos y descargas de más de 4,5 millones de apps.",
-      "cta": "Busca cualquier app",
+      "headline": "¿Cuánto gana<br>esa app?",
       "store": "App Store, estimado",
       "unit": "al mes",
       "from": "Dic 2025",
-      "to": "Dic 2026"
+      "to": "Dic 2026",
+      "sub": "Busca entre 4.5M+ apps."
     }
   },
   "video": {
     "beats": [
       {
-        "do": "arrive",
+        "do": "show",
         "scope": "page",
-        "sel": "h1, .sub, .go, .rise",
-        "fx": "rise",
-        "at": 0.15,
-        "stagger": 0.22
+        "sel": ".arm",
+        "at": 0.35,
+        "dur": 0.01,
+        "sound": false
       },
       {
         "do": "show",
         "scope": "page",
-        "sel": ".card",
-        "fx": "rise",
-        "at": 0.8,
-        "dur": 0.45,
-        "sound": false
+        "sel": ".hole",
+        "at": 1.2,
+        "dur": 0.01,
+        "sound": "pop"
       },
       {
-        "do": "count",
+        "do": "show",
         "scope": "page",
-        "sel": ".fig b",
-        "at": 0.85,
-        "dur": 1.2
+        "sel": ".foot span",
+        "fx": "rise",
+        "at": 2.6,
+        "sound": false
       }
     ],
-    "hold": 4.4
+    "hold": 3.6
   }
 }

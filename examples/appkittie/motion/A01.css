@@ -1,16 +1,7 @@
-/* The bars grow once the card has landed. */
-.bars i { transform-origin: bottom; animation: grow .55s cubic-bezier(.2, .9, .3, 1) both }
-.bars i:nth-child(1) { animation-delay: 1.15s }
-.bars i:nth-child(2) { animation-delay: 1.20s }
-.bars i:nth-child(3) { animation-delay: 1.25s }
-.bars i:nth-child(4) { animation-delay: 1.30s }
-.bars i:nth-child(5) { animation-delay: 1.35s }
-.bars i:nth-child(6) { animation-delay: 1.40s }
-.bars i:nth-child(7) { animation-delay: 1.45s }
-.bars i:nth-child(8) { animation-delay: 1.50s }
-.bars i:nth-child(9) { animation-delay: 1.55s }
-.bars i:nth-child(10) { animation-delay: 1.60s }
-.bars i:nth-child(11) { animation-delay: 1.65s }
-.bars i:nth-child(12) { animation-delay: 1.70s }
-.bars i:nth-child(13) { animation-delay: 1.75s }
-@keyframes grow { from { transform: scaleY(0) } }
+/* The cat leans in, hooks the card with its claws and pulls it out of the phone. */
+.cat { animation: lean .6s .05s cubic-bezier(.2, 1.2, .4, 1) both }
+@keyframes lean { from { transform: translateX(460px) } }
+.arm { animation: reach 1.9s .35s cubic-bezier(.4, 0, .2, 1) both }
+@keyframes reach { 0% { transform: translate(520px, 170px) } 38%, 46% { transform: translate(-270px, 20px) } 90%, 100% { transform: none } }
+.card { animation: out 1.9s .35s cubic-bezier(.4, 0, .2, 1) both }
+@keyframes out { 0%, 46% { transform: translate(-190px, 6px) rotate(0) scale(.7); box-shadow: 0 0 0 0 rgba(3, 40, 28, 0), 0 0 0 rgba(3, 40, 28, 0) } 90%, 100% { transform: rotate(-7deg) } }

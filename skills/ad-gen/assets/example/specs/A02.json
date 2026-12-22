@@ -1,29 +1,29 @@
 {
   "id": "A02",
-  "format": "Big number over the crowd it counts",
+  "format": "A crowd to look through",
   "reference": "R02",
-  "headline": "4.5M+ apps. Yours is in here.",
-  "idea": "The size of the catalogue, drawn: 4,500 squares, one per thousand apps, and yours is one of them.",
+  "headline": "4.5M+ apps. Find your rival.",
+  "idea": "Every app is one of the crowd. One of them is looking at you.",
   "wave": 1,
-  "audience": "founders sizing up a niche",
+  "audience": "app founders",
   "facts": [
     "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "appkittie tracks 4.5M+ iOS and Android apps, with estimated revenue and downloads for each, updated daily. The app you compete with is in there.",
-    "headline": "4.5M+ apps, with their numbers",
-    "description": "Revenue and download estimates",
+    "primary_text": "Somewhere in 4.5M+ apps is the one your users will compare you with. appkittie shows what it earns, how many people download it and which ads it runs.",
+    "headline": "Find your rival in 4.5M+ apps",
+    "description": "Revenue, downloads, ads",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a02"
   },
   "translations": {
     "de": {
-      "key": "1 Quadrat = 1.000 Apps",
-      "headline": "<b>4.5M+</b><span>Apps. <em>Deine</em> ist dabei.</span>"
+      "headline": "4.5M+ Apps.<br>Wo ist dein Rivale?",
+      "sub": "Was sie verdient, wie viele sie laden und welche Ads sie schaltet."
     },
     "es": {
-      "key": "1 cuadrado = 1.000 apps",
-      "headline": "<b>4.5M+</b><span>apps. La <em>tuya</em> está.</span>"
+      "headline": "4.5M+ apps.<br>Encuentra a tu rival.",
+      "sub": "Cuánto gana, cuánta gente la descarga y qué anuncios publica."
     }
   },
   "video": {
@@ -31,12 +31,20 @@
       {
         "do": "show",
         "scope": "page",
-        "sel": ".field .yours",
-        "dur": 0.01,
+        "sel": ".rival",
         "at": 2.5,
-        "sound": "ding"
+        "dur": 0.01,
+        "sound": "pop"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".foot span",
+        "fx": "rise",
+        "at": 1.2,
+        "sound": false
       }
     ],
-    "hold": 4.6
+    "hold": 3.6
   }
 }
