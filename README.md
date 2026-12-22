@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/hero.gif" alt="Twelve generated video ads playing in a grid, each a different kind: a headline over a phone, a big number, a grid of apps with what they earn, a typed question and its answer, a route with seven stops, a question on green, a price poster, a letter, a newspaper column, a customer's quote, three question cards and a headline over two screens" width="100%">
+  <img src="docs/media/hero.webp" alt="A wall of generated ads playing, one tall and six smaller: a cat holding up a letter that says Our bad, a headline over a phone with a revenue chart, a route drawn as a long cat with seven stops, a newspaper front page, a question over two green eyes, a $49 price poster with its bill, and a typed question answered by three circles. Each gives way to another ad" width="100%">
 </p>
 
 <h1 align="center">Ad Gen Skills</h1>
@@ -67,15 +67,15 @@ using this skill don't end up with the same ad.
   <img src="docs/media/wall.png" alt="The twelve example ads as 4:5 stills, in three rows of four" width="100%">
 </p>
 
-<p align="center"><sub>Twelve ads Claude made with this skill for AppKittie itself (18 Dec 2026, 76 credits). Each
-follows an image ad another app has kept running for three to five months: Cronometer's, Pocket's, Sewpal's, Google
+<p align="center"><sub>Twelve ads Claude made with this skill for AppKittie itself (research from 18 Dec 2026, 76
+credits). Each follows an image ad another app has kept running for three to five months: Cronometer's, Pocket's, Sewpal's, Google
 Gemini's, EWA's, Natural Cycles', Deepstash's, Manychat's, Spark's, Paired's and Land id's. Specs, research and
 every output are in <a href="examples/appkittie">examples/appkittie</a>.</sub></p>
 
 ## Apple Search Ads
 
 <p align="center">
-  <img src="docs/media/apple.gif" alt="An App Store search typed five times: video editor, jump cut, ai video editor, talking head video, ugc video editor. Each time the ad under it shows a different set of three screenshots, and a line names the set it follows and how long that set ran" width="720">
+  <img src="docs/media/apple.webp" alt="An App Store search typed five times: video editor, jump cut, ai video editor, talking head video, ugc video editor. Each time the ad under it shows a different set of three screenshots, and a line names the set it is built like and how long that set ran" width="720">
 </p>
 
 On the App Store, an Apple ad is your app's row in the search results with the first three screenshots of a product
@@ -108,10 +108,10 @@ Ask for the languages you sell in, while the ads are being made or any time afte
 > Make these in French and Portuguese too.
 
 <p align="center">
-  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: three tilted question cards, the highlight on the translated word in each" width="100%">
+  <img src="docs/media/languages.png" alt="One ad in English, German and Spanish side by side: a cat holding up a letter headed Our bad, Unser Fehler and Culpa nuestra" width="100%">
 </p>
 
-<p align="center"><sub>A11 from the example, in English, German and Spanish.</sub></p>
+<p align="center"><sub>A08 from the example, in English, German and Spanish.</sub></p>
 
 - **Every word in the ad is translated**, and each language gets its own 4:5 image, 9:16 image and video in
   `kit/lang/<language>/` (an Apple set: its screens, for that localization of the product page).
@@ -250,20 +250,27 @@ An ad is its own HTML. This is the first example ad, trimmed:
 
 ```html
 <style>
-  .ad { background: #020908; color: #fff }
+  @font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2); font-weight: 100 900 }
+  .ad { background: #04241a; color: #fff; font-family: Archivo }
   .col { height: 100%; display: flex; flex-direction: column; align-items: center;
-         text-align: center; padding: calc(64px + var(--safe-top)) 72px 0 }
-  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; font-weight: 800 }
+         text-align: center; padding-top: calc(56px + var(--safe-top)) }
+  h1 { margin-top: 36px; font-size: 118px; line-height: .96; font-weight: 800 }
   h1 em { font-style: normal; color: #0dc784 }
-  .stage { margin-top: auto }
+  .stage { position: relative; align-self: stretch; height: 716px; margin-top: auto }
+  .card { position: absolute; left: 76px; right: 76px; top: 186px; background: #fff }
 </style>
 <div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
+  <div class="name"><img src="assets/cat.svg" alt=""> appkittie</div>
+  <h1 data-in data-t="headline" data-fit="2">How much does<br><em>that app</em> make?</h1>
   <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
   <div class="go" data-in data-t="cta">Look up any app</div>
-  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light"
-            w="600" show=".56">
+  <div class="stage">
+    <ad-phone data-in src="assets/cal-ai-revenue.png" bar="light" w="640" show=".42">
+    <div class="card" data-in data-over>
+      <b data-count>$2.0M</b> <span data-t="unit">a month</span>
+      …
+    </div>
+  </div>
 </div>
 ```
 
