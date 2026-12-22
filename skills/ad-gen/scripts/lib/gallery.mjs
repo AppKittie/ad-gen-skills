@@ -70,7 +70,7 @@ export const gallery = ({ open = false } = {}) => {
     return { ...r, media, picture: local || media || '' }
   }
   const rows = ads.map(a => ({
-    id: a.id, channel: isApple(a) ? 'apple' : 'meta', search: a.search ?? '', wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? `${refs[a.reference].app}, ${refs[a.reference].running_days} days` : '', image_headline: plain(a.headline),
+    id: a.id, channel: isApple(a) ? 'apple' : 'meta', search: a.search ?? '', wave: a.wave ?? '', idea: a.idea ?? '', format: kind(a), follows: refs[a.reference] ? refs[a.reference].app + (refs[a.reference].running_days ? `, ${refs[a.reference].running_days} days` : '') : '', image_headline: plain(a.headline),
     primary_text: a.copy?.primary_text ?? '', headline: a.copy?.headline ?? '', description: a.copy?.description ?? '', cta: a.copy?.cta ?? '', url: a.copy?.url ?? '',
     feed_png: media[a.id].en.feed, story_png: media[a.id].en.story, feed_mp4: media[a.id].en.feedVideo, story_mp4: media[a.id].en.storyVideo, appstore_png: media[a.id].en.shots.join(' '),
     video_seconds: secs[a.id]?.toFixed(1) ?? '',
@@ -107,7 +107,7 @@ export const gallery = ({ open = false } = {}) => {
     ${a.idea ? `<p class="idea">${e(a.idea)}</p>` : ''}
     ${
       f
-        ? `<div class="follows">${f.picture ? `<img loading="lazy" src="${e(f.picture)}" data-else="${e(f.media ?? '')}" alt="">` : ''}<p><b>Follows ${/^[aeiou]/i.test(f.app) ? 'an' : 'a'} ${e(f.app)} ${isApple(a) ? 'set that ran' : 'ad that has run'} ${e(f.running_days)} days</b>${f.structure ? `<span>${e(f.structure)}</span>` : ''}${f.link ? `<a href="${e(f.link)}" target="_blank" rel="noopener">${isApple(a) ? 'See that app on AppKittie' : 'See that ad'} ↗</a>` : ''}</p></div>`
+        ? `<div class="follows">${f.picture ? `<img loading="lazy" src="${e(f.picture)}" data-else="${e(f.media ?? '')}" alt="">` : ''}<p><b>Follows ${/^[aeiou]/i.test(f.app) ? 'an' : 'a'} ${e(f.app)} ${isApple(a) ? 'set' : 'ad'}${f.running_days ? ` that ${isApple(a) ? 'ran' : 'has run'} ${e(f.running_days)} days` : ''}</b>${f.structure ? `<span>${e(f.structure)}</span>` : ''}${f.teaches ? `<span><b>What it taught:</b> ${e(f.teaches)}</span>` : ''}${f.link ? `<a href="${e(f.link)}" target="_blank" rel="noopener">${isApple(a) ? 'See that app on AppKittie' : 'See that ad'} ↗</a>` : ''}</p></div>`
         : ''
     }
     ${c.primary_text ? `<div class="post"><p>${e(c.primary_text)}</p><div class="foot"><div><b>${e(c.headline)}</b><span>${e(c.description)}</span></div><span class="cta">${CTA[c.cta] ?? e(c.cta)}</span></div></div>` : ''}
@@ -153,7 +153,7 @@ article{background:#fff;border:1px solid var(--line);border-radius:20px;box-shad
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink2)}.tag.strong{background:var(--brand);color:#fff;font-weight:600}
 .idea{margin:0;color:var(--ink2);font-size:15px}
 .follows{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px;border-radius:12px;background:var(--wash);font-size:14px}
-.follows img{width:64px;height:80px;object-fit:cover;border-radius:7px;background:#fff;display:block}.follows p{margin:0}.follows b,.follows span,.follows a{display:block}.follows span{color:var(--ink2);margin:2px 0}.follows a{font-weight:560}
+.follows img{width:64px;height:80px;object-fit:cover;border-radius:7px;background:#fff;display:block}.follows p{margin:0}.follows b,.follows span,.follows a{display:block}.follows span{color:var(--ink2);margin:2px 0}.follows span b{display:inline;font-weight:600}.follows a{font-weight:560}
 .post{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}.post p{margin:0;padding:10px 12px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--tint);padding:9px 12px}.foot b,.foot span{display:block}.foot span{color:var(--ink2);font-size:13px}
 .cta{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--ink)!important}

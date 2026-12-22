@@ -4,12 +4,11 @@
   "search": "ai video editor",
   "format": "Wordmark, one line, a phone",
   "reference": "R3",
-  "headline": "Sam, the AI editor, cuts your talking videos for you",
-  "idea": "The name first, then one plain line per screen over a phone, with the next screens peeking out at the sides.",
+  "headline": "Sam, the AI editor, cuts your talking videos",
+  "idea": "The name first, then one plain line per screen over a phone, with the neighbouring screens peeking in at the sides. Sam, the editor, is on the first.",
   "facts": [
     "F03 Cuts pauses, retakes, rambling and dead air; the home screen: \"Sam cuts your mess-ups, dead space and retakes\"",
     "F04 Sam 1.0 returns English videos in seconds (App Store description, 1.2 notes)",
-    "F05 Up to 10 videos in one Batch, with a notification when all are ready (App Store description, screenshot 4)",
-    "F08 A 4:00 take cut to 0:30 (CutAI's own example, App Store screenshot 3)"
+    "F05 Up to 10 videos in one Batch, with a notification when all are ready (App Store description, screenshot 4)"
   ]
 }

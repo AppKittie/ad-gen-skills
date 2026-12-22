@@ -1,0 +1,11 @@
+/* The cat comes up behind the cheese, and the stamp lands. */
+.cat { transform-box: fill-box; transform-origin: center; animation: peek .55s .4s cubic-bezier(.25, 1.35, .5, 1) both }
+@keyframes peek { from { transform: translateY(340px) scale(.8) } }
+.paws { transform-box: fill-box; transform-origin: center bottom; animation: grab .3s .95s cubic-bezier(.3, 1.8, .5, 1) both }
+@keyframes grab { from { transform: translateY(-30px) scale(.8) } }
+.stamp { animation: stamp .28s 1.62s cubic-bezier(.5, 0, .9, .6) both }
+@keyframes stamp { from { transform: matrix(1, .1, 0, 1, 0, 0) scale(1.9) } }
+.cheese { animation: hit .3s 1.9s both }
+@keyframes hit { 30% { transform: translateY(9px) } }
+.cat .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s both }
+@keyframes blink { 0%, 55% { transform: none } 56.5% { transform: scaleY(.05) } 58.5%, 100% { transform: none } }

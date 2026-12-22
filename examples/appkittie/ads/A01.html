@@ -1,19 +1,39 @@
+<link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #020908; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: calc(64px + var(--safe-top)) 72px 0 }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 42px; font-weight: 600; letter-spacing: -0.02em }
-  h1 { margin-top: 44px; font-size: 98px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance }
-  h1 em { font-style: normal; color: #0dc784 }
-  .sub { margin-top: 26px; max-width: 800px; font-size: 40px; line-height: 1.25; color: #b5c5bd; text-wrap: balance }
-  .go { margin-top: 38px; padding: 22px 46px; border-radius: 999px; background: #0dc784; color: #03120c; font-size: 36px; font-weight: 700 }
-  .stage { margin-top: auto }
-  [data-size=story] h1 { font-size: 112px }
-  [data-size=story] .sub { font-size: 46px }
+  .ad { background: var(--mint) }
+  h1 { font-size: 124px }
+  .device { position: absolute; left: 84px; top: 338px }
+  /* the place on the screen the card came out of */
+  .hole { position: absolute; left: 124px; top: 640px; width: 430px; height: 310px; border: 5px dashed #4f6b61; border-radius: 26px; background: #060d0c }
+  .card { position: absolute; left: 214px; top: 636px; width: 640px; padding: 32px 38px 28px; box-sizing: border-box; background: var(--white); border-radius: 34px; box-shadow: 0 0 0 5px rgba(3, 40, 28, .16), 18px 22px 0 rgba(3, 40, 28, .38); transform: rotate(-7deg); transform-origin: 80% 50% }
+  .card header { display: flex; justify-content: space-between; align-items: baseline; font-size: 42px; font-weight: 800; letter-spacing: -.03em }
+  .card header span { font-size: 28px; font-weight: 550; letter-spacing: -.01em; color: #4c6a5f }
+  .fig { display: flex; align-items: baseline; gap: 14px; margin-top: 8px; font-size: 38px; letter-spacing: -.03em; white-space: nowrap }
+  .fig b { font: 400 150px/1 Caprasimo; letter-spacing: -.05em }
+  .bars { display: flex; align-items: flex-end; gap: 9px; height: 106px; margin-top: 18px }
+  .bars i { flex: 1; border-radius: 6px; background: #b9e7d3 }
+  .bars i:last-child { background: var(--mint-lo) }
+  .dates { display: flex; justify-content: space-between; margin-top: 10px; font-size: 25px; font-weight: 550; color: #4c6a5f }
+  .foot { left: 624px; right: 56px; bottom: 58px; align-items: flex-start }
 </style>
-<div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <h1 data-in data-t="headline" data-fit="2">How much does <em>that app</em> make?</h1>
-  <p class="sub" data-in data-t="sub">Revenue and download estimates for 4.5M+ apps.</p>
-  <div class="go" data-in data-t="cta">Look up any app</div>
-  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="600" show=".56" w-story="720" show-story=".66">
+<div class="all">
+  <h1 data-in data-fit="2" data-t="headline">How much does<br>that app make?</h1>
+  <ad-phone class="device" src="assets/cal-ai-revenue.png" w="510" bar="light" bg="#060d0c"></ad-phone>
+  <svg class="art behind" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g class="cat"><g transform="translate(930 520) rotate(7) scale(0.5313) scale(-1 1) translate(-571 -586)"><clipPath id="h1"><path d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/></clipPath><path fill="#cfe0d5" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g clip-path="url(#h1)"><path fill="#fffdf6" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z" transform="translate(40 -52)"/></g><g class="eyes"><g transform="translate(570 590)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g><g transform="translate(751 501)"><ellipse rx="79" ry="109" transform="rotate(-22)" fill="#0b2e24"/><circle cx="-58" cy="19" r="34" fill="#fffdf6"/></g></g></g></g>
+  </svg>
+  <div class="hole"></div>
+  <div class="card" data-over>
+    <header>Cal AI <span data-t="store">App Store, estimated</span></header>
+    <div class="fig"><b data-count>$2.0M</b><span data-t="unit">a month</span></div>
+    <div class="bars"><i style="height:65.0%"></i><i style="height:71.0%"></i><i style="height:76.5%"></i><i style="height:80.6%"></i><i style="height:83.9%"></i><i style="height:87.1%"></i><i style="height:90.8%"></i><i style="height:94.5%"></i><i style="height:98.2%"></i><i style="height:100.0%"></i><i style="height:91.2%"></i><i style="height:92.2%"></i><i style="height:90.8%"></i></div>
+    <div class="dates"><span data-t="from">Dec 2025</span><span data-t="to">Dec 2026</span></div>
+  </div>
+  <svg class="art arm" viewBox="0 0 1080 1350" aria-hidden="true"><g transform="translate(92 56)">
+    <path d="M1250 1010C1100 1040 960 1000 862 872" fill="none" stroke="#cfe0d5" stroke-width="150" stroke-linecap="round" transform="translate(4 14)"/>
+    <path d="M1250 1000C1100 1030 960 990 862 862" fill="none" stroke="#fffdf6" stroke-width="140" stroke-linecap="round"/>
+    <g fill="#0b2e24" transform="translate(20 14)"><path d="M786 838c-26-8-40-26-40-50 14 14 32 18 54 18Z"/><path d="M816 804c-20-18-26-40-16-62 8 18 22 30 42 36Z"/><path d="M862 790c-10-24-6-46 12-62 0 20 8 36 24 50Z"/></g>
+    <path d="M826 880l-30-26M858 846l-22-32M898 832l-8-36" stroke="#0b2e24" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+  </svg>
+  <div class="foot"><ad-mark w="84"></ad-mark><span data-in data-t="sub">Look up any of 4.5M+ apps.</span></div>
 </div>

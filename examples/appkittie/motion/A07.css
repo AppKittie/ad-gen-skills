@@ -1,0 +1,8 @@
+/* Somebody slaps a price on the cat. It looks up at it. */
+.sticker { animation: slap .22s .95s cubic-bezier(.5, 0, .9, .6) both }
+@keyframes slap { from { transform: rotate(14deg) scale(2) } }
+.face { transform-box: fill-box; transform-origin: center bottom; animation: squash .45s 1.14s both }
+@keyframes squash { 25% { transform: scaleY(.965) } 60% { transform: scaleY(1.008) } }
+.eyes g { transform-box: fill-box; transform-origin: center }
+.eyes { transform-box: fill-box; transform-origin: center; animation: look 5s both }
+@keyframes look { 0%, 23% { transform: translateY(64px) } 24.5% { transform: translateY(64px) scaleY(.05) } 29% { transform: translateY(40px) scaleY(.05) } 35%, 70% { transform: none } 71.5% { transform: scaleY(.05) } 73.5%, 100% { transform: none } }

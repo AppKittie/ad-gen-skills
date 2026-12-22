@@ -1,36 +1,73 @@
 {
   "id": "A08",
-  "format": "A letter from the team",
+  "format": "An idea on a napkin, corrected",
   "reference": "R08",
-  "headline": "Our bad.",
-  "idea": "An apology for not saying it sooner: nobody has to guess what a competing app earns.",
+  "headline": "Nobody does this yet!",
+  "idea": "The sentence every founder has said, crossed out by one that can be looked up.",
   "wave": 2,
-  "audience": "founders planning a new app",
+  "audience": "founders with an idea",
   "facts": [
-    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)",
-    "F21 the plan includes revenue and download estimates, the ads apps run and their prices"
+    "F01 Cal AI: est. $2.0M a month on the App Store (appkittie.com/apps/cal-ai, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "You don't have to guess what an app makes. appkittie shows estimated revenue and downloads for 4.5M+ iOS and Android apps, the ads they run and what they charge.",
-    "headline": "Stop guessing what apps make",
+    "primary_text": "Every idea looks new on a napkin. Cal AI counts calories from a photo and makes an estimated $2.0M a month on the App Store (appkittie, 18 Dec 2026). Look your idea up before you build it.",
+    "headline": "Look it up before you build it",
     "description": "Estimates for 4.5M+ apps",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a08"
   },
   "translations": {
     "de": {
-      "headline": "Unser Fehler.",
-      "p1": "Wir dachten, du wüsstest es.<br>Du musst nicht raten,<br>was eine App verdient.",
-      "p2": "<b>appkittie</b> zeigt geschätzte Umsätze und Downloads für 4.5M+&nbsp;Apps, welche Anzeigen sie schalten und was sie kosten.",
-      "p3": "Schlag eine nach, bevor du deine baust.",
-      "sign": "Dein appkittie-Team"
+      "idea": "App-Idee: Foto vom<br>Essen machen,<br>Kalorien sehen.",
+      "headline": "<span style=\"font-size: 88px\">Das macht noch keiner!</span>",
+      "red": "Cal AI macht es.<br><b>$2.0M</b> im Monat<small>App Store, geschätzt</small>",
+      "sub": "Erst nachschlagen, dann bauen."
     },
     "es": {
-      "headline": "Culpa nuestra.",
-      "p1": "Creíamos que lo sabías. No hace falta adivinar cuánto gana una app.",
-      "p2": "<b>appkittie</b> muestra ingresos y descargas estimados de 4.5M+&nbsp;apps, los anuncios que publican y lo que cobran.",
-      "p3": "Busca una antes de crear la tuya.",
-      "sign": "El equipo de appkittie"
+      "idea": "Idea: una foto de tu<br>comida te dice<br>las calorías.",
+      "headline": "<span style=\"font-size: 90px\">¡Esto no lo hace nadie!</span>",
+      "red": "Cal AI sí.<br><b>$2.0M</b> al mes<small>App Store, estimado</small>",
+      "sub": "Búscala antes de crearla."
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "type",
+        "scope": "page",
+        "sel": ".pen",
+        "at": -0.6,
+        "cps": 30,
+        "caret": false,
+        "sound": false
+      },
+      {
+        "do": "type",
+        "scope": "page",
+        "sel": "h1",
+        "at": 1.55,
+        "cps": 26,
+        "caret": false,
+        "sound": false
+      },
+      {
+        "do": "type",
+        "scope": "page",
+        "sel": ".red",
+        "at": 3.2,
+        "cps": 24,
+        "caret": false,
+        "sound": false
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".foot span",
+        "fx": "rise",
+        "at": 4.6,
+        "sound": "pop"
+      }
+    ],
+    "hold": 3.4
   }
 }

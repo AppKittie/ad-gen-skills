@@ -1,7 +1,7 @@
 // What every command shares: the project folder, the brand, the ad page and the browser.
 // The project is the folder you run ad-gen in: specs/, ads/, assets/, research/ and brand.json live there,
 // and everything it makes goes to kit/ (deliverables) and out/ (review sheets and scratch).
-import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, renameSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -232,7 +232,7 @@ ${body}
 const settle = ({ words, safe, W, H }) => {
   const ad = document.querySelector('.ad')
   for (const [name, html] of Object.entries(words ?? {})) ad.querySelectorAll(`[data-t="${name}"]`).forEach(el => (el.innerHTML = html))
-  const warn = { fit: [], off: [], edge: [], over: [], small: [], zone: [], image: [], words: [], search: [] }
+  const warn = { fit: [], off: [], edge: [], over: [], cover: [], touch: [], small: [], zone: [], image: [], words: [], search: [] }
   if (words) {
     const names = new Set([...ad.querySelectorAll('[data-t]')].map(el => el.dataset.t))
     for (const name of names) if (!(name in words)) warn.words.push(`no text for "${name}"`)
@@ -269,6 +269,7 @@ const check = (ad, warn, { safe, W, H, scene }) => {
     if (long()) warn.fit.push(`${scene}${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 32)} (${lines()} lines at ${Math.round(px)} px)`)
   }
   const pictures = [...ad.querySelectorAll('.phone-box, .browser')].map(el => [el, el.getBoundingClientRect()])
+  const texts = []
   const walk = document.createTreeWalker(ad, NodeFilter.SHOW_TEXT)
   while (walk.nextNode()) {
     const node = walk.currentNode
@@ -297,11 +298,65 @@ const check = (ad, warn, { safe, W, H, scene }) => {
     // it is trimmed to about where the ink is.
     const into = ([pic, p]) => !pic.contains(el) && rects.some(r => Math.min(r.right, p.right) - Math.max(r.left, p.left) > 6 && Math.min(r.bottom - px * 0.12, p.bottom) - Math.max(r.top + px * 0.15, p.top) > 6)
     if (!el.closest('[data-over]') && pictures.some(into)) warn.over.push(say)
+    const letters = ink(node, cs)
+    if (!el.closest('[data-over]')) texts.push({ el, say, letters })
     if (px < 24 && !el.closest('[data-fine]')) warn.small.push(`${say} (${Math.round(px)} px)`)
-    if (rects.some(r => r.top < safe[0] || r.bottom > H - safe[1])) warn.zone.push(say)
+    // only 9:16 has bands; elsewhere words past the edge are off the canvas, reported above
+    if (safe[0] && letters.some(p => p.t < safe[0] || p.b > H - safe[1])) warn.zone.push(say)
     biggest = Math.max(biggest, px)
   }
+  // two lines of words in each other's way: letters of different texts that share more than a sliver of ink
+  texts.forEach((a, i) => {
+    for (const b of texts.slice(i + 1)) {
+      // the same words twice are an outline or a shadow; the lines of one heading are set tight on purpose
+      const block = 'h1, h2, h3, p, [data-t]'
+      if (a.say === b.say || (a.el.closest(block) && a.el.closest(block) === b.el.closest(block))) continue
+      const hit = a.letters.some(p => b.letters.some(q => Math.min(p.r, q.r) - Math.max(p.l, q.l) > 3 && Math.min(p.b, q.b) - Math.max(p.t, q.t) > 3))
+      if (hit) warn.touch.push(`${a.say}" runs into "${b.say.slice(scene.length)}`)
+    }
+    if (hidden(a, ad)) warn.cover.push(a.say)
+  })
   return biggest
+}
+// Where each letter of a text is drawn, by its font's own measures: a line's box is much taller than its letters.
+const ink = (node, cs) => {
+  const ctx = (window.inkCanvas ??= document.createElement('canvas').getContext('2d'))
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+  const range = document.createRange()
+  const letters = []
+  for (let i = 0; i < node.length; i++) {
+    if (!/[\p{L}\p{N}]/u.test(node.data[i])) continue
+    range.setStart(node, i)
+    range.setEnd(node, i + 1)
+    const r = range.getBoundingClientRect()
+    if (r.width < 1) continue
+    const m = ctx.measureText(cs.textTransform === 'uppercase' ? node.data[i].toUpperCase() : node.data[i])
+    const scale = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)
+    const base = r.top + m.fontBoundingBoxAscent * scale
+    letters.push({ l: r.left + r.width * 0.1, r: r.right - r.width * 0.1, t: base - m.actualBoundingBoxAscent * scale, b: base + m.actualBoundingBoxDescent * scale })
+  }
+  return letters
+}
+// Whether something solid is drawn over a text's letters. A line through a word (an old price) is thinner than the
+// two neighbouring points of five it takes to count.
+const hidden = ({ el, letters }, ad) => {
+  const solid = e => {
+    const cs = getComputedStyle(e)
+    for (let a = e; a && a !== ad; a = a.parentElement) if (+getComputedStyle(a).opacity < 0.5) return false
+    if (cs.mixBlendMode !== 'normal') return false
+    const clear = c => c === 'none' || c === 'transparent' || +(c.match(/^rgba\(.*,\s*([\d.]+)\)$/)?.[1] ?? 1) < 0.5
+    if (e.ownerSVGElement) return !(clear(cs.fill) && clear(cs.stroke)) && !(+cs.fillOpacity < 0.5)
+    return /^(img|video|canvas)$/i.test(e.tagName) || !clear(cs.backgroundColor)
+  }
+  const over = (x, y) => {
+    const stack = document.elementsFromPoint(x, y)
+    const at = stack.indexOf(el)
+    return at > 0 && stack.slice(0, at).some(e => !e.contains(el) && solid(e))
+  }
+  return letters.some(({ l, r, t, b }) => {
+    const points = [0.1, 0.3, 0.5, 0.7, 0.9].map(p => over((l + r) / 2, t + (b - t) * p))
+    return points.some((p, i) => p && points[i + 1])
+  })
 }
 
 // ---------- a scene ad ----------
@@ -334,19 +389,21 @@ export const pageHtml = (ad, sizeName, headline = ad.headline, extra = '') => {
 </div>${extra}</body></html>`
 }
 
-// The page is written to out/pages/ and opened from disk, so recordings and assets load as files.
+// The page is written to out/pages/ and opened from disk, so recordings and assets load as files. A still's page and
+// a video's differ, and two commands may run at once: each has its own file, put in place whole.
 // `words` is a language's words (wordsFor); `lang` tells an ad written as HTML to swap them in.
 export const openAd = async (page, ad, sizeName, words, extra, lang) => {
   const dir = out + 'pages/'
   mkdirSync(dir, { recursive: true })
-  const file = `${dir}${ad.id}-${sizeName}.html`
-  writeFileSync(file, pageHtml(ad, sizeName, words?.headline, extra))
+  const file = `${dir}${ad.id}-${sizeName}${lang ? `-${lang}` : ''}${extra ? '-video' : ''}.html`
+  writeFileSync(`${file}.${process.pid}`, pageHtml(ad, sizeName, words?.headline, extra))
+  renameSync(`${file}.${process.pid}`, file)
   await page.setViewportSize({ width: SIZES[sizeName].W, height: SIZES[sizeName].H })
   await page.goto(fileUrl(file), { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   if (isFree(ad)) {
-    // settle runs in the page and calls check, so both are sent there
-    await page.evaluate(`window.check = ${check}`)
+    // settle runs in the page and calls the others, so all are sent there
+    await page.evaluate(`Object.assign(window, { check: ${check}, ink: ${ink}, hidden: ${hidden} })`)
     return page.evaluate(settle, { words: lang ? words : null, safe: SIZES[sizeName].safe, W: SIZES[sizeName].W, H: SIZES[sizeName].H })
   }
   // A headline gets two lines. Longer ones (usually translations) step down in size until they fit.

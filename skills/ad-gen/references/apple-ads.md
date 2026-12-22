@@ -64,6 +64,9 @@ mkdir -p research/ads/<app_slug> && curl -sL "<src with /645x1398bb.jpg>" -o res
 }
 ```
 
+Then study them (study.md): `ad-gen refs` shows each set's first three screens large, at a glance and with its colours.
+Write each one's `teaches`, and the lessons and the look in `research/lessons.md`, before drawing.
+
 ## 3. One set per search
 
 Pick 3–6 searches the user's buyers type, one set each:

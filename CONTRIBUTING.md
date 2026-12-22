@@ -6,7 +6,7 @@ Tags, phone screens, motion beats and fixes are all welcome. Open an issue first
 
 ```
 skills/ad-gen/SKILL.md              the skill: what Claude reads first
-skills/ad-gen/references/           loaded on demand: playbook, research, remakes, specs, scenes, motion, launch,
+skills/ad-gen/references/           loaded on demand: playbook, research, study, remakes, specs, scenes, motion, launch,
                                     apple-ads (Apple Search Ads sets)
 skills/ad-gen/scripts/ad-gen.mjs    the CLI
 skills/ad-gen/scripts/lib/          page.mjs (the ad page and its tags), layouts.mjs (phone screens), parts.mjs (phone, hand),

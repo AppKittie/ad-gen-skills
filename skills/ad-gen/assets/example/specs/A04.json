@@ -1,77 +1,63 @@
 {
   "id": "A04",
-  "format": "A typed question over its answer",
+  "format": "A typed question and a fortune ball",
   "reference": "R04",
-  "headline": "Ask your AI about any app",
-  "idea": "appkittie plugs into an AI assistant: type a market question, get real numbers back.",
+  "headline": "Ask what the others make.",
+  "idea": "Founders ask whether their idea will earn money. A ball cannot say; what similar apps earn can.",
   "wave": 1,
-  "audience": "founders who already research with an AI assistant",
+  "audience": "founders with an idea",
   "facts": [
-    "F11 MyFitnessPal: est. $10.0M a month on the App Store (18 Dec 2026)",
-    "F01 Cal AI: est. $2.0M (18 Dec 2026)",
-    "F16 Noom: est. $620.0K (18 Dec 2026)",
-    "F21 the plan includes an MCP connection for AI assistants (appkittie.com/pricing)"
+    "F18 4.5M+ iOS and Android apps (appkittie.com/pricing, 18 Dec 2026)",
+    "F21 the plan includes revenue and download estimates; appkittie's MCP connection answers them inside an AI assistant (appkittie.com, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "Connect appkittie to your AI assistant and ask it about any app or market. It answers with estimated revenue, downloads, ads and more, straight from appkittie.",
-    "headline": "Ask your AI about any app",
-    "description": "Works over MCP",
+    "primary_text": "Nobody can tell you what your app will make. You can look up what the others make. Connect appkittie to your AI assistant and ask it about any of 4.5M+ apps.",
+    "headline": "Ask what the others make",
+    "description": "Revenue estimates in your AI",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a04"
   },
   "translations": {
     "de": {
-      "question": "Wie viel verdienen die<br>großen Kalorien-Apps?",
-      "label": "Geschätzter App-Store-Umsatz pro Monat",
-      "app1": "MyFitnessPal",
-      "rev1": "$10.0M",
-      "app2": "Cal AI",
-      "rev2": "$2.0M",
-      "app3": "Noom",
-      "rev3": "$620.0K",
-      "source": "appkittie, 18. Dez. 2026",
-      "headline": "Frag <em>deine KI</em><br>nach jeder App"
+      "ask": "Verdient meine App Geld?",
+      "die": "Frag<br>später<br>nochmal",
+      "headline": "Frag, was die<br>anderen verdienen.",
+      "sub": "Verbinde appkittie mit deiner KI. Sie schlägt 4.5M+ Apps nach."
     },
     "es": {
-      "question": "¿Cuánto ganan las grandes<br>apps de calorías?",
-      "label": "Ingresos estimados al mes en el App Store",
-      "app1": "MyFitnessPal",
-      "rev1": "$10.0M",
-      "app2": "Cal AI",
-      "rev2": "$2.0M",
-      "app3": "Noom",
-      "rev3": "$620.0K",
-      "source": "appkittie, 18 dic 2026",
-      "headline": "Pregunta a <em>tu IA</em><br>por cualquier app"
+      "ask": "¿Ganará dinero mi app?",
+      "die": "Vuelve a<br>preguntar<br>luego",
+      "headline": "Pregunta cuánto<br>ganan las demás.",
+      "sub": "Conecta appkittie a tu IA y podrá consultar 4.5M+ apps."
     }
   },
   "video": {
     "beats": [
       {
-        "do": "type",
+        "do": "show",
         "scope": "page",
-        "sel": ".bubble p",
-        "at": -0.6,
-        "cps": 20,
-        "sound": "key"
+        "sel": ".die",
+        "at": 2.15,
+        "dur": 0.01,
+        "sound": "pop"
       },
       {
         "do": "show",
         "scope": "page",
-        "sel": ".card",
+        "sel": "h1",
         "fx": "rise",
-        "gap": 0.2,
-        "sound": false
+        "at": 2.75,
+        "sound": "pop"
       },
       {
-        "do": "arrive",
+        "do": "show",
         "scope": "page",
-        "sel": ".bubble, .card [data-in], h1, .name",
+        "sel": ".foot span",
         "fx": "rise",
-        "gap": 0.1,
-        "stagger": 0.35
+        "at": 3.2,
+        "sound": false
       }
     ],
-    "hold": 3
+    "hold": 3.8
   }
 }

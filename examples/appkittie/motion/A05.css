@@ -1,0 +1,3 @@
+/* The box is set down and the label fills in line by line. */
+.box { animation: down .7s -.1s cubic-bezier(.25, 1.2, .4, 1) both }
+@keyframes down { from { transform: translateY(520px) rotate(5deg) } }

@@ -1,74 +1,44 @@
 <style>
-  /* S2: three App Store screenshots for the search "jump cut", built like TV Remote's set (377 days). */
-  .ad { font-family: 'SF Pro Display', system-ui, sans-serif; color: #0e1a2b; line-height: normal; font-size: 32px }
-
-  
-  /* ---------- an iPhone screen, at any size: --sw is the screen's width, --pt one iOS point ---------- */
-  .full { position: absolute; inset: 0; --sw: 1290px; --pt: calc(1290px / 393) }
+  /* S2: three App Store screenshots for the search "jump cut", built like TV Remote's set (377 days): a big Title Case
+     headline over a grid of tiles. Each tile draws its mistake as sound, and what CutAI takes out is red. */
+  @font-face { font-family: Figtree; src: url(assets/fonts/Figtree.woff2) format('woff2'); font-weight: 300 900 }
+  .ad { font-family: Figtree, system-ui, sans-serif; color: #071a33; line-height: normal; font-size: 32px }
+  h2 { position: absolute; z-index: 6; left: 84px; right: 84px; margin: 0; font-weight: 900; line-height: .95; letter-spacing: -.035em; word-spacing: .06em }
+  .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  section { background: #2c9ef2 }
+  h2 { top: 140px; font-size: 176px; color: #fff }
+  .grid { position: absolute; left: 60px; right: 60px; top: 742px; bottom: 60px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 30px }
+  .tile { position: relative; padding: 0 44px 38px; border-radius: 72px; display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 96px; line-height: 1; font-weight: 900; letter-spacing: -.035em }
+  .wave { display: block; width: 100%; height: auto; margin-top: 132px; fill: currentColor }
+  .wave .x { fill: #ff3b30 }
+  .tile .time { margin-top: 92px; font-size: 128px; opacity: .55; text-decoration: line-through; text-decoration-thickness: 12px }
+  .tile .now { font-size: 212px; letter-spacing: -.05em; line-height: .9 }
+  .scale { position: absolute; z-index: 6; left: 60px; right: 60px; bottom: 60px; padding: 58px 60px 64px; border-radius: 80px; background: #fff;
+    box-shadow: 0 50px 100px -30px rgba(3, 14, 34, .5) }
+  .scale p { margin: 0; display: flex; align-items: baseline; justify-content: space-between; font-size: 60px; font-weight: 700 }
+  .scale b { font-size: 132px; line-height: 1; font-weight: 900; letter-spacing: -.04em }
+  .scale i { display: block; height: 84px; margin: 22px 0 46px; border-radius: 24px; background: #ff3b30 }
+  .scale i.short { width: 12.5%; margin-bottom: 0; background: #2c9ef2 }
+  /* an iPhone at any size: --w is its width, --pt one iOS point on its screen */
   .ph { position: absolute; width: var(--w); height: calc(var(--w) * 874 / 415); padding: calc(var(--w) * .027);
-    border-radius: calc(var(--w) * .165); background: #15171c; --sw: calc(var(--w) * .946); --pt: calc(var(--sw) / 393);
-    box-shadow: inset 0 0 0 calc(var(--w) * .007) #4a4e57, 0 68px 140px -44px rgba(6, 22, 48, .55), 0 16px 40px rgba(6, 22, 48, .14) }
+    border-radius: calc(var(--w) * .165); background: #0b0d12; --pt: calc(var(--w) * .946 / 393);
+    box-shadow: inset 0 0 0 calc(var(--w) * .006) #4a4e57, 0 60px 120px -50px rgba(3, 14, 34, .6) }
   .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pt) * 55); background: var(--bg, #fff) }
-  .full .scr, .full.scr { border-radius: 0 }
   .scr > img { width: 100% }
-  .isl { position: absolute; z-index: 5; top: calc(var(--pt) * 11); left: 50%; width: calc(var(--pt) * 124); height: calc(var(--pt) * 36);
-    transform: translateX(-50%); border-radius: 1998px; background: #000 }
-  .ph .isl { top: calc(var(--w) * .027 + var(--pt) * 11) }
+  .isl { position: absolute; z-index: 5; top: calc(var(--w) * .027 + var(--pt) * 11); left: 50%; width: calc(var(--pt) * 124); height: calc(var(--pt) * 36);
+    transform: translateX(-50%); border-radius: 999px; background: #000 }
   .sb { position: absolute; z-index: 4; top: calc(var(--pt) * 18); left: calc(var(--pt) * 46); right: calc(var(--pt) * 26); display: flex;
     align-items: center; justify-content: space-between; font: 600 calc(var(--pt) * 17) / 1 'SF Pro Text', system-ui; color: #fff }
   .sb svg { width: calc(var(--pt) * 70); height: calc(var(--pt) * 13) }
-  .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-
   /* CutAI's recording screen, as its own App Store screenshot shows it: the take full screen, the timer, the stop button */
-  .rec .timer { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(var(--pt) * 104); text-align: center;
-    font: 600 calc(var(--pt) * 14) / 1 'SF Pro Text', system-ui; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .4) }
-  .rec .stop { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--pt) * 26); width: calc(var(--pt) * 70); height: calc(var(--pt) * 70);
+  .timer { position: absolute; z-index: 7; left: 0; right: 0; bottom: calc(var(--pt) * 104); text-align: center;
+    font: 600 calc(var(--pt) * 15) / 1 'SF Pro Text', system-ui; color: #fff }
+  .stop { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--pt) * 26); width: calc(var(--pt) * 70); height: calc(var(--pt) * 70);
     transform: translateX(-50%); border-radius: 50%; border: calc(var(--pt) * 4) solid #fff; display: grid; place-items: center }
-  .rec .stop::after { content: ''; width: calc(var(--pt) * 26); height: calc(var(--pt) * 26); border-radius: calc(var(--pt) * 6); background: #ff3b30 }
-
-  /* CutAI's notifications, words as in its own screenshot */
-  .note { position: absolute; display: flex; align-items: center; gap: 32px; padding: 36px 44px; border-radius: 52px; background: #fff;
-    box-shadow: 0 28px 68px rgba(14, 26, 43, .16), 0 0 0 2px rgba(14, 26, 43, .05) }
-  .note .ic { width: 116px; height: 116px; border-radius: 28px; flex: none }
-  .note .tick { width: 104px; height: 104px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #2c9ef2 }
-  .note .tick svg { width: 52px }
-  .note .t { flex: 1; font-size: 42px; font-weight: 700; letter-spacing: -.01em }
-  .note .t small { display: block; margin-top: 8px; font-size: 36px; font-weight: 500; color: #51627a }
-  .note .t .now { float: right; font-size: 32px; font-weight: 500; color: #8a97a8 }
-
-  /* a banner inside a phone screen, in iOS points */
-  .toast { position: absolute; z-index: 4; left: calc(var(--pt) * 12); right: calc(var(--pt) * 12); display: flex; align-items: center; gap: calc(var(--pt) * 10);
-    padding: calc(var(--pt) * 12) calc(var(--pt) * 13); border-radius: calc(var(--pt) * 18); background: #fff; box-shadow: 0 calc(var(--pt) * 6) calc(var(--pt) * 18) rgba(14, 26, 43, .14) }
-  .toast .tick { width: calc(var(--pt) * 30); height: calc(var(--pt) * 30); flex: none; border-radius: 50%; background: #2c9ef2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 60% no-repeat }
-  .toast .ic { width: calc(var(--pt) * 30); height: calc(var(--pt) * 30); flex: none; border-radius: calc(var(--pt) * 7) }
-  .toast .t { font-size: calc(var(--pt) * 12.5); font-weight: 700; line-height: 1.2 }
-  .toast .t small { display: block; margin-top: calc(var(--pt) * 2); font-size: calc(var(--pt) * 11); font-weight: 500; color: #51627a }
-  /* CutAI's before-and-after times, as on its own before-and-after picture */
-  .times { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--pt) * 40); transform: translateX(-50%); white-space: nowrap; padding: calc(var(--pt) * 8) calc(var(--pt) * 18);
-    border-radius: 1998px; background: #fff; font: 700 calc(var(--pt) * 22) / 1 'SF Pro Display', system-ui; color: #2c9ef2 }
-  .times s { color: #8a97a8; text-decoration-thickness: 4px }
-  .times b { color: #0e1a2b }
-
-  /* the proof: rating between two laurel branches */
-  .proof { display: flex; align-items: center; gap: 20px; color: #fff }
-  .proof .lau { width: 116px; height: 240px; fill: currentColor }
-  .proof .lau.r { transform: scaleX(-1) }
-  .proof .in { text-align: center; line-height: 1 }
-  .proof b { display: block; font-size: 120px; font-weight: 800; letter-spacing: -.03em }
-  .proof .stars { display: block; margin: 16px 0 12px; font-size: 44px; letter-spacing: 8px; color: #ffc93c }
-  .proof small { display: block; font-size: 42px; font-weight: 600; opacity: .9 }
-  /* ---------- S2 after TV Remote: a big left-aligned Title Case headline over a grid of tiles, then phones ---------- */
-  .s2 { background: linear-gradient(170deg, #36a6f5, #1677d2 70%, #115fb0) }
-  .s2 h2 { position: absolute; left: 88px; right: 60px; top: 132px; font-size: 160px; line-height: .98; font-weight: 800; letter-spacing: -.035em; color: #fff }
-  .s2 h2.c { left: 40px; right: 40px; text-align: center; font-size: 132px }
-  .s2 .grid { position: absolute; left: 72px; right: 72px; top: 940px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px }
-  .s2 .tile { height: 524px; border-radius: 60px; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 52px 56px;
-    font-size: 100px; font-weight: 800; letter-spacing: -.03em; line-height: 1; box-shadow: 0 20px 48px rgba(6, 30, 70, .22) }
-  .s2 .tile svg { width: 80px; height: 80px }
-  .s2 .tile s { text-decoration-thickness: 10px; opacity: .55 }
+  .stop::after { content: ''; width: calc(var(--pt) * 26); height: calc(var(--pt) * 26); border-radius: calc(var(--pt) * 6); background: #ff3b30 }
 </style>
-<svg width="0" height="0" style="position:absolute">
-  <defs>
+<svg width="0" height="0" style="position:absolute"><defs>
     <symbol id="sb" viewBox="0 0 78 14" fill="currentColor">
       <rect x="0" y="9" width="3.2" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7" rx="1"/>
       <rect x="10" y="4" width="3.2" height="9.5" rx="1"/><rect x="15" y="1.5" width="3.2" height="12" rx="1"/>
@@ -76,42 +46,32 @@
       <rect x="49.5" y="1" width="24" height="12.5" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/>
       <rect x="51.5" y="3" width="20" height="8.5" rx="2"/><path d="M75 5v4.5c.9-.3 1.5-1.2 1.5-2.25S75.9 5.3 75 5Z" fill-opacity=".45"/>
     </symbol>
-    <symbol id="laurel" viewBox="0 0 60 124" fill="currentColor"><path d="M72.03 109.64 A50 50 0 0 1 60.39 10.32" fill="none" stroke="currentColor" stroke-width="2.6"/><ellipse cx="64.34" cy="116.98" rx="4.6" ry="10.5" transform="rotate(63.67 64.34 116.98)"/><ellipse cx="40.23" cy="110.84" rx="4.37" ry="9.97" transform="rotate(88.88 40.23 110.84)"/><ellipse cx="46.1" cy="99.24" rx="3.8" ry="8.55" transform="rotate(146.88 46.1 99.24)"/><ellipse cx="21.03" cy="95.02" rx="4.14" ry="9.45" transform="rotate(114.09 21.03 95.02)"/><ellipse cx="31.28" cy="87.03" rx="3.6" ry="8.1" transform="rotate(172.09 31.28 87.03)"/><ellipse cx="10.39" cy="72.53" rx="3.91" ry="8.92" transform="rotate(139.3 10.39 72.53)"/><ellipse cx="23.08" cy="69.67" rx="3.4" ry="7.65" transform="rotate(197.3 23.08 69.67)"/><ellipse cx="10.35" cy="47.65" rx="3.68" ry="8.4" transform="rotate(164.51 10.35 47.65)"/><ellipse cx="23.05" cy="50.47" rx="3.2" ry="7.2" transform="rotate(222.51 23.05 50.47)"/><ellipse cx="20.91" cy="25.12" rx="3.45" ry="7.88" transform="rotate(189.72 20.91 25.12)"/><ellipse cx="31.2" cy="33.08" rx="3" ry="6.75" transform="rotate(247.72 31.2 33.08)"/><ellipse cx="40.06" cy="9.24" rx="3.22" ry="7.35" transform="rotate(214.93 40.06 9.24)"/><ellipse cx="45.98" cy="20.82" rx="2.8" ry="6.3" transform="rotate(272.93 45.98 20.82)"/></symbol>
-    <symbol id="cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>
-    </symbol>
-  </defs>
-</svg>
-<section data-shot class="s2">
+  </defs></svg>
+<section data-shot>
   <h2>Cuts What<br>You Don’t<br>Want To Post</h2>
   <div class="grid">
-    <div class="tile" style="background: #0e1a2b; color: #fff"><svg style="color: #5fb8ff"><use href="#cut"/></svg>Pauses</div>
-    <div class="tile" style="background: #fff; color: #0e1a2b"><svg style="color: #1980cd"><use href="#cut"/></svg>Retakes</div>
-    <div class="tile" style="background: #d6ecff; color: #0d4a8f"><svg style="color: #1980cd"><use href="#cut"/></svg>Rambling</div>
-    <div class="tile" style="background: #0b4f9c; color: #fff"><svg style="color: #9fd3ff"><use href="#cut"/></svg>Dead air</div>
-    <div class="tile" style="background: #05080d; color: #fff"><svg style="color: #5fb8ff"><use href="#cut"/></svg>Mess-ups</div>
-    <div class="tile" style="background: #fff; color: #1980cd"><svg style="color: #1980cd"><use href="#cut"/></svg><span><s>4:00</s><br>0:30</span></div>
+    <div class="tile" style="background: #fff; color: #071a33"><svg class="wave" viewBox="0 0 411 160"><rect x="0" y="51.8" width="12" height="56.4" rx="6"/><rect x="21" y="27.9" width="12" height="104.2" rx="6"/><rect x="42" y="39.9" width="12" height="80.1" rx="6"/><rect x="63" y="29.3" width="12" height="101.3" rx="6"/><rect x="84" y="43.1" width="12" height="73.8" rx="6"/><rect x="105" y="53.0" width="12" height="54.1" rx="6"/><rect x="126" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="147" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="168" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="189" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="210" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="231" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="252" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="273" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="294" y="53.2" width="12" height="53.6" rx="6"/><rect x="315" y="31.3" width="12" height="97.5" rx="6"/><rect x="336" y="24.9" width="12" height="110.1" rx="6"/><rect x="357" y="40.6" width="12" height="78.9" rx="6"/><rect x="378" y="44.0" width="12" height="71.9" rx="6"/><rect x="399" y="58.8" width="12" height="42.3" rx="6"/></svg>Pauses</div>
+    <div class="tile" style="background: #ffd23f; color: #071a33"><svg class="wave" viewBox="0 0 411 160"><rect x="0" y="53.2" width="12" height="53.5" rx="6" class="x"/><rect x="21" y="44.2" width="12" height="71.6" rx="6" class="x"/><rect x="42" y="13.6" width="12" height="132.7" rx="6" class="x"/><rect x="63" y="31.4" width="12" height="97.2" rx="6" class="x"/><rect x="84" y="32.6" width="12" height="94.8" rx="6" class="x"/><rect x="105" y="57.8" width="12" height="44.4" rx="6" class="x"/><rect x="126" y="55.2" width="12" height="49.7" rx="6" class="x"/><rect x="147" y="46.9" width="12" height="66.2" rx="6" class="x"/><rect x="168" y="17.2" width="12" height="125.5" rx="6" class="x"/><rect x="189" y="30.2" width="12" height="99.7" rx="6" class="x"/><rect x="210" y="23.2" width="12" height="113.6" rx="6" class="x"/><rect x="231" y="44.9" width="12" height="70.2" rx="6" class="x"/><rect x="252" y="55.6" width="12" height="48.7" rx="6" class="x"/><rect x="273" y="55.2" width="12" height="49.7" rx="6"/><rect x="294" y="46.9" width="12" height="66.2" rx="6"/><rect x="315" y="17.2" width="12" height="125.5" rx="6"/><rect x="336" y="30.2" width="12" height="99.7" rx="6"/><rect x="357" y="23.2" width="12" height="113.6" rx="6"/><rect x="378" y="44.9" width="12" height="70.2" rx="6"/><rect x="399" y="55.6" width="12" height="48.7" rx="6"/></svg>Retakes</div>
+    <div class="tile" style="background: #bfe4ff; color: #071a33"><svg class="wave" viewBox="0 0 411 160"><rect x="0" y="48.8" width="12" height="62.3" rx="6"/><rect x="21" y="22.3" width="12" height="115.5" rx="6"/><rect x="42" y="39.0" width="12" height="82.1" rx="6"/><rect x="63" y="35.4" width="12" height="89.1" rx="6"/><rect x="84" y="56.6" width="12" height="46.9" rx="6"/><rect x="105" y="63.2" width="12" height="33.7" rx="6" class="x"/><rect x="126" y="54.5" width="12" height="51.0" rx="6" class="x"/><rect x="147" y="46.0" width="12" height="68.0" rx="6" class="x"/><rect x="168" y="41.6" width="12" height="76.8" rx="6" class="x"/><rect x="189" y="34.8" width="12" height="90.5" rx="6" class="x"/><rect x="210" y="25.8" width="12" height="108.4" rx="6" class="x"/><rect x="231" y="15.6" width="12" height="128.8" rx="6" class="x"/><rect x="252" y="19.8" width="12" height="120.4" rx="6" class="x"/><rect x="273" y="40.1" width="12" height="79.9" rx="6" class="x"/><rect x="294" y="42.3" width="12" height="75.5" rx="6" class="x"/><rect x="315" y="37.3" width="12" height="85.4" rx="6" class="x"/><rect x="336" y="35.1" width="12" height="89.8" rx="6" class="x"/><rect x="357" y="44.5" width="12" height="71.0" rx="6" class="x"/><rect x="378" y="54.0" width="12" height="52.1" rx="6" class="x"/><rect x="399" y="61.0" width="12" height="38.1" rx="6" class="x"/></svg>Rambling</div>
+    <div class="tile" style="background: #0f3b73; color: #fff"><svg class="wave" viewBox="0 0 411 160"><rect x="0" y="38.1" width="12" height="83.8" rx="6"/><rect x="21" y="37.7" width="12" height="84.7" rx="6"/><rect x="42" y="46.9" width="12" height="66.2" rx="6"/><rect x="63" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="84" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="105" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="126" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="147" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="168" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="189" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="210" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="231" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="252" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="273" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="294" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="315" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="336" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="357" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="378" y="75.0" width="12" height="10.0" rx="6" class="x"/><rect x="399" y="75.0" width="12" height="10.0" rx="6" class="x"/></svg>Dead Air</div>
+    <div class="tile" style="background: #fff; color: #071a33"><svg class="wave" viewBox="0 0 411 160"><rect x="0" y="55.5" width="12" height="49.0" rx="6"/><rect x="21" y="46.2" width="12" height="67.6" rx="6"/><rect x="42" y="35.3" width="12" height="89.3" rx="6"/><rect x="63" y="32.5" width="12" height="95.0" rx="6"/><rect x="84" y="12.3" width="12" height="135.4" rx="6"/><rect x="105" y="31.0" width="12" height="97.9" rx="6"/><rect x="126" y="42.2" width="12" height="75.5" rx="6"/><rect x="147" y="60.9" width="12" height="38.1" rx="6"/><rect x="168" y="45.9" width="12" height="68.3" rx="6" class="x"/><rect x="189" y="34.2" width="12" height="91.5" rx="6" class="x"/><rect x="210" y="35.7" width="12" height="88.6" rx="6" class="x"/><rect x="231" y="45.7" width="12" height="68.5" rx="6" class="x"/><rect x="252" y="59.6" width="12" height="40.8" rx="6"/><rect x="273" y="43.4" width="12" height="73.2" rx="6"/><rect x="294" y="23.7" width="12" height="112.5" rx="6"/><rect x="315" y="13.7" width="12" height="132.6" rx="6"/><rect x="336" y="16.3" width="12" height="127.4" rx="6"/><rect x="357" y="41.2" width="12" height="77.6" rx="6"/><rect x="378" y="38.0" width="12" height="84.1" rx="6"/><rect x="399" y="56.0" width="12" height="48.0" rx="6"/></svg>Mess-Ups</div>
+    <div class="tile" style="background: #071a33; color: #fff"><span class="time">4:00</span><span class="now">0:30</span></div>
   </div>
 </section>
-<section data-shot class="s2">
-  <h2 class="c">Keep Rolling When<br>You Stumble</h2>
-  <div class="ph rec" style="--w: 1000px; left: 144px; top: 600px">
-    <div class="scr" data-fine data-over style="--bg: #222">
-      <img class="cover" src="assets/creator.jpg" alt="" style="object-position: 50% 0">
-      <div class="sb"><span>12:05</span><svg><use href="#sb"/></svg></div>
-      <span class="timer">0:07</span><span class="stop"></span>
-    </div>
-    <i class="isl"></i>
+<section data-shot>
+  <h2>Keep Rolling<br>When You<br>Stumble</h2>
+  <div class="ph" style="--w: 1130px; left: 80px; top: 742px">
+    <div class="scr" data-fine data-over style="--bg: #222"><img class="cover" src="assets/creator.jpg" alt="" style="object-position: 50% 0"><div class="sb"><span>12:05</span><svg><use href="#sb"/></svg></div></div><i class="isl"></i>
   </div>
+  <div style="position: absolute; inset: 0; z-index: 7; --pt: 2.72px"><span class="timer">0:07</span><span class="stop"></span></div>
 </section>
-<section data-shot class="s2">
-  <h2 class="c">Turn A 4:00 Take<br>Into 0:30</h2>
-  <div class="ph" style="--w: 1000px; left: 144px; top: 600px">
-    <div class="scr" data-fine data-over style="--bg: #ccc">
-      <img class="cover" src="assets/cut.jpg" alt="" style="object-position: 50% 0">
-      <div class="sb"><span>12:05</span><svg><use href="#sb"/></svg></div>
-      <span class="times"><s>4:00</s> → <b>0:30</b></span>
-    </div>
-    <i class="isl"></i>
+<section data-shot>
+  <h2>Turn A<br>4:00 Take<br>Into 0:30</h2>
+  <div class="ph" style="--w: 1130px; left: 80px; top: 742px">
+    <div class="scr" data-fine data-over style="--bg: #ccc"><img class="cover" src="assets/cut.jpg" alt="" style="object-position: 50% 0; height: 74%"><div class="sb"><span>12:05</span><svg><use href="#sb"/></svg></div></div><i class="isl"></i>
+  </div>
+  <div class="scale">
+    <p><b>4:00</b>the take</p><i></i>
+    <p><b>0:30</b>after CutAI</p><i class="short"></i>
   </div>
 </section>

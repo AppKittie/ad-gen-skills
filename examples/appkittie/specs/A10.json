@@ -1,9 +1,9 @@
 {
   "id": "A10",
-  "format": "A customer's words on one colour",
+  "format": "A customer’s words on a cinema sign",
   "reference": "R10",
   "headline": "“Insane database of millions of apps, winning ads and viral content”",
-  "idea": "A founder who uses it says what it is, in his own words from appkittie.com.",
+  "idea": "A founder who uses it says what it is, in their own words from appkittie.com, set where reviews go.",
   "wave": 2,
   "audience": "app founders",
   "facts": [
@@ -18,12 +18,35 @@
   },
   "translations": {
     "de": {
-      "headline": "„Wahnsinns-Datenbank mit<br>Millionen Apps,<br>erfolgreichen<br>Anzeigen und<br>viralen Inhalten“",
-      "role": "Gründer von Prayer Lock"
+      "headline": "<span style=\"font-size: 80px; line-height: 0\">„<i>Wahnsinns</i>-Datenbank<br>mit Millionen Apps,<br>erfolgreichen Ads<br>und viralen Inhalten“</span>",
+      "role": "Mau Baron, Prayer Lock"
     },
     "es": {
-      "headline": "“Increíble base<br>de datos con<br>millones de apps,<br>anuncios<br>ganadores y<br>contenido viral”",
-      "role": "Fundador de Prayer Lock"
+      "headline": "<span style=\"font-size: 76px; line-height: 0\">“<i>Increíble</i> base de datos<br>con millones de apps,<br>anuncios ganadores<br>y contenido viral”</span>",
+      "role": "Mau Baron, Prayer Lock"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "type",
+        "scope": "page",
+        "sel": "h1",
+        "at": 0.1,
+        "unit": "word",
+        "wps": 4.5,
+        "caret": false,
+        "sound": "tick"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".by",
+        "fx": "rise",
+        "at": 3.0,
+        "sound": "pop"
+      }
+    ],
+    "hold": 3.8
   }
 }

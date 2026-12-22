@@ -1,42 +1,43 @@
+<link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #f8f8f8; color: #06110d }
-  .col { height: 100%; display: flex; flex-direction: column; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  h1 { font-size: 100px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
-  .sub { margin-top: 16px; font-size: 38px; line-height: 1.25; font-weight: 500; color: #4b5a54 }
-  .sub b { font-weight: 700; color: #06110d }
-  .route { position: relative; flex: 1; margin-top: 24px }
-  .route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
-  .route path { fill: none; stroke: #069461; stroke-width: 16; stroke-linecap: round; vector-effect: non-scaling-stroke }
-  .stop { position: absolute; left: var(--x); top: calc(var(--y) - 50px); height: 100px; display: flex; align-items: center; gap: 44px }
-  .stop::before { content: ''; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 8px solid #069461; background: #fff }
-  .k { font-size: 32px; line-height: 1.2; font-weight: 600; color: #4b5a54 }
-  .v { margin-top: 4px; font-size: 32px; line-height: 1; font-weight: 500; white-space: nowrap }
-  .v b { margin-right: 4px; font-size: 56px; font-weight: 800; letter-spacing: -0.035em }
-  .v b ~ b { margin-left: 4px }
-  .note { position: absolute; left: 0; top: calc(var(--y) - 50px); width: 252px; height: 100px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 30px; line-height: 1.2; font-weight: 600; color: #069461 }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 32px }
-  .go { position: relative; z-index: 1; min-width: 0; height: 100px; display: flex; align-items: center; padding: 0 48px; border-radius: 999px; background: #069461; color: #fff; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em }
-  .go span { display: block }
-  .name { flex: none; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
-  [data-size=story] .col { padding-top: calc(20px + var(--safe-top)); padding-bottom: calc(20px + var(--safe-bottom)) }
+  .ad { background: var(--coral) }
+  h1 { font-size: 116px }
+  /* the back of a cereal box; the label is printed on it */
+  .box { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform: rotate(-3deg); transform-origin: 50% 70% }
+  .label { position: absolute; left: 190px; top: 398px; width: 652px; box-sizing: border-box; padding: 14px 26px 18px; background: var(--white); border: 7px solid var(--ink) }
+  .label h2 { margin: 0; font-size: 128px; line-height: .96; font-weight: 900; font-stretch: 84%; letter-spacing: -.035em; white-space: nowrap }
+  .serving { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 10px; padding-top: 8px; border-top: 3px solid var(--ink); font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -.02em }
+  .serving span { font-weight: 550; font-size: 30px }
+  .label p { display: flex; justify-content: space-between; align-items: center; margin: 0; height: 66px; border-top: 3px solid var(--ink); font-size: 36px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap }
+  .label p b { font-size: 50px; font-weight: 900; font-stretch: 90%; letter-spacing: -.03em }
+  .label p:nth-of-type(1) { height: 112px; border-top-width: 20px; font-size: 40px; font-weight: 850 }
+  .label p:nth-of-type(1) b { font-size: 94px }
+  .label p:last-of-type { border-bottom: 12px solid var(--ink) }
+  .name { position: absolute; left: 192px; top: 1210px; display: flex; align-items: center; gap: 20px; font-size: 38px; line-height: 1.08; letter-spacing: -.02em }
+  .name .mark { box-shadow: 0 0 0 5px var(--white) }
+  .src { margin-top: 10px; font-size: 24px; line-height: 1.1; font-weight: 550; font-stretch: 88%; letter-spacing: -.02em; white-space: nowrap }
 </style>
-<div class="col">
-  <h1 data-in data-t="headline" data-fit="2">One app.<br>Seven answers.</h1>
-  <p class="sub" data-in data-t="sub">What appkittie shows for <b>Cal AI</b></p>
-  <div class="route">
-    <svg viewBox="0 0 952 840" preserveAspectRatio="none" aria-hidden="true"><path d="M336 48C336 131.1 186 83.6 186 166.7S336 202.3 336 285.3S186 320.9 186 404S336 439.6 336 522.7S186 558.3 186 641.3S336 676.9 336 760S186 795.6 186 878.7"/></svg>
-    <p class="note" data-in style="--y:5.714%"><span data-t="note1">On the App Store,<br>18 Dec 2026</span></p>
-    <div class="stop" data-in style="--x:318px;--y:5.714%"><div><p class="k" data-t="k1">Revenue</p><p class="v" data-t="v1"><b>$2.0M</b> a month (est.)</p></div></div>
-    <div class="stop" data-in style="--x:168px;--y:19.841%"><div><p class="k" data-t="k2">Downloads</p><p class="v" data-t="v2"><b>310.0K</b> a month (est.)</p></div></div>
-    <div class="stop" data-in style="--x:318px;--y:33.968%"><div><p class="k" data-t="k3">Rating</p><p class="v" data-t="v3"><b>4.8</b> from 379.8K ratings</p></div></div>
-    <div class="stop" data-in style="--x:168px;--y:48.095%"><div><p class="k" data-t="k4">Chart rank</p><p class="v" data-t="v4"><b>#10</b> in US Health &amp; Fitness, top grossing</p></div></div>
-    <div class="stop" data-in style="--x:318px;--y:62.222%"><div><p class="k" data-t="k5">Meta ads</p><p class="v" data-t="v5"><b>974</b> tracked</p></div></div>
-    <p class="note" data-in style="--y:62.222%"><span data-t="note2">All on<br>one page</span></p>
-    <div class="stop" data-in style="--x:168px;--y:76.349%"><div><p class="k" data-t="k6">Creator videos</p><p class="v" data-t="v6"><b>112</b> tracked</p></div></div>
-    <div class="stop" data-in style="--x:318px;--y:90.476%"><div><p class="k" data-t="k7">Yearly plans</p><p class="v" data-t="v7"><b>$19.99</b> and <b>$29.99</b></p></div></div>
+<div class="all">
+  <div class="box">
+    <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+      <path d="M892 352L984 300V2200H892Z" fill="#c9820f"/>
+      <path d="M140 352L232 300H984L892 352Z" fill="#ffe08a"/><path d="M186 326H938" stroke="#eea41f" stroke-width="5"/>
+      <rect x="140" y="352" width="752" height="1900" fill="#ffc93c"/><path d="M140 352H892V366H140Z" fill="#eea41f"/>
+      <g transform="translate(700 1218)"><rect x="-12" y="-10" width="154" height="104" fill="#fffdf6"/><rect x="0" width="3" height="84" fill="#0b2e24"/><rect x="8" width="3" height="84" fill="#0b2e24"/><rect x="19" width="8" height="84" fill="#0b2e24"/><rect x="32" width="3" height="84" fill="#0b2e24"/><rect x="39" width="3" height="84" fill="#0b2e24"/><rect x="46" width="8" height="84" fill="#0b2e24"/><rect x="62" width="5" height="84" fill="#0b2e24"/><rect x="71" width="3" height="84" fill="#0b2e24"/><rect x="82" width="5" height="84" fill="#0b2e24"/><rect x="92" width="3" height="84" fill="#0b2e24"/><rect x="99" width="5" height="84" fill="#0b2e24"/><rect x="108" width="3" height="84" fill="#0b2e24"/><rect x="119" width="5" height="84" fill="#0b2e24"/></g>
+    </svg>
+    <div class="label">
+      <h2 data-t="facts">App Facts</h2>
+      <div class="serving">Cal AI <span data-t="serving">Serving size: 1 month</span></div>
+      <p><span data-t="r1">Revenue, est.</span><b>$2.0M</b></p>
+      <p><span data-t="r2">Downloads, est.</span><b>310K</b></p>
+      <p><span data-t="r3">Rating</span><b>4.8</b></p>
+      <p><span data-t="r4">Meta ads</span><b>974</b></p>
+      <p><span data-t="r5">Creator videos</span><b>112</b></p>
+      <p><span data-t="r6">US grossing rank</span><b>#10</b></p>
+      <p><span data-t="r7">Yearly plan, from</span><b>$19.99</b></p>
+      <div class="src" data-t="src">App Store; rank in Health &amp; Fitness. appkittie, 18 Dec 2026</div>
+    </div>
+    <div class="name"><ad-mark w="92"></ad-mark><span data-t="sub">appkittie has one<br>for 4.5M+ apps</span></div>
   </div>
-  <div class="foot">
-    <div class="go" data-in><span data-t="cta" data-fit="1">Now look up your rival</span></div>
-    <div class="name" data-in><ad-mark w="52"> appkittie</div>
-  </div>
+  <h1 data-in data-fit="2" data-t="headline">Read the label<br>before you build.</h1>
 </div>

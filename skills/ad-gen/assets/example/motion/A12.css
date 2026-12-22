@@ -1,0 +1,5 @@
+/* The lid rolls back and the tin is full. */
+.sheet { animation: roll 1.5s .5s cubic-bezier(.5, 0, .25, 1) both }
+@keyframes roll { from { transform: scaleY(1) } }
+.lid { animation: lid 1.5s .5s cubic-bezier(.5, 0, .25, 1) both }
+@keyframes lid { 0% { opacity: 0; transform: translateY(600px) } 12% { opacity: 1 } }

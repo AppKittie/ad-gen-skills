@@ -1,24 +1,27 @@
+<link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #f8f8f8; color: #06110d }
-  .col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  .name { display: flex; align-items: center; gap: 16px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em }
-  .plan, h1 { font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; word-spacing: .05em }
-  .plan { margin-top: 44px }
-  h1 b { display: block; margin: 28px 0 36px -20px; font-size: 420px; line-height: .8; font-weight: 900; letter-spacing: -0.055em }
-  .save { margin-top: 34px; max-width: 430px; font-size: 56px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em; word-spacing: .05em; color: #069461 }
-  .terms { margin-top: auto; max-width: 430px; font-size: 38px; line-height: 1.25; font-weight: 500; color: #4b5a54 }
-  .go { margin-top: 28px; padding: 22px 44px; border-radius: 999px; background: #069461; color: #fff; font-size: 36px; font-weight: 700 }
-  .ad .stage { position: absolute; right: 40px; top: 666px }
-  [data-size=story] .col { padding-top: calc(48px + var(--safe-top)); padding-bottom: calc(56px + var(--safe-bottom)) }
-  [data-size=story] .save, [data-size=story] .terms { max-width: 380px }
-  [data-size=story] .stage { top: 924px }
+  .ad { background: var(--mint) }
+  h2 { position: absolute; left: 64px; right: 64px; top: 60px; margin: 0; text-align: center; font: 400 100px/.94 Caprasimo; letter-spacing: -.03em }
+  /* a price-gun sticker, stuck on by somebody in a hurry */
+  .sticker { position: absolute; left: 262px; top: 494px; width: 556px; height: 318px; transform: rotate(-6deg); filter: drop-shadow(8px 10px 0 rgba(11, 46, 36, .22)) }
+  .sticker svg { position: absolute; inset: 0 }
+  .sticker h1 { left: 0; right: 0; top: 20px; text-align: center; font: 850 46px/1 Archivo; letter-spacing: -.02em }
+  .sticker h1 b { display: block; font: 400 226px/.92 Caprasimo; letter-spacing: -.05em }
+  .terms { position: absolute; left: 0; right: 0; bottom: 62px; text-align: center; font-size: 38px; line-height: 1.16; letter-spacing: -.02em }
+  .terms b { display: block; margin-bottom: 8px; font-size: 62px; line-height: 1; font-weight: 750; letter-spacing: -.04em }
+  .terms span { display: block }
 </style>
-<div class="col">
-  <div class="name"><ad-mark w="64"> appkittie</div>
-  <p class="plan" data-in data-t="plan">One plan.</p>
-  <h1 data-in data-t="headline"><b>$49</b> a month</h1>
-  <p class="save" data-in data-t="save" data-fit="2">38% less<br>than monthly</p>
-  <ad-phone class="stage" data-in src="assets/cal-ai-revenue.png" bar="light" bg="#020908" w="465" w-story="530">
-  <p class="terms" data-in data-t="terms" data-fit="2">Billed yearly.<br>$79 month to month.</p>
-  <div class="go" data-in data-t="cta">See the plan</div>
+<div class="all">
+  <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g class="face"><g><g transform="translate(540 960) rotate(0) scale(1.3341) translate(-571 -586)"><clipPath id="h1"><path d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/></clipPath><path fill="#cfe0d5" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z"/><g clip-path="url(#h1)"><path fill="#fffdf6" d="M384 295C490 243 630 243 727 282C800 205 880 155 909 155C935 155 957 310 943 455C978 510 994 575 994 637C994 848 805 1017 571 1017C335 1017 147 845 147 632C147 585 158 535 180 490C160 400 155 180 197 180C235 180 315 232 384 295Z" transform="translate(-40 -52)"/></g></g></g>
+      <rect x="-60" y="1300" width="1200" height="900" fill="#fffdf6" opacity="0"/>
+      <g class="eyes"><g transform="translate(338 960)"><ellipse rx="112" ry="142" fill="#0b2e24"/><circle cx="46" cy="-74" r="46" fill="#fffdf6"/></g><g transform="translate(742 960)"><ellipse rx="112" ry="142" fill="#0b2e24"/><circle cx="-46" cy="-74" r="46" fill="#fffdf6"/></g></g>
+    </g>
+  </svg>
+  <h2 data-in data-fit="2" data-t="plan">One plan.<br>Everything in it.</h2>
+  <div class="sticker">
+    <svg viewBox="0 0 556 318" aria-hidden="true"><path d="M0 0L20 12L40 0L60 12L79 0L99 12L119 0L139 12L159 0L179 12L199 0L218 12L238 0L258 12L278 0L298 12L318 0L338 12L357 0L377 12L397 0L417 12L437 0L457 12L477 0L496 12L516 0L536 12L556 0V318L536 306L516 318L496 306L477 318L457 306L437 318L417 306L397 318L377 306L357 318L338 306L318 318L298 306L278 318L258 306L238 318L218 306L199 318L179 306L159 318L139 306L119 318L99 306L79 318L60 306L40 318L20 306L0 318Z" fill="#ffc93c"/><path d="M24 250H532" stroke="#eea41f" stroke-width="0"/></svg>
+    <h1 data-t="headline" data-over><b>$49</b>a month</h1>
+  </div>
+  <div class="terms"><b>appkittie</b><span data-in data-t="terms">Billed yearly. $79 month to month.</span></div>
 </div>

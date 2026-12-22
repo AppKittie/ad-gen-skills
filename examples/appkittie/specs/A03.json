@@ -1,9 +1,9 @@
 {
   "id": "A03",
-  "format": "Grid of cards under a count",
+  "format": "A vending machine priced in revenue",
   "reference": "R03",
-  "headline": "How much do top apps make?",
-  "idea": "A wall of well-known apps, each with what it earns in a month: the catalogue at a glance.",
+  "headline": "What are people paying for?",
+  "idea": "Twelve slots to look through. The price under each snack is what that app earns in a month; the last slot is empty.",
   "wave": 1,
   "audience": "app founders and growth marketers",
   "facts": [
@@ -22,69 +22,42 @@
   ],
   "copy": {
     "primary_text": "Duolingo: an estimated $48.0M a month on the App Store. Strava: $13.0M. Calm: $3.0M. appkittie estimates, 30 days to 17-18 Dec 2026. See what the apps in your category earn.",
-    "headline": "How much do top apps make?",
+    "headline": "What are people paying for?",
     "description": "Estimated App Store revenue",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a03"
   },
   "translations": {
     "de": {
-      "headline": "Wie viel verdienen Top-Apps?",
-      "sub": "Geschätzter App-Store-Umsatz pro Monat",
-      "app1": "Duolingo",
-      "rev1": "$48.0M",
-      "app2": "Hinge",
-      "rev2": "$24.0M",
-      "app3": "Strava",
-      "rev3": "$13.0M",
-      "app4": "MyFitnessPal",
-      "rev4": "$10.0M",
-      "app5": "Quizlet",
-      "rev5": "$4.0M",
-      "app6": "Calm",
-      "rev6": "$3.0M",
-      "app7": "Cal AI",
-      "rev7": "$2.0M",
-      "app8": "Headspace",
-      "rev8": "$2.0M",
-      "app9": "Speechify",
-      "rev9": "$2.0M",
-      "app10": "Noom",
-      "rev10": "$620.0K",
-      "app11": "Character AI",
-      "rev11": "$570.0K",
-      "you": "Deine Konkurrenz",
-      "yours": "$?",
-      "source": "Schätzungen von appkittie, 17.-18. Dez. 2026"
+      "headline": "Wofür zahlen<br>die Leute?",
+      "sub": "App-Store-Umsatz im Monat, von appkittie geschätzt, Dez. 2026",
+      "you": "Deine"
     },
     "es": {
-      "headline": "¿Cuánto ganan las mejores apps?",
-      "sub": "Ingresos estimados al mes en el App Store",
-      "app1": "Duolingo",
-      "rev1": "$48.0M",
-      "app2": "Hinge",
-      "rev2": "$24.0M",
-      "app3": "Strava",
-      "rev3": "$13.0M",
-      "app4": "MyFitnessPal",
-      "rev4": "$10.0M",
-      "app5": "Quizlet",
-      "rev5": "$4.0M",
-      "app6": "Calm",
-      "rev6": "$3.0M",
-      "app7": "Cal AI",
-      "rev7": "$2.0M",
-      "app8": "Headspace",
-      "rev8": "$2.0M",
-      "app9": "Speechify",
-      "rev9": "$2.0M",
-      "app10": "Noom",
-      "rev10": "$620.0K",
-      "app11": "Character AI",
-      "rev11": "$570.0K",
-      "you": "Tu competencia",
-      "yours": "$?",
-      "source": "Estimaciones de appkittie, 17-18 dic. 2026"
+      "headline": "¿Por qué apps<br>paga la gente?",
+      "sub": "Ingresos al mes en el App Store, estimados por appkittie, dic 2026",
+      "you": "La tuya"
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".strip p",
+        "fx": "fade",
+        "at": -0.25,
+        "stagger": 0.22,
+        "sound": "tick"
+      },
+      {
+        "do": "pulse",
+        "scope": "page",
+        "sel": ".strip .you",
+        "amp": 0.16,
+        "at": 3.0
+      }
+    ],
+    "hold": 3.8
   }
 }

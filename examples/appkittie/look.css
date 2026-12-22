@@ -1,0 +1,20 @@
+/* The look of the set, linked by every ad (research/lessons.md says where it comes from). */
+@font-face { font-family: Caprasimo; src: url(assets/fonts/Caprasimo.woff2) format('woff2') }
+@font-face { font-family: Archivo; src: url(assets/fonts/Archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125% }
+/* only where somebody wrote by hand: the napkin */
+@font-face { font-family: 'Covered By Your Grace'; src: url(assets/fonts/CoveredByYourGrace.woff2) format('woff2') }
+.ad {
+  --ink: #0b2e24; --ink-hi: #17473a; --white: #fffdf6; --cream: #fff1d6; --shade: #cfe0d5;
+  --mint: #11c98a; --mint-lo: #0ba571; --yellow: #ffc93c; --yellow-lo: #eea41f; --coral: #ff7a5c; --tomato: #ee4b2b; --tomato-lo: #c23417;
+  --pink: #ffb3cf; --pink-lo: #f48db3; --sky: #9fdcf5; --sky-lo: #6fc0e0;
+  color: var(--ink); font-family: Archivo, sans-serif; font-weight: 600;
+}
+/* One drawing, 1080 x 1350. In 9:16 it moves down between the two bands and its ground runs on above and below. */
+.all { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px }
+[data-size=story] .all { top: 216px }
+.all svg { display: block; overflow: visible }
+.art { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px }
+h1 { position: absolute; left: 64px; right: 64px; top: 62px; margin: 0; font: 400 128px/.94 Caprasimo, serif; letter-spacing: -.03em }
+.foot { position: absolute; left: 64px; right: 64px; bottom: 58px; display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.16; letter-spacing: -.015em }
+.foot .mark { flex: none; box-shadow: 0 0 0 5px var(--white) }
+.foot span { text-wrap: balance }

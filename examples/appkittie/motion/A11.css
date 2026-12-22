@@ -1,0 +1,7 @@
+/* The claw comes in and scratches the first row open in one stroke. */
+.arm { animation: scratch 1.35s .5s both }
+@keyframes scratch { 0% { transform: translate(420px, 60px); animation-timing-function: cubic-bezier(.2, .8, .3, 1) } 48% { transform: translate(-236px, -262px); animation-timing-function: cubic-bezier(.5, 0, .3, 1) } 80%, 100% { transform: none } }
+.claws path { animation: open .43s 1.15s cubic-bezier(.5, 0, .3, 1) both }
+@keyframes open { 0% { stroke-dasharray: 0 500; opacity: 0 } 1% { stroke-dasharray: 0 500; opacity: 1 } 100% { stroke-dasharray: 500 0; opacity: 1 } }
+.crumbs { animation: fall .5s 1.5s cubic-bezier(.3, 0, .6, 1) both }
+@keyframes fall { from { transform: translate(-40px, -90px) } }

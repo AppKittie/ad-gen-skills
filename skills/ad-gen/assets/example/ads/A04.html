@@ -1,31 +1,27 @@
+<link rel="stylesheet" href="look.css">
 <style>
-  .ad { background: #020908; color: #fff }
-  .col { height: 100%; display: flex; flex-direction: column; padding: calc(64px + var(--safe-top)) 64px calc(64px + var(--safe-bottom)) }
-  .bubble { position: relative; z-index: 1; align-self: flex-end; max-width: 860px; padding: 34px 46px 40px; border-radius: 52px 52px 14px 52px; background: #0dc784; color: #03120c }
-  .bubble p { font-size: 76px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700 }
-  .card { flex: 1; display: flex; flex-direction: column; margin: -40px 72px 0 0; padding: 84px 44px 28px; border: 2px solid #1f2b27; border-radius: 44px; background: #101716 }
-  .label { font-size: 32px; font-weight: 500; color: #9fb3aa }
-  .rows { flex: 1; display: flex; flex-direction: column; margin-top: 12px }
-  .row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 2px solid #1f2b27 }
-  .row span { font-size: 56px; font-weight: 600; letter-spacing: -0.025em }
-  .row b { font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.045em }
-  .src { margin-top: 20px; font-size: 26px; color: #9fb3aa }
-  h1 { margin-top: 44px; font-size: 120px; line-height: .98; letter-spacing: -0.045em; font-weight: 800 }
-  h1 em { font-style: normal; color: #0dc784 }
-  .name { align-self: flex-end; margin-top: 40px; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em }
-  [data-size=story] .col { padding-top: calc(24px + var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom)) }
+  .ad { background: var(--yellow) }
+  .bubble { position: absolute; right: 64px; top: 64px; padding: 30px 40px 32px; background: var(--white); border-radius: 44px 44px 10px 44px; font-size: 58px; line-height: 1.05; font-weight: 650; letter-spacing: -.03em; box-shadow: 10px 12px 0 rgba(150, 92, 0, .32) }
+  /* the answer on the die that floats up in the ball's window */
+  .die { position: absolute; left: 350px; width: 380px; top: 562px; margin: 0; text-align: center; color: var(--white); font-size: 43px; line-height: 1; font-stretch: 88%; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; transform: rotate(-5deg) }
+  h1 { top: auto; bottom: 172px; font-size: 112px; line-height: .92 }
+  .foot { bottom: 54px }
 </style>
-<div class="col">
-  <div class="bubble" data-in><p data-t="question" data-fit="2">How much do the big<br>calorie apps make?</p></div>
-  <div class="card">
-    <p class="label" data-in data-t="label">Estimated App Store revenue a month</p>
-    <div class="rows">
-      <div class="row" data-in><span data-t="app1">MyFitnessPal</span><b data-count data-t="rev1">$10.0M</b></div>
-      <div class="row" data-in><span data-t="app2">Cal AI</span><b data-count data-t="rev2">$2.0M</b></div>
-      <div class="row" data-in><span data-t="app3">Noom</span><b data-count data-t="rev3">$620.0K</b></div>
-    </div>
-    <p class="src" data-in data-fine data-t="source">appkittie, 18 Dec 2026</p>
-  </div>
-  <h1 data-in data-t="headline" data-fit="2">Ask <em>your AI</em><br>about any app</h1>
-  <div class="name" data-in><ad-mark w="52"> appkittie</div>
+<div class="all">
+  <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+    <ellipse cx="620" cy="940" rx="300" ry="34" fill="#eea41f"/>
+    <g class="ball">
+      <clipPath id="b"><circle cx="540" cy="584" r="392"/></clipPath>
+      <circle cx="540" cy="584" r="392" fill="#061c15"/>
+      <g clip-path="url(#b)"><circle cx="500" cy="528" r="392" fill="#123c30"/><circle cx="486" cy="506" r="366" fill="#0b2e24"/>
+        <path d="M226 520C240 400 312 300 424 258" fill="none" stroke="#fffdf6" stroke-width="34" stroke-linecap="round"/><path d="M222 610V612" stroke="#fffdf6" stroke-width="34" stroke-linecap="round"/></g>
+      <circle cx="540" cy="592" r="226" fill="#061c15"/><circle cx="540" cy="592" r="204" fill="#0d3f7a"/>
+      <path d="M352 672A204 204 0 0 0 728 672C640 730 440 730 352 672Z" fill="#0a3264"/>
+      <g class="tri" transform="rotate(-5 540 592)"><path d="M540 782Q528 782 520 768L362 508Q350 484 376 482H704Q730 484 718 508L560 768Q552 782 540 782Z" fill="#2f7fd6"/><path d="M540 782Q528 782 520 768L362 508Q350 484 376 482H400L540 740Z" fill="#256bbb"/></g>
+    </g>
+  </svg>
+  <div class="bubble"><span data-t="ask">Will my app make money?</span></div>
+  <p class="die" data-t="die">Ask<br>again<br>later</p>
+  <h1 data-in data-fit="2" data-t="headline">Ask what the<br>others make.</h1>
+  <div class="foot"><ad-mark w="84"></ad-mark><span data-in data-t="sub">Connect appkittie to your AI and it can look up 4.5M+ apps.</span></div>
 </div>

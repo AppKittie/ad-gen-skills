@@ -1,29 +1,62 @@
 {
   "id": "A06",
-  "format": "One question on a field of colour",
+  "format": "A cheese with a date on it",
   "reference": "R06",
-  "headline": "Which of your rival's ads are still running?",
+  "headline": "Good ads get old.",
   "idea": "An ad that a rival keeps paying for is the one worth studying; appkittie shows how long each has run.",
   "wave": 1,
   "audience": "founders about to start paid ads",
   "facts": [
-    "F04 Cal AI: 974 Meta ads tracked (appkittie.com/apps/cal-ai, 18 Dec 2026)"
+    "F31 a Meta image ad (R03 in references.json) was still being delivered after 181 days (AppKittie, 18 Dec 2026)"
   ],
   "copy": {
-    "primary_text": "Cal AI has 974 Meta ads tracked on appkittie (18 Dec 2026). The ones worth studying are the ones it keeps running. See every ad an app runs and how long each has been live.",
-    "headline": "See your rival's ads",
+    "primary_text": "Few companies keep paying for an ad that does not work. One Meta ad in appkittie was still running after 181 days (18 Dec 2026). See every ad your rival runs, and how long each has been live.",
+    "headline": "See your rival’s oldest ads",
     "description": "And how long each has run",
     "cta": "LEARN_MORE",
     "url": "https://www.appkittie.com/?utm_source=meta&utm_medium=paid_social&utm_campaign=ad_gen_example&utm_content=a06"
   },
   "translations": {
     "de": {
-      "headline": "Welche<br>Anzeigen<br>der Konkurrenz<br>laufen noch?",
-      "sub": "Jede Anzeige einer App und wie lange sie schon läuft."
+      "headline": "<span style=\"font-size: 138px\">Gute Ads<br>werden alt.</span>",
+      "aged": "Gereift",
+      "days": "Tage",
+      "sub": "Eine echte Meta-Ad lief nach 181 Tagen noch. Sieh, wie lange die deines Rivalen laufen."
     },
     "es": {
-      "headline": "¿Qué anuncios<br>de tu rival<br>siguen<br>activos?",
-      "sub": "Mira cada anuncio de una app y cuánto tiempo lleva activo."
+      "headline": "Los buenos<br>anuncios duran.",
+      "aged": "Curado",
+      "days": "días",
+      "sub": "Un anuncio real de Meta seguía activo tras 181 días. Mira cuánto duran los de tu rival."
     }
+  },
+  "video": {
+    "beats": [
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".paws",
+        "at": 0.95,
+        "dur": 0.01,
+        "sound": "pop"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".stamp",
+        "at": 1.75,
+        "dur": 0.01,
+        "sound": "pop"
+      },
+      {
+        "do": "show",
+        "scope": "page",
+        "sel": ".foot span",
+        "fx": "rise",
+        "at": 2.5,
+        "sound": false
+      }
+    ],
+    "hold": 3.6
   }
 }

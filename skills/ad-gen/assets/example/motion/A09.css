@@ -1,0 +1,9 @@
+/* The bag pops open: crisps come up, a few fly. */
+.chips { transform-box: fill-box; transform-origin: center; animation: rise .5s .55s cubic-bezier(.25, 1.6, .5, 1) both }
+@keyframes rise { from { transform: translateY(230px) scaleX(.8) } }
+.fly > g { animation: .75s .6s cubic-bezier(.15, .8, .3, 1) both }
+.fly > g:nth-child(1) { animation-name: f1 } .fly > g:nth-child(2) { animation-name: f2 } .fly > g:nth-child(3) { animation-name: f3 } .fly > g:nth-child(4) { animation-name: f4 } .fly > g:nth-child(5) { animation-name: f5 }
+@keyframes f1 { from { transform: translate(-360px, 130px) } } @keyframes f2 { from { transform: translate(-420px, -70px) } } @keyframes f3 { from { transform: translate(380px, 20px) } }
+@keyframes f4 { from { transform: translate(400px, -410px) } } @keyframes f5 { from { transform: translate(-440px, -490px) } }
+.face .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s both }
+@keyframes blink { 0%, 60% { transform: none } 61.5% { transform: scaleY(.05) } 63.5%, 100% { transform: none } }
